@@ -1,0 +1,4000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار HTML - أسئلة حول عناصر HTML</title>
+    <style>
+        :root {
+            --html-gradient: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            --primary-color: #e67e22;
+            --secondary-color: #f39c12;
+            --accent-color: #ff6b6b;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --bg-color: #f5f7fa;
+            --text-color: #343a40;
+            --card-bg: white;
+            --border-color: #e9ecef;
+        }
+
+        [data-theme="dark"] {
+            --html-gradient: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            --primary-color: #e67e22;
+            --secondary-color: #f39c12;
+            --accent-color: #ff6b6b;
+            --light-color: #2d3748;
+            --dark-color: #f8f9fa;
+            --success-color: #48bb78;
+            --warning-color: #ed8936;
+            --danger-color: #f56565;
+            --bg-color: #1a202c;
+            --text-color: #f8f9fa;
+            --card-bg: #2d3748;
+            --border-color: #4a5568;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--html-gradient);
+            color: white;
+            padding: 20px 0;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-switcher::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .theme-switcher:hover::before {
+            left: 100%;
+        }
+
+        .theme-switcher:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .lang-btn:hover::before {
+            left: 100%;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .quiz-container {
+            background-color: var(--card-bg);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--html-gradient);
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: progressShine 2s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .question-counter {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background-color: var(--light-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: floatIn 0.5s ease;
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .option:hover {
+            background-color: var(--border-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, var(--success-color), #20c997);
+            color: white;
+            border-color: var(--success-color);
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, var(--danger-color), #e35d6a);
+            color: white;
+            border-color: var(--danger-color);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-center {
+            display: flex;
+            justify-content: center;
+            flex: 1;
+        }
+
+        button {
+            background: var(--html-gradient);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            background: #a0a0a0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        button:disabled:hover::before {
+            left: -100%;
+        }
+
+        .exit-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff5252);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .exit-btn:hover {
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .score {
+            font-size: 4rem;
+            font-weight: bold;
+            background: var(--html-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .message {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .congratulations {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .restart-btn {
+            background: var(--html-gradient);
+            font-size: 1.2rem;
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+        }
+
+        .restart-btn:hover {
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        .home-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+        }
+
+        .home-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        [dir="rtl"] {
+            text-align: right;
+        }
+
+        [dir="ltr"] {
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .quiz-container {
+                padding: 20px;
+            }
+            
+            .question {
+                font-size: 1.1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-center {
+                order: 3;
+            }
+        }
+        
+        .option.correct {
+            background: linear-gradient(135deg, var(--success-color), #20c997);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, var(--danger-color), #e35d6a);
+            color: white;
+            border-color: var(--danger-color);
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .explanation {
+            background-color: var(--light-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .explanation p {
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .results-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 480px) {
+            .results-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .restart-btn, .home-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1 id="header-title">اختبار HTML - أسئلة حول عناصر HTML</h1>
+                    <p id="header-desc">اختبر معرفتك في HTML مع +100 سؤال حول عناصر HTML</p>
+                </div>
+                <div class="header-controls">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="ar">العربية</button>
+                        <button class="lang-btn" data-lang="fr">Français</button>
+                    </div>
+                    <div class="theme-switcher" id="theme-switcher">
+                        <span id="theme-icon">🌙</span>
+                        <span id="theme-text">الوضع الليلي</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="quiz-container">
+            <div id="quiz-content">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress-bar"></div>
+                    </div>
+                    <div class="question-counter" id="question-counter">السؤال 1 من 100</div>
+                </div>
+
+                <div class="question" id="question">ما هي الوسم المستخدم لتعريف فقرة في HTML5؟</div>
+
+                <div class="options" id="options">
+                    <div class="option" data-index="0">&lt;p&gt;</div>
+                    <div class="option" data-index="1">&lt;para&gt;</div>
+                    <div class="option" data-index="2">&lt;section&gt;</div>
+                    <div class="option" data-index="3">&lt;h1&gt;</div>
+                </div>
+                
+                <div class="explanation" id="explanation">
+                    <h4 id="explanation-title">شرح الإجابة:</h4>
+                    <p id="explanation-text"></p>
+                </div>
+                
+                <div class="navigation">
+                    <button id="prev-btn" disabled>السابق</button>
+                    <div class="nav-center">
+                        <button id="exit-btn" class="exit-btn">خروج</button>
+                    </div>
+                    <button id="next-btn">التالي</button>
+                </div>
+            </div>
+
+            <div id="results" class="results-container hidden">
+                <h2 id="results-title">نتيجة الاختبار</h2>
+                <div class="score score-gradient" id="score">0/100</div>
+                <p class="message" id="results-message">لقد أكملت الاختبار!</p>
+                <p class="congratulations" id="congrats-msg">مبروك! لقد اجتزت الاختبار بنجاح!</p>
+                <div class="results-buttons">
+                    <button class="restart-btn" id="restart-btn">إعادة الاختبار</button>
+                    <button class="home-btn" id="home-btn">العودة إلى الرئيسية</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let showImmediateFeedback = true;
+        let currentTheme = 'light'; 
+        
+        
+        const savedTheme = localStorage.getItem('htmlQuizTheme');
+        if (savedTheme) {
+            currentTheme = savedTheme;
+        }
+        
+const quizData = {
+  
+ar:[
+
+  {
+    
+    question: "ما هي الوسم المستخدم لتعريف فقرة في HTML5؟  ",
+    options: ["<p>", "<para>", "<section>", "<h1>"],
+    correct: 0,
+    explanation: "الوسم`<  p>`  هو الوسم القياسي لتمثيل الفقرات.",
+  },
+  {
+    
+    question: "ما هو الوسم السيميائي الصحيح لتضمين مجموعة من روابط التنقل؟",
+    options: ["<header>", "<footer>", "<nav>", "<div>"],
+    correct: 2,
+    explanation: "الوسم `< nav>` يستخدم لتجميع روابط التنقل الرئيسية.",
+  },
+  {
+    
+    question: "ما هو الهيكل الأساسي للرابط التشعبي (Hyperlink) في HTML؟",
+    options: ["<link src='page.html'>نص</link>", "<a href='page.html'>نص الرابط</a>", "<href a='page.html'>نص الرابط</href>", "<url page='page.html'>نص</url>"],
+    correct: 1,
+    explanation: "الوسم `< a>` مع السمة `href` يحدد الرابط التشعبي.",
+  },
+  {
+ 
+    question: "في نموذج HTML، ما هي السمة الحاسمة لتحديد البيانات بعد الإرسال؟",
+    options: ["id", "class", "value", "name"],
+    correct: 3,
+    explanation: "السمة `name` ضرورية لتحديد الحقل وبياناته عند إرسال النموذج إلى الخادم.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم لإدراج صورة في صفحة HTML؟",
+    options: ["<picture>", "<img>", "<image>", "<src>"],
+    correct: 1,
+    explanation: "الوسم `< img>` هو الوسم المستقل لإدراج الصور.",
+  },
+  {
+   
+    question: "ما هو الوسم المستخدم لتعريف خلية رأس (عنوان) في جدول HTML؟",
+    options: ["<td>", "<th>", "<tr>", "<thead>"],
+    correct: 1,
+    explanation: "الوسم `<  th>`  يستخدم لتحديد خلايا العناوين في الجدول.",
+  },
+  {
+   
+    question: "في جدول، كيف يتم دمج خليتين أفقياً؟",
+    options: ["rowspan='2'", "colspan='2'", "merge='2'", "cells='2'"],
+    correct: 1,
+    explanation: "السمة `colspan` (Column Span) تُستخدم لدمج الخلايا أفقياً.",
+  },
+  {
+   
+    question: "ما هي السمة التي تحدد عنوان URL الذي سيتم إرسال بيانات النموذج إليه بعد الإرسال؟",
+    options: ["method", "id", "action", "target"],
+    correct: 2,
+    explanation: "السمة `action` في الوسم `< form>` تحدد وجهة البيانات.",
+  },
+  {
+    
+    question: "ما هو النوع الافتراضي للحقل `<input>` إذا لم يتم تحديد سمة `type`؟",
+    options: ["checkbox", "text", "submit", "password"],
+    correct: 1,
+    explanation: "النوع الافتراضي هو `text`.",
+  },
+  {
+    
+    question: "ما هو الوسم السيميائي الأكثر ملاءمة لتضمين عنوان الصفحة وشعارها؟",
+    options: ["<section>", "<footer>", "<main>", "<header>"],
+    correct: 3,
+    explanation: "الوسم `< header>` يستخدم لاحتواء المحتوى التعريفي، مثل العناوين والشعارات.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم لجعل النص غامقاً مع الإشارة إلى أهمية سيميائية قوية؟",
+    options: ["<b>", "<i>", "<strong>", "<em>"],
+    correct: 2,
+    explanation: "الوسم `< strong>` يدل على الأهمية القوية أو الاستعجال.",
+  },
+  {
+   
+    question: "ما هي السمة التي تسمح بعرض نص بديل إذا لم تتمكن الصورة من التحميل؟",
+    options: ["title", "alt", "description", "label"],
+    correct: 1,
+    explanation: "السمة `alt` (Alternate text) ضرورية لإمكانية الوصول (Accessibility).",
+  },
+  {
+   
+    question: "ما هو الوسم الذي ينشئ قائمة غير مرتبة (باستخدام النقاط)؟",
+    options: ["<ol>", "<ul>", "<li>", "<dl>"],
+    correct: 1,
+    explanation: "الوسم `< ul>`  ينشئ قائمة غير مرتبة.",
+  },
+  {
+   
+    question: "لتقسيم محتوى الصفحة إلى مواضيع مميزة، ما هو الوسم السيميائي الموصى به؟",
+    options: ["<div>", "<article>", "<section>", "<aside>"],
+    correct: 2,
+    explanation: "الوسم `< section>` يمثل قسماً مستقلاً من المحتوى ذي الصلة.",
+  },
+  {
+    
+    question: "ما هو العنصر الذي يظهر دائماً أولاً في مستند HTML5 صالح؟",
+    options: ["<html>", "<head>", "<!DOCTYPE html>", "<body>"],
+    correct: 2,
+    explanation: "إعلان `<! DOCTYPE html>` هو أول سطر في أي مستند HTML5.",
+  },
+  {
+ 
+    question: "ما هو الوسم الجذري (Root Tag) لمستند HTML؟",
+    options: ["<root>", "<head>", "<html>", "<body>"],
+    correct: 2,
+    explanation: "الوسم `< html>` هو العنصر الحاوي لجميع عناصر HTML الأخرى.",
+  },
+  {
+   
+    question: "أين يجب وضع كود CSS الخارجي (عبر `<link>`) في هيكل HTML؟",
+    options: ["في نهاية <body>", "في بداية <body>", "داخل <head>", "مباشرة بعد الوسم <html>"],
+    correct: 2,
+    explanation: "يتم وضع روابط ملفات CSS في الوسم `< head>` لضمان تحميل الأنماط قبل عرض المحتوى.",
+  },
+  {
+    
+    question: "ما هي السمة الشاملة (Global Attribute) المستخدمة لتطبيق فئة CSS على عنصر أو أكثر؟",
+    options: ["id", "style", "class", "selector"],
+    correct: 2,
+    explanation: "السمة `class` تربط الأنماط المحددة في ملف CSS الخارجي.",
+  },
+  {
+
+    question: "ما هي السمة الشاملة المستخدمة لتوفير معرف فريد (Unique ID) لعنصر HTML؟",
+    options: ["class", "name", "id", "data-key"],
+    correct: 2,
+    explanation: "السمة `id` تُستخدم لتعريف عنصر واحد على نحو فريد.",
+  },
+  {
+    
+    question: "ما هو الوسم الضروري لتعريف كل عنصر داخل قائمة (`<ol>` أو `<ul>`)؟",
+    options: ["<item>", "<element>", "<li>", "<dl>"],
+    correct: 2,
+    explanation: "الوسم `<li>` (List Item) يمثل عنصراً واحداً في القائمة.",
+  },
+  {
+   
+    question: "كيف يمكن جعل حقل النموذج إلزامياً قبل إرساله في HTML5؟",
+    options: ["<input type='text' force>", "<input type='text' validate>", "<input type='text' required>", "<input type='text' must>"],
+    correct: 2,
+    explanation: "السمة المنطقية `required` تفرض على المستخدم إدخال قيمة.",
+  },
+  {
+   
+    question: "ما هي الصيغة الصحيحة لإضافة تعليق في HTML؟",
+    options: ["// هذا تعليق", "", "/* هذا تعليق */", "<comment>هذا تعليق</comment>"],
+    correct: 1,
+    explanation: "صيغة التعليق في HTML هي `//هذا تعليق`.",
+  },
+  {
+   
+    question: "ما هو وسم HTML5 المستخدم لتضمين محتوى فيديو؟",
+    options: ["<media>", "<video>", "<movie>", "<source>"],
+    correct: 1,
+    explanation: "الوسم `< video>` يستخدم لتضمين مقاطع الفيديو.",
+  },
+  {
+    
+    question: "أي من هذه الوسوم يستخدم لاحتواء المحتوى الرئيسي والفريد للصفحة؟",
+    options: ["<section>", "<div>", "<main>", "<article>"],
+    correct: 2,
+    explanation: "الوسم `< main>` يمثل محتوى الصفحة الرئيسي.",
+  },
+  {
+    
+    question: "ما هو كيان HTML (HTML entity) المستخدم لعرض الحرف `<`؟",
+    options: ["&less;", "&lt;", "&gt;", "&amp;"],
+    correct: 1,
+    explanation: "الكيان `&lt;` (Less Than) يمنع المتصفح من تفسير هذا الحرف كبداية لوسم HTML.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم داخل `<head>` لتحديد مجموعة الأحرف للمستند (عادة UTF-8)؟",
+    options: ["<charset>", "<meta>", "<link>", "<doctype>"],
+    correct: 1,
+    explanation: "يتم تحديد مجموعة الأحرف باستخدام وسم `< meta>` مع سمة `charset`، مثل `<meta charset='UTF-8'>`.",
+  },
+  {
+   
+    question: "كيف يتم تحديد مصدر (المسار) الصورة في وسم `<img>`؟",
+    options: ["source='مسار.jpg'", "link='مسار.jpg'", "src='مسار.jpg'", "path='مسار.jpg'"],
+    correct: 2,
+    explanation: "السمة `src` (Source) تحدد مسار ملف الصورة.",
+  },
+  {
+    
+    question: "ما هي السمة التي، عند إضافتها إلى رابط (`<a>`)، تجبر المتصفح على فتح الوجهة في علامة تبويب أو نافذة جديدة؟",
+    options: ["href", "new", "target='_blank'", "rel='new'"],
+    correct: 2,
+    explanation: "السمة `target='_blank'` تفتح الرابط في علامة تبويب جديدة.",
+  },
+  {
+    
+    question: "ما هو الوسم السيميائي المناسب لاحتواء محتوى قائم بذاته، مثل مقالة مدونة أو مشاركة في منتدى؟",
+    options: ["<section>", "<article>", "<main>", "<content>"],
+    correct: 1,
+    explanation: "الوسم `< article>` يمثل محتوى مستقلاً ومكتفياً ذاتياً.",
+  },
+  {
+   
+    question: "في النموذج، ما هو نوع الحقل (input) المستخدم لإنشاء قائمة منسدلة من الخيارات؟",
+    options: ["<input type='dropdown'>", "<list>", "<select>", "<options>"],
+    correct: 2,
+    explanation: "الوسم `< select>` يستخدم لإنشاء قائمة منسدلة.",
+  },
+  {
+    
+    question: "ما هي السمة المستخدمة لتوفير نص إرشادي (placeholder) داخل حقل الإدخال قبل أن يقوم المستخدم بإدخال قيمة؟",
+    options: ["value", "hint", "title", "placeholder"],
+    correct: 3,
+    explanation: "السمة `placeholder` تعرض نصاً مؤقتاً يوحي بما يجب إدخاله.",
+  },
+  {
+   
+    question: "أين يجب وضع كود JavaScript الداخلي لتحسين الأداء (وفقاً للممارسات الجيدة)؟",
+    options: ["داخل <head>", "مباشرة بعد <title>", "في نهاية <body>", "في أي مكان، لا يهم"],
+    correct: 2,
+    explanation: "يُفضل وضع سكربتات JavaScript في نهاية الوسم `< body>` لضمان تحميل محتوى الصفحة أولاً.",
+  },
+  {
+  
+    question: "ما هو أكبر وسم عنوان (Header) في HTML؟",
+    options: ["<h6>", "<h1>", "####", "<header>"],
+    correct: 1,
+    explanation: "الوسم `< h1>` يمثل العنوان الرئيسي والأكبر.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم لإنشاء قائمة وصف (تعريف)؟",
+    options: ["<ol>", "<ul>", "<dl>", "<li>"],
+    correct: 2,
+    explanation: "الوسم `<dl>` (Description List) يستخدم لإنشاء قوائم التعريف، ويحتوي على `< dt>` و `< dd>`.",
+  },
+  {
+    
+    question: "ما هو كيان HTML المستخدم لعرض مسافة غير قابلة للكسر (non-breaking space)؟",
+    options: ["&space;", "&nbsp;", "&#32;", "&nnsp;"],
+    correct: 1,
+    explanation: "الكيان `&nbsp;` (Non-Breaking Space) يمنع المتصفح من تقسيم الكلمات عند هذه النقطة.",
+  },
+  {
+    
+    question: "ما هو وسم HTML5 المستخدم لتضمين ملفات صوتية في صفحة الويب؟",
+    options: ["<sound>", "<mp3>", "<audio>", "<music>"],
+    correct: 2,
+    explanation: "الوسم `< audio>` يستخدم لتضمين ملفات الصوت.",
+  },
+  {
+    
+    question: "ما هي السمة التي، عند تطبيقها على وسمي `<video>` أو `<audio>`، تسمح بعرض عناصر التحكم في التشغيل الافتراضية للمتصفح؟",
+    options: ["play", "show", "controls", "visible"],
+    correct: 2,
+    explanation: "السمة المنطقية `controls` تُظهر أزرار التشغيل والإيقاف المؤقت والتحكم في مستوى الصوت.",
+  },
+  {
+   
+    question: "هل وسم `<span>` هو عنصر من نوع 'كتلة' (block) أم 'داخلي' (inline)؟",
+    options: ["كتلة", "داخلي", "هيكلي", "شامل"],
+    correct: 1,
+    explanation: "الوسم `< span>` هو عنصر 'داخلي' ولا يفرض فاصل سطر بعده.",
+  },
+  {
+   
+    question: "هل وسم `<div>` هو عنصر من نوع 'كتلة' (block) أم 'داخلي' (inline)؟",
+    options: ["داخلي", "كتلة", "سيميائي", "من نوع 'flex' فقط"],
+    correct: 1,
+    explanation: "الوسم `< div>` هو عنصر 'كتلة' ويبدأ دائماً في سطر جديد.",
+  },
+  {
+    
+    question: "ما هو البادئة التي يجب استخدامها لإنشاء سمة بيانات مخصصة وصالحة في HTML5، يمكن استخدامها بواسطة JavaScript؟",
+    options: ["html-", "js-", "data-", "attr-"],
+    correct: 2,
+    explanation: "السمات المخصصة تبدأ بـ `data-` (Data Attributes).",
+  },
+  {
+   
+    question: "ما هو الهدف الرئيسي لوسم `<title>` في `<head>`؟",
+    options: ["تحديد عنوان الصفحة في شريط مهام المتصفح", "تحديد العنوان الرئيسي (<h1>) للصفحة", "تحديد عنوان القسم الحالي", "عرض العنوان في محرك البحث"],
+    correct: 0,
+    explanation: "الوسم `< title>` يعرض العنوان في شريط عنوان المتصفح ونتائج محرك البحث.",
+  },
+  {
+   
+    question: "ما هي السمة التي يمكن استخدامها في وسم `<input>` لمنع المستخدم من إدخال أو تعديل القيمة؟",
+    options: ["hidden", "locked", "disabled", "read"],
+    correct: 2,
+    explanation: "السمة المنطقية `disabled` تجعل الحقل غير نشط (يمنع الإدخال ولا يتم إرسال قيمته في النموذج).",
+  },
+  {
+    
+    question: "ما هو نوع الحقل (input) في HTML5 الذي يوفر محدد تاريخ أصلي (native date picker)؟",
+    options: ["type='text'", "type='calendar'", "type='date'", "type='datetime'"],
+    correct: 2,
+    explanation: "النوع `type='date'` يوفر واجهة اختيار التاريخ.",
+  },
+  {
+    
+    question: "كيف يتم إنشاء رابط إلى عنصر معين داخل نفس الصفحة (Anchor Link)؟",
+    options: ["<a target='#id'></a>", "<a link='id'></a>", "<a href='#id'></a>", "<a goto='id'></a>"],
+    correct: 2,
+    explanation: "يتم ربط وسم `< a>` بمعرّف `id` للعنصر (مثل `<a href='#section1' >`).",
+  },
+  {
+   
+    question: "ما هو الوسم السيميائي الصحيح لتسليط الضوء أو تعليم النص كشيء ذي صلة أو مهم (مثل التمييز)؟",
+    options: ["<i>", "<u>", "<mark>", "<highlight>"],
+    correct: 2,
+    explanation: "الوسم `< mark>` يستخدم لتمييز الأجزاء ذات الصلة من النص.",
+  },
+  {
+   
+    question: "ما هو الوسم المستخدم للاقتباس الكتلي (Blockquote) الطويل مع مسافة بادئة افتراضية؟",
+    options: ["<q>", "<cite>", "<blockquote>", "<quotation>"],
+    correct: 2,
+    explanation: "الوسم `< blockquote>` يستخدم للاقتباسات الطويلة التي تشكل كتلة نصية منفصلة.",
+  },
+  {
+   
+    question: "ما هو الوسم الذي يربط تسمية (Label) بحقل النموذج لغرض الوصولية (Accessibility)؟",
+    options: ["<text>", "<label>", "<legend>", "<span class='label'>"],
+    correct: 1,
+    explanation: "الوسم `< label>` يربط التسمية بحقل الإدخال باستخدام السمة `for`.",
+  },
+  {
+   
+    question: "ما هو نوع المعلومات التي عادةً ما يحتويها الوسم `<footer>`؟",
+    options: ["العنوان الرئيسي والتنقل", "المحتوى الأكثر أهمية في الصفحة", "معلومات الاتصال، حقوق النشر أو الروابط ذات الصلة", "بيانات غير مرئية لمحركات البحث"],
+    correct: 2,
+    explanation: "الوسم `< footer>` يحتوي على معلومات الختام مثل بيانات حقوق النشر والمؤلف.",
+  },
+  {
+   
+    question: "ما هو الوسم المستخدم لتعريف الهيكل الرئيسي لبيانات جدول HTML (Table Body)؟",
+    options: ["<tr>", "<th>", "<tbody>", "<tfoot>"],
+    correct: 2,
+    explanation: "الوسم `< tbody>` يحتوي على صفوف البيانات الرئيسية في الجدول.",
+  },
+  {
+   
+    question: "ما هو كيان HTML الصحيح لعرض رمز حقوق النشر (Copyright)؟",
+    options: ["&copy;", "&copyright;", "&cpr;", "&#169;"],
+    correct: 0,
+    explanation: "الكيان `&copy;` هو الكيان المسمى لرمز حقوق النشر (©).",
+  },
+
+  {
+   
+    question: "ما هو نوع الحقل (input) في HTML5 المُحسَّن لعناوين البريد الإلكتروني ويُفعِّل التحقق الأصلي من التنسيق؟",
+    options: ["type='text'", "type='email'", "type='mail'", "type='address'"],
+    correct: 1,
+    explanation: "النوع `type='email'` يوفر التحقق الأساسي من تنسيق البريد الإلكتروني.",
+  },
+  {
+    
+    question: "ما هو نوع الحقل (input) في HTML5 الذي يعرض محدد ألوان (color picker) أصلي؟",
+    options: ["type='color'", "type='palette'", "type='rgb'", "type='hex'"],
+    correct: 0,
+    explanation: "النوع `type='color'` يعرض مربع اختيار الألوان الخاص بالمتصفح.",
+  },
+  {
+    
+    question: "ما هي السمة في `<input type='number'>` التي تسمح بتحديد أصغر قيمة مقبولة؟",
+    options: ["max", "small", "min", "limit"],
+    correct: 2,
+    explanation: "السمة `min` تحدد القيمة الدنيا المسموح بها للحقل الرقمي.",
+  },
+  {
+   
+    question: "ما هو نوع الحقل (input) الذي ينشئ زراً يعيد تعيين جميع حقول النموذج إلى قيمها الافتراضية؟",
+    options: ["type='submit'", "type='button'", "type='reset'", "type='clear'"],
+    correct: 2,
+    explanation: "النوع `type='reset'` يعيد تعيين قيم النموذج.",
+  },
+  {
+    
+    question: "ما هي السمة التي، عند تطبيقها على خلية جدول، تسمح بدمج خليتين عمودياً؟",
+    options: ["colspan", "rowspan", "merge-vertical", "span-row"],
+    correct: 1,
+    explanation: "السمة `rowspan` (Row Span) تُستخدم لدمج الخلايا عمودياً.",
+  },
+  {
+   
+    question: "ما هو الوسم السيميائي المخصص لاحتواء المحتوى الإضافي للمحتوى الرئيسي، والذي غالباً ما يتم عرضه في شريط جانبي؟",
+    options: ["<section>", "<nav>", "<main>", "<aside>"],
+    correct: 3,
+    explanation: "الوسم `< aside>` يستخدم للمحتوى الذي يعتبر منفصلاً عن المحتوى الرئيسي ولكن مرتبط به.",
+  },
+  {
+   
+    question: "ما هو العنصر المناسب لعنوان شكل، مثل تعليق توضيحي لصورة أو رسم بياني؟",
+    options: ["<figcaption>", "<legend>", "<caption>", "<figure-title>"],
+    correct: 0,
+    explanation: "الوسم `< figcaption>` يوفر تعليقاً توضيحياً لوسم `< figure>`.",
+  },
+  {
+    
+    question: "ما هو وسم HTML5 الذي يسمح بتوفير مصادر صور مختلفة بناءً على حجم الشاشة أو كثافة البكسل للعميل؟",
+    options: ["<img>", "<src-set>", "<picture>", "<media-img>"],
+    correct: 2,
+    explanation: "الوسم `< picture>` هو الحاوية التي تستخدم وسوم `< source>` لتحديد صور متجاوبة.",
+  },
+  {
+   
+    question: "ما هي السمة التي، عند إضافتها إلى رابط (`<a>`)، تجبر المتصفح على تنزيل المورد بدلاً من عرضه؟",
+    options: ["target='_download'", "download", "get", "type='download'"],
+    correct: 1,
+    explanation: "السمة المنطقية `download` تشير إلى المتصفح بضرورة تنزيل الملف.",
+  },
+  {
+    
+    question: "يتم استخدام الوسم `<em>` للتأكيد على كلمة، والذي يتم عرضه عادةً في شكل:",
+    options: ["غامق", "مسطر", "مائل", "صغير"],
+    correct: 2,
+    explanation: "الوسم `< em>`  يُعرض عادةً بخط مائل.",
+  },
+  {
+    
+    question: "كيف يتم عرض علامة 'اليورو' (€) باستخدام كيان HTML؟",
+    options: ["&euro;", "&eur;", "&dollar;", "&#8364;"],
+    correct: 0,
+    explanation: "الكيان `&euro;` هو الكيان المسمى لرمز اليورو.",
+  },
+  {
+    
+    question: "ما هي السمة التي تسمح بالحصول على قائمة اقتراحات لحقل إدخال (input) دون إجبار المستخدم على اختيار أحد الخيارات؟",
+    options: ["<datalist>", "list", "autocomplete", "suggest"],
+    correct: 1,
+    explanation: "السمة `list` في حقل `< input>` تتطلب معرّف `id` لوسم `< datalist>` الذي يحتوي على الاقتراحات.",
+  },
+  {
+    
+    question: "أين يجب وضع CSS المضمن (Inline CSS) في عنصر HTML؟",
+    options: ["في سمة class", "في سمة css", "في سمة style", "في سمة inline"],
+    correct: 2,
+    explanation: "يتم تطبيق الأنماط المضمنة مباشرة باستخدام سمة `style`.",
+  },
+  {
+   
+    question: "ما هو العنصر المستخدم لتجميع عناصر النموذج ذات الصلة في إطار (`fieldset`) وإعطائها عنواناً (`legend`)؟",
+    options: ["<fieldset> و <legend>", "<group> و <title>", "<section> و <h1>", "<form-group> و <label>"],
+    correct: 0,
+    explanation: "يستخدم الوسمان `< fieldset>` و `< legend>` لتجميع الحقول وتسميتها في النموذج.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم داخل `<video>` لتحديد ترجمات أو شروحات نصية؟",
+    options: ["<caption>", "<subtitle>", "<track>", "<text>"],
+    correct: 2,
+    explanation: "الوسم `< track>` يستخدم لتوفير ملفات نصية (عادة WebVTT) للترجمات أو الشروحات.",
+  },
+  {
+    
+    question: "يُستخدم الوسم `<address>` لاحتواء أي نوع من المعلومات؟",
+    options: ["كتلة نصية متمركزة", "عنوان توصيل أو عنوان المؤلف", "المحتوى الرئيسي", "تذييل الصفحة"],
+    correct: 1,
+    explanation: "الوسم `< address>` يستخدم لتقديم معلومات الاتصال الخاصة بأقرب `< article>` أو `< body>`.",
+  },
+  {
+    
+    question: "ما هو العنصر السيميائي المناسب لاحتواء الرسوم التوضيحية، الرسوم البيانية، الصور، الكود أو الرسم البياني، وغالباً ما يكون معه تعليق توضيحي؟",
+    options: ["<picture>", "<figure>", "<media>", "<div>"],
+    correct: 1,
+    explanation: "الوسم `< figure>` هو الحاوية السيميائية للوسائط ذاتية الشرح، مقترناً بـ `< figcaption>`.",
+  },
+  {
+   
+    question: "ما هي الصيغة الصحيحة لرابط يقوم بتشغيل إرسال بريد إلكتروني؟",
+    options: ["<a href='send:test@mail.com'></a>", "<a href='email:test@mail.com'></a>", "<a href='mailto:test@mail.com'></a>", "<a mail='test@mail.com'></a>"],
+    correct: 2,
+    explanation: "بروتوكول `mailto:` يُستخدم لفتح برنامج البريد الإلكتروني لإنشاء رسالة جديدة.",
+  },
+  {
+   
+    question: "ما هي سمة وسم `<meta>` المستخدمة لتوفير وصف موجز لمحتوى الصفحة لمحركات البحث؟",
+    options: ["name='keywords'", "name='description'", "name='author'", "content='description'"],
+    correct: 1,
+    explanation: "الوسم `<meta name='description' content='...' >` يُستخدم كملخص للبحث.",
+  },
+  {
+   
+    question: "ما هو وسم الجدول المستخدم لإعطاء عنوان وصفي للجدول بأكمله؟",
+    options: ["<thead>", "<th>", "<caption>", "<figcaption>"],
+    correct: 2,
+    explanation: "الوسم `< caption>` يوفر عنواناً وصفياً للجدول، ويوضع مباشرة بعد الوسم `< table>`.",
+  },
+  {
+    
+    question: "ما هي السمة التي تحدد النمط (Pattern) للتعبير العادي الذي يجب أن تتبعه قيمة حقل الإدخال لتكون صالحة؟",
+    options: ["validate", "regex", "format", "pattern"],
+    correct: 3,
+    explanation: "السمة `pattern` تأخذ قيمة تعبير عادي (Regular Expression) للتحقق من صحة الإدخال.",
+  },
+  {
+    
+    question: "ما هو نوع الحقل (input) المستخدم لإرسال البيانات غير المرئية أو غير القابلة للتعديل من قبل المستخدم (مثل ID المستخدم)؟",
+    options: ["type='disabled'", "type='hidden'", "type='invisible'", "type='read-only'"],
+    correct: 1,
+    explanation: "النوع `type='hidden'` يسمح بمرور البيانات دون عرض الحقل للمستخدم.",
+  },
+  {
+   
+    question: "ما هو الوسم المستخدم لإنشاء حقل إدخال متعدد الأسطر لإدخالات نصية طويلة؟",
+    options: ["<input type='textarea'>", "<textarea>", "<input type='multiline'>", "<text>"],
+    correct: 1,
+    explanation: "الوسم `< textarea>` هو الحقل المخصص لإدخال النصوص الطويلة متعددة الأسطر.",
+  },
+  {
+   
+    question: "الوسم `<small>` يستخدم سيميائياً لاحتواء:",
+    options: ["النص الأقل أهمية في الصفحة", "التحذيرات أو إشعارات حقوق النشر", "عنوان الصفحة", "نص مرتفع"],
+    correct: 1,
+    explanation: "الوسم `< small>` يستخدم للملاحظات القانونية، حقوق النشر، أو شروط الاستخدام.",
+  },
+  {
+   
+    question: "ما هو الوسم السيميائي المستخدم لتعريف قسم أو منطقة محتوى لا تحمل أي معنى سيميائي خاص؟",
+    options: ["<section>", "<article>", "<main>", "<div>"],
+    correct: 3,
+    explanation: "الوسم `< div>` هو الحاوية العامة وغير السيميائية.",
+  },
+  {
+    
+    question: "سمة `autoplay` لوسمي `<audio>` أو `<video>` هي:",
+    options: ["موصى بها لجميع المتصفحات", "يتجاهلها بعض المتصفحات بدون تفاعل المستخدم", "إلزامية إذا كانت عناصر التحكم مخفية", "دائماً معطلة افتراضياً"],
+    correct: 1,
+    explanation: "تتجاهل المتصفحات الحديثة ميزة التشغيل التلقائي إذا لم يتم كتم الصوت أو إذا لم يتفاعل المستخدم مسبقاً مع الصفحة.",
+  },
+  {
+   
+    question: "ما هو الهيكل الصحيح لتعريف صف في جدول؟",
+    options: ["<td><row>...</row></td>", "<tr><td>...</td></tr>", "<row><col>...</col></row>", "<tr><th>...</th></tr>"],
+    correct: 1,
+    explanation: "الوسم `< tr>`  يمثل صفاً، ويحتوي على خلايا (`< td>` أو `< th>`).",
+  },
+  {
+    
+    question: "ما هي السمة المنطقية التي تسمح للمستخدم بتحديد خيارات متعددة في وسم `<select>`؟",
+    options: ["multi", "multiple", "checked", "select-many"],
+    correct: 1,
+    explanation: "السمة المنطقية `multiple` تسمح بتحديد أكثر من خيار في قائمة `< select>`.",
+  },
+  {
+    
+    question: "ما هي سمة الوسم `<ol>` التي تسمح ببدء الترقيم من رقم مختلف عن 1 (مثل: 5)؟",
+    options: ["index='5'", "value='5'", "start='5'", "begin='5'"],
+    correct: 2,
+    explanation: "السمة `start` تحدد رقم البداية للقائمة المرتبة.",
+  },
+  {
+   
+    question: "ما هو الوسم السيميائي المناسب لاحتواء تذييل قسم أو مقالة محددة (وليس بالضرورة تذييل المستند العام)؟",
+    options: ["<footer>", "<sub-section>", "<end>", "<aside>"],
+    correct: 0,
+    explanation: "الوسم `< footer>` يمكن استخدامه لتذييل المستند أو لتذييل قسم (`< section>`) أو مقالة (`< article>`) محددة.",
+  },
+  {
+    
+    question: "يُستخدم الوسم `<sup>` للنص الذي يكون:",
+    options: ["مسطر", "مائل", "مرتفع (Exposant)", "منخفض (Indice)"],
+    correct: 2,
+    explanation: "الوسم `< sup>`  يستخدم لإنشاء نص مرتفع عن الخط الأساسي (مثل الأسس الرياضية).",
+  },
+  {
+    
+    question: "ما هو السلوك الافتراضي للرابط (`<a>`) بدون سمة `target`؟",
+    options: ["يفتح في علامة تبويب جديدة", "يفتح في نفس النافذة (`_self`)", "يسأل المستخدم", "لا يتنقل"],
+    correct: 1,
+    explanation: "القيمة الافتراضية للسمة `target` هي `_self`، والتي تفتح الرابط في النافذة الحالية.",
+  },
+  {
+    
+    question: "ما هو كيان HTML الصحيح لعرض فاصلة علوية أو علامة اقتباس مفردة ('single quote')؟",
+    options: ["&apostrophe;", "&#039;", "&quot;", "&#x27;"],
+    correct: 1,
+    explanation: "الكيان `&#039;` (أو `&apos;` ولكن دعمه محدود) يُستخدم لعلامة الاقتباس المفردة.",
+  },
+  {
+   
+    question: "ما هي السمة التي تسمح بمنع تعديل قيمة حقل النموذج مع ضمان إرسالها مع النموذج؟",
+    options: ["disabled", "hidden", "readonly", "locked"],
+    correct: 2,
+    explanation: "السمة المنطقية `readonly` تمنع التعديل ولكن تسمح بإرسال القيمة.",
+  },
+  {
+    
+    question: "سمة `loading='lazy'` المطبقة على صورة تشير إلى المتصفح لـ:",
+    options: ["تحميل الصورة فوراً", "تنزيل الصورة فقط عندما يجعلها المستخدم مرئية (التمرير)", "تحميل الصورة بعد جميع CSS/JS", "تحميل الصورة بدقة عالية"],
+    correct: 1,
+    explanation: "القيمة `lazy` تسمح بتحميل الصور بشكل كسول (Lazy Loading) خارج إطار العرض الأولي (Viewport).",
+  },
+  {
+    
+    question: "ما هي القيمة الافتراضية لوسم `type='submit'` التي يتم عرضها على الزر؟",
+    options: ["Submit Query", "إرسال", "Click Me", "Submit"],
+    correct: 3,
+    explanation: "القيمة الافتراضية للزر هي 'Submit' أو 'إرسال' حسب لغة المتصفح.",
+  },
+  {
+    
+    question: "ما هي السمة التي، عند تعيينها على `<video>` أو `<audio>`، تسمح بتحميل الملف في حلقة دون تفاعل المستخدم؟",
+    options: ["repeat", "loop", "autoplay", "endless"],
+    correct: 1,
+    explanation: "السمة المنطقية `loop` تجعل الوسائط تُعاد من البداية عند الانتهاء.",
+  },
+  {
+    
+    question: "يُستخدم الوسم `<time>` لتمييز:",
+    options: ["عد تنازلي", "وقت أو تاريخ قابل للقراءة آلياً", "مدة الرسوم المتحركة", "طابع زمني للحدث"],
+    correct: 1,
+    explanation: "الوسم `< time>` يستخدم للدلالة على تاريخ أو وقت، مع سمة `datetime` القابلة للقراءة آلياً.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم لتمثيل فاصل سطر واحد (Line Break) دون إنشاء فقرة جديدة؟",
+    options: ["<p>", "<hr>", "<break>", "<br>"],
+    correct: 3,
+    explanation: "الوسم `<br>` (Line Break) يضيف فاصل سطر إجباري.",
+  },
+  {
+   
+    question: "سمة `rel='nofollow'` على رابط (`<a>`) تشير إلى محركات البحث لـ:",
+    options: ["عدم فهرسة صفحة الوجهة", "عدم متابعة الرابط لتصنيف SEO", "عدم عرض الرابط", "متابعة الرابط بأولوية منخفضة"],
+    correct: 1,
+    explanation: "السمة `rel='nofollow'` تمنع محركات البحث من اعتبار الرابط توصية.",
+  },
+  {
+   
+    question: "استخدام الوسم `<colgroup>` في جدول يسمح بـ:",
+    options: ["دمج جميع الأعمدة", "تعريف مجموعة من الأعمدة لتطبيق نمط", "إنشاء مجموعة من الصفوف", "جعل الجدول أكثر قابلية للقراءة"],
+    correct: 1,
+    explanation: "الوسم `< colgroup>` يُستخدم لتجميع الأعمدة لتطبيق تنسيق مشترك عليها.",
+  },
+  {
+    
+    question: "ما هي السمة التي تسمح بتعطيل ميزة التعبئة التلقائية للمتصفح لحقل نموذج؟",
+    options: ["autocomplete='off'", "autofill='false'", "disable-auto='true'", "no-fill"],
+    correct: 0,
+    explanation: "السمة `autocomplete='off'` تمنع المتصفح من اقتراح القيم التي تم إدخالها مسبقاً.",
+  },
+  {
+    
+    question: "ما هو الوسم السيميائي المناسب لوضع فيلم قصير أو مقطع فيديو مدمج ليس هو المحتوى الرئيسي؟",
+    options: ["<video>", "<img>", "<figure>", "<aside>"],
+    correct: 2,
+    explanation: "الوسم `< figure>` هو الأنسب لاحتواء أي وسائط ذاتية الشرح داخل سياق أكبر.",
+  },
+  {
+   
+    question: "في JavaScript، كيف يتم الوصول إلى قيمة سمة HTML `data-userID` على عنصر `monElement`؟",
+    options: ["monElement.data.userID", "monElement.getAttribute('data-userID')", "monElement.dataset.userid", "الخياران الأخيران"],
+    correct: 2,
+    explanation: "يتم الوصول إلى سمات `data-*` عبر خاصية `dataset` في JavaScript (مع تحويل حالة الأحرف من `data-user-id` إلى `dataset.userId`).",
+  },
+  {
+   
+    question: "هل الوسم `<button>` مفضل على `<input type='button'>` ولماذا؟",
+    options: ["لا، هما متماثلان", "نعم، لأنه يسمح بتضمين محتوى HTML (صور، إلخ) بالداخل", "لا، الـ `input` أكثر سيميائية", "نعم، لأنه أسرع في التحميل"],
+    correct: 1,
+    explanation: "الوسم `< button>` أكثر مرونة لأنه يمكن أن يحتوي على عناصر HTML أخرى (مثل الصور والأيقونات).",
+  },
+  {
+    
+    question: "ما هو عنوان URL لرابط تشعبي يؤدي إلى الصفحة الرئيسية (Root) للموقع الإلكتروني الحالي؟",
+    options: ["href='index.html'", "href='.'", "href='/'", "href='home'"],
+    correct: 2,
+    explanation: "الرابط `href='/'` يشير إلى جذر الموقع الحالي (Absolute Path).",
+  },
+  {
+    
+    question: "يُستخدم الوسم `<details>` لإنشاء:",
+    options: ["حقل إدخال تفاصيل النموذج", "قسم قابل للطي/الإخفاء مع عنوان (<summary>)", "ملاحظة في أسفل الصفحة", "كتلة معلومات للمطورين"],
+    correct: 1,
+    explanation: "الوسم `< details>` (بالاقتران مع `< summary>`) ينشئ عنصر واجهة مستخدم يمكن للمستخدم عرضه أو إخفاؤه.",
+  },
+  {
+   
+    question: "كيف يتم تحديد أن نقاط قائمة غير مرتبة يجب أن تكون دوائر فارغة؟",
+    options: ["<ul type='circle'>", "عبر CSS: `list-style-type: circle;`", "<ul bullets='circle'>", "عبر JavaScript"],
+    correct: 1,
+    explanation: "يتم التحكم في نمط نقاط القائمة (Circle, Square, Disc) بواسطة CSS.",
+  },
+  {
+   
+    question: "يُستخدم الوسم `<abbr>` سيميائياً لتمييز:",
+    options: ["اختصار أو اسم مختصر", "خطأ إملائي", "اسم مؤلف", "نص محذوف"],
+    correct: 0,
+    explanation: "الوسم `< abbr>`  يستخدم للاختصارات، وغالباً مع سمة `title` لتقديم النسخة الكاملة.",
+  },
+  {
+   
+    question: "ما هو الهيكل الصحيح لتعريف رأس الجدول؟",
+    options: ["<head>...</head>", "<thead>...</thead>", "<th>...</th>", "<caption>...</caption>"],
+    correct: 1,
+    explanation: "الوسم `< thead>` يحتوي على صفوف العناوين الرئيسية للجدول.",
+  },
+
+  {
+    
+    question: "ما هي سمة WAI-ARIA المستخدمة للإشارة إلى الحالة الحالية (موسّع/مطوي) لعنصر قابل للطي؟",
+    options: ["aria-selected", "aria-hidden", "aria-expanded", "aria-state"],
+    correct: 2,
+    explanation: "السمة `aria-expanded='true'` أو `'false'` تُستخدم لإعلام قارئات الشاشة بحالة عنصر قابل للتوسيع.",
+  },
+  {
+  
+    question: "ما هي سمة WAI-ARIA المستخدمة لوصف هدف عنصر عندما لا يكون النص المرئي وحده كافياً (مثل زر أيقونة)؟",
+    options: ["aria-label", "aria-description", "aria-title", "aria-text"],
+    correct: 0,
+    explanation: "السمة `aria-label` توفر تسمية نصية تقرأها قارئات الشاشة للعناصر التي لا تحتوي على تسمية مرئية.",
+  },
+  {
+   
+    question: "ما هو الوسم السيميائي المستخدم لعرض نتيجة عملية حسابية (غالباً ما تكون مرتبطة بالعنصر `<input type='range'>`)؟",
+    options: ["<result>", "<output>", "<calc>", "<data>"],
+    correct: 1,
+    explanation: "الوسم `< output>` مخصص لعرض نتيجة عملية أو حساب.",
+  },
+  {
+  
+    question: "ما هو الوسم المستخدم لعرض قياس عددي ضمن نطاق معين (مثل درجة الحرارة الحالية مقارنة بالحد الأقصى/الأدنى)؟",
+    options: ["<progress>", "<meter>", "<measure>", "<input type='range'>"],
+    correct: 1,
+    explanation: "الوسم `< meter>` يعرض قيمة قياسية داخل نطاق محدد (باستخدام سمات min, max, value, low, high).",
+  },
+  {
+   
+    question: "ما هو الوسم المستخدم لعرض تقدم مهمة (مثل التنزيل)؟",
+    options: ["<meter>", "<load>", "<progress>", "<track>"],
+    correct: 2,
+    explanation: "الوسم `< progress>` يمثل حالة إكمال مهمة ما.",
+  },
+  {
+ 
+    question: "ما هي قيمة السمة `rel` المستخدمة للإشارة إلى أن الرابط يؤدي إلى إصدار مترجم أو تمثيل آخر لنفس المحتوى؟",
+    options: ["rel='next'", "rel='alternate'", "rel='canonical'", "rel='related'"],
+    correct: 1,
+    explanation: "السمة `rel='alternate'` تُستخدم للربط بالإصدارات البديلة مثل الترجمات أو تنسيقات الطباعة.",
+  },
+  {
+   
+    question: "ما هي سمة `rel` المستخدمة للإشارة إلى الرابط المؤدي إلى الصفحة التالية في سلسلة من الصفحات؟",
+    options: ["rel='next'", "rel='forward'", "rel='follow'", "rel='page-next'"],
+    correct: 0,
+    explanation: "السمة `rel='next'` تستخدم للإشارة إلى الصفحة التالية في تسلسل.",
+  },
+  {
+    
+    question: "بالنسبة لمحركات البحث، ما هي قيمة السمة `name` المستخدمة في `<meta>` لمنع فهرسة الصفحة؟",
+    options: ["name='no-index'", "name='robots' content='noindex'", "name='keywords' content='none'", "name='index-status' content='block'"],
+    correct: 1,
+    explanation: "الوسم `<meta name='robots' content='noindex' >` يوجه روبوتات البحث لتجاهل الصفحة.",
+  },
+  {
+   
+    question: "ما هو وسم `<meta>` المستخدم لإجبار المتصفح على تحديث الصفحة بعد فترة تأخير معينة (مثل 5 ثوانٍ)؟",
+    options: ["<meta http-equiv='refresh' content='5'>", "<meta name='reload' content='5'>", "<meta name='delay' content='5'>", "<meta http-equiv='reload' content='5'>"],
+    correct: 0,
+    explanation: "الوسم `<meta http-equiv='refresh' content='5' >` يستخدم لإعادة تحميل الصفحة أو إعادة التوجيه بعد وقت معين.",
+  },
+  {
+    
+    question: "هل الوسم `<a>` (الرابط التشعبي) هو عنصر من نوع 'كتلة' أم 'داخلي' (inline) افتراضياً؟",
+    options: ["كتلة", "داخلي", "عائم", "سيميائي"],
+    correct: 1,
+    explanation: "الوسم `<a >` هو عنصر 'داخلي' افتراضياً.",
+  },
+  {
+   
+    question: "هل الوسم `<h1>` (العنوان) هو عنصر من نوع 'كتلة' أم 'داخلي' (inline) افتراضياً؟",
+    options: ["داخلي", "كتلة", "عائم", "مختلط"],
+    correct: 1,
+    explanation: "جميع وسوم العناوين (H1 إلى H6) هي عناصر 'كتلة' افتراضياً.",
+  },
+  {
+   
+    question: "ما هي سمة الوسم `<li>` (List Item) التي تسمح بتغيير القيمة العددية المعروضة في قائمة مرتبة (`<ol>`)؟",
+    options: ["start", "index", "value", "order"],
+    correct: 2,
+    explanation: "السمة `value` على `<li>` تسمح ببدء الترقيم من قيمة معينة في القائمة المرتبة.",
+  },
+  {
+   
+    question: "ما هي السمة التي يجب إضافتها إلى الوسم `<form>` للسماح بإرسال الملفات (مثل الصور أو المستندات)؟",
+    options: ["method='upload'", "enctype='multipart/form-data'", "type='file'", "encoding='binary'"],
+    correct: 1,
+    explanation: "السمة `enctype='multipart/form-data'` ضرورية لترميز البيانات الثنائية للملفات.",
+  },
+  {
+    
+    question: "ما هو نوع الحقل (input) في HTML5 المستخدم لإدخال عناوين الويب ويُفعِّل التحقق الأصلي من التنسيق؟",
+    options: ["type='text'", "type='link'", "type='uri'", "type='url'"],
+    correct: 3,
+    explanation: "النوع `type='url'` يتحقق من أن الإدخال يتبع تنسيق عنوان URL.",
+  },
+  {
+    
+    question: "ما هو نوع الحقل (input) في HTML5 المُحسَّن لإدخال أرقام الهواتف (على الرغم من أن التحقق يتم إدارته عادةً بواسطة `pattern`)؟",
+    options: ["type='phone'", "type='tel'", "type='number'", "type='contact'"],
+    correct: 1,
+    explanation: "النوع `type='tel'` يفتح لوحة المفاتيح الرقمية على الأجهزة المحمولة.",
+  },
+  {
+    
+    question: "يُستخدم الوسم `<source>` داخل وسوم `<picture>`، `<audio>`، و `<video>` لـ:",
+    options: ["تحديد عناصر التحكم في التشغيل", "تحديد مصادر ملفات/صور متعددة ومختلفة", "تحديد المصدر الرئيسي فقط", "تحديد عنوان الوسائط"],
+    correct: 1,
+    explanation: "الوسم `<source>` يسمح بتوفير خيارات متعددة للمتصفح للاختيار من بينها (على سبيل المثال، تنسيقات مختلفة أو دقة مختلفة).",
+  },
+  {
+    
+    question: "في الجداول، ما هي وظيفة الوسم `<tfoot>`؟",
+    options: ["احتواء عنوان الجدول", "احتواء الصف الأول من الجدول", "احتواء تذييل (ملخص/ملاحظات) الجدول", "لم يعد مستخدماً في HTML5"],
+    correct: 2,
+    explanation: "الوسم `< tfoot>` يحتوي على معلومات تلخيصية أو إجمالية للجدول.",
+  },
+  {
+    
+    question: "ما هو الوسم السيميائي المناسب لاحتواء اقتباس قصير داخل السطر؟",
+    options: ["<blockquote>", "<cite>", "<q>", "<quote>"],
+    correct: 2,
+    explanation: "الوسم `<q >`  يستخدم للاقتباسات القصيرة داخل النص.",
+  },
+  {
+   
+    question: "ما هو الوسم السيميائي المستخدم لتمييز كتلة من الكود أو عينة من ناتج الكمبيوتر؟",
+    options: ["< samp>", "< pre>", "< code>", "< data>"],
+    correct: 2,
+    explanation: "الوسم `< code>` يستخدم لتمييز الكود البرمجي.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم لتمثيل متغير في سياق البرمجة أو الرياضيات؟",
+    options: ["< code>", "< var>", "< data>", "< samp>"],
+    correct: 1,
+    explanation: "الوسم `< var>`  يستخدم لتعريف متغير.",
+  },
+  {
+   
+    question: "ما هو كيان HTML المستخدم لعرض سهم إلى اليسار (←)؟",
+    options: ["&leftarrow;", "&larr;", "&left;", "&#8592;"],
+    correct: 1,
+    explanation: "الكيان `&larr;` هو الرمز المسمى لـ Left Arrow.",
+  },
+  {
+    
+    question: "ما هو كيان HTML المستخدم لعرض علامة 'الوصل' (&)؟",
+    options: ["&et;", "&amp;", "&and;", "&comma;"],
+    correct: 1,
+    explanation: "الكيان `&amp;` (Ampersand) يُستخدم لعرض الرمز '&' لتجنب تفسيره كبداية لكيان HTML آخر.",
+  },
+  {
+    
+    question: "خاصية `location.hash` في JavaScript تتوافق مع أي جزء من عنوان URL في HTML؟",
+    options: ["البروتوكول (http/https)", "مسار الملف", "سلسلة الاستعلام (?key=value)", "مُعرِّف الجزء (#anchor)"],
+    correct: 3,
+    explanation: "الـ **hash** يشير إلى معرّف الجزء (#anchor) على الصفحة.",
+  },
+  {
+   
+    question: "أي من العناصر التالية هو واجهة برمجة تطبيقات تخزين البيانات على جانب العميل الأصلي في HTML5؟",
+    options: ["Cookies", "SessionStorage", "SQL Database", "IndexedDB"],
+    correct: 1,
+    explanation: "يعد `SessionStorage` (و `LocalStorage`) جزءاً من واجهة Web Storage API في HTML5.",
+  },
+  {
+   
+    question: "ما هو الوسم السيميائي المستخدم لاحتواء ملاحظة أو معلومات ثانوية (مشابه لـ `<aside>`، ولكن داخل التدفق)؟",
+    options: ["<note>", "<article>", "<details>", "<div>"],
+    correct: 2,
+    explanation: "الوسم `< details>` يستخدم لاحتواء معلومات إضافية يمكن عرضها أو إخفاؤها.",
+  },
+  {
+   
+    question: "السمة الشاملة `contenteditable` تُستخدم لـ:",
+    options: ["تحديد ما إذا كان المحتوى مرئياً", "السماح للمستخدم بتعديل محتوى العنصر مباشرة في المتصفح", "تحديد نوع محتوى العنصر", "تحديد لغة المحتوى"],
+    correct: 1,
+    explanation: "السمة `contenteditable='true'` تحول العنصر إلى محرر نصوص مباشر.",
+  },
+  {
+    
+    question: "ما هي السمة الشاملة المستخدمة لتحديد اتجاه النص (من اليسار إلى اليمين أو من اليمين إلى اليسار)؟",
+    options: ["lang", "text-direction", "dir", "direction"],
+    correct: 2,
+    explanation: "السمة `dir` بقيم `ltr` أو `rtl` تحدد اتجاه النص.",
+  },
+  {
+   
+    question: "السمة الشاملة `tabindex='0'` على عنصر تشير إلى أن العنصر:",
+    options: ["مستبعد من ترتيب الجدولة", "هو الأول في ترتيب الجدولة", "يمكن تمييزه والتنقل فيه بالتسلسل (متاح عبر لوحة المفاتيح)", "غير مرئي لقارئات الشاشة"],
+    correct: 2,
+    explanation: "القيمة `tabindex='0'` تجعل العنصر قابلاً للتركيز بواسطة لوحة المفاتيح وفقاً لترتيب DOM الطبيعي.",
+  },
+  {
+    
+    question: "ما هي السمة التي، عند تطبيقها على زر، تسمح بربط الزر بوضوح بنموذج معين بواسطة معرّفه (حتى لو كان خارج الوسم `<form>`)؟",
+    options: ["target", "form", "action", "link"],
+    correct: 1,
+    explanation: "السمة `form` تربط الزر بمعرّف `id` لنموذج آخر في الصفحة.",
+  },
+  {
+    
+    question: "ما هو نوع الحقل (input) في HTML5 المستخدم لحقول البحث، والذي غالباً ما يوفر وظائف أصلية مثل زر 'مسح'؟",
+    options: ["type='text'", "type='search'", "type='query'", "type='find'"],
+    correct: 1,
+    explanation: "النوع `type='search'` هو النوع السيميائي لحقول البحث.",
+  },
+  {
+    
+    question: "السمة `minlength` في `<input type='text'>` تسمح بتحديد:",
+    options: ["القيمة العددية الدنيا", "الحد الأدنى لعدد الأحرف المطلوبة", "الحد الأدنى لعرض الحقل", "الحد الأدنى لعدد الأسطر"],
+    correct: 1,
+    explanation: "السمة `minlength` تحدد الحد الأدنى لعدد الأحرف (للتحقق من صحة الإدخال من جانب العميل).",
+  },
+  {
+   
+    question: "ما هي السمة المستخدمة في مجموعة من أزرار الراديو لضمان تحديد واحد فقط في كل مرة؟",
+    options: ["id", "class", "value", "name"],
+    correct: 3,
+    explanation: "أزرار الراديو يجب أن تشترك في نفس قيمة السمة `name` لتشكيل مجموعة.",
+  },
+  {
+    
+    question: "ما هي الصيغة الصحيحة لتضمين ملف SVG (رسومات متجهة قابلة للتطوير) مباشرة في HTML (inline SVG)؟",
+    options: ["<img src='file.svg'>", "<embed src='file.svg'>", "<svg>...</svg> (مع كود المتجه بالداخل)", "<object data='file.svg'>"],
+    correct: 2,
+    explanation: "تضمين SVG مباشرة يتطلب استخدام الوسم `< svg>` مع جميع بيانات المسار داخله. ",
+  },
+  {
+   
+    question: "يُستخدم الوسم `<cite>` سيميائياً لتمييز:",
+    options: ["اقتباس طويل", "عنوان عمل (كتاب، أغنية، فيلم)", "اسم مؤلف اقتباس", "حقوق النشر (Copyright)"],
+    correct: 1,
+    explanation: "الوسم `< cite>` يستخدم لتمييز عنوان المصدر الإبداعي (مثل اسم كتاب).",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم للإشارة إلى تصحيح أو محتوى تم حذفه (مشطوب عليه) من مستند؟",
+    options: ["<b>", "<mark>", "<s>", "<del>"],
+    correct: 3,
+    explanation: "الوسم `< del>`  يمثل المحتوى المحذوف.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم للإشارة إلى محتوى جديد تم إدراجه في مستند؟",
+    options: ["<ins>", "<a>", "<u>", "<mark>"],
+    correct: 0,
+    explanation: "الوسم `< ins>`  يمثل المحتوى المضاف.",
+  },
+  {
+    
+    question: "كيف يتم تحديد أن طريقة HTTP POST يجب أن تستخدم لإرسال النموذج؟",
+    options: ["<form type='post'>", "<form action='post'>", "<form method='POST'>", "<form submit='POST'>"],
+    correct: 2,
+    explanation: "السمة `method='POST'` تحدد طريقة إرسال البيانات.",
+  },
+  {
+   
+    question: "ما هو الوسم المستخدم لتعريف المناطق القابلة للنقر (Maps) على صورة؟",
+    options: ["<click-map>", "<area>", "<section>", "<img>"],
+    correct: 1,
+    explanation: "الوسم `< area>` يحدد المناطق القابلة للنقر ضمن وسم `<map >` المرتبط بصورة.",
+  },
+  {
+   
+    question: "يُستخدم الوسم `<data>` لـ:",
+    options: ["تخزين بيانات JavaScript", "إعطاء قيمة قابلة للقراءة آلياً لمحتوى قابل للقراءة بشرياً", "احتواء بيانات النموذج", "تخزين سمات مخصصة"],
+    correct: 2,
+    explanation: "الوسم `< data>` يربط قيمة قابلة للقراءة آلياً (باستخدام سمة `value`) بمحتوى نصي.",
+  },
+  {
+    
+    question: "إذا كنت تريد أن يتصرف عنصر داخلي ككتلة (لإعطائه عرضاً وارتفاعاً)، ما هي خاصية CSS التي يجب استخدامها؟",
+    options: ["display: inline-block;", "display: block;", "display: inline;", "float: left;"],
+    correct: 0,
+    explanation: "القيمة `display: inline-block;` تجمع بين خصائص العناصر الداخلية (التدفق في نفس السطر) وعناصر الكتلة (تحديد العرض والارتفاع).",
+  },
+  {
+  
+    question: "السمة `media` على وسم `<link>` تُستخدم لـ:",
+    options: ["تحديد مسار ملف CSS", "تحديد عنوان URL الأساسي", "الإشارة إلى ما إذا كانت ورقة الأنماط تنطبق على الشاشة، الطباعة، أو كليهما", "تحديد لغة المستند"],
+    correct: 2,
+    explanation: "السمة `media` تحدد استعلامات الوسائط (Media Queries) التي يجب أن تتطابق معها ورقة الأنماط.",
+  },
+  {
+    
+    question: "ما هو الوسم السيميائي المناسب لـ: نص برمجي صغير، مثال على ناتج، أو إدخال مستخدم من لوحة المفاتيح؟",
+    options: ["<output>", "<kbd>", "<code>", "<data>"],
+    correct: 1,
+    explanation: "الوسم `< kbd>`  يستخدم لتمييز إدخال لوحة المفاتيح.",
+  },
+  {
+    
+    question: "ما هو الوسم الذي يسمح بإنشاء خط فاصل أفقي بين العناصر؟",
+    options: ["<br>", "<line>", "<separator>", "<hr>"],
+    correct: 3,
+    explanation: "الوسم `< hr>`  يمثل فاصل مواضيعي على شكل خط أفقي.",
+  },
+  {
+   
+    question: "ما هي السمة التي، عند تطبيقها على حقل نموذج، تسمح بإعطاء التركيز تلقائياً لهذا الحقل عند تحميل الصفحة؟",
+    options: ["focused", "select", "autofocus", "default"],
+    correct: 2,
+    explanation: "السمة المنطقية `autofocus` تعطي التركيز الأولي للحقل.",
+  },
+  {
+   
+    question: "كيف يتم عكس ترتيب ترقيم قائمة مرتبة (`<ol>`)؟",
+    options: ["<ol order='desc'>", "<ol sort='reverse'>", "<ol reversed>", "<ol direction='rtl'>"],
+    correct: 2,
+    explanation: "السمة المنطقية `reversed` تعكس ترتيب ترقيم القائمة المرتبة.",
+  },
+  {
+    
+    question: "ما هو الوسم السيميائي الحاوي لصورة أو وسائط، مما يسمح لها بالحصول على تعليق توضيحي؟",
+    options: ["<picture>", "<img>", "<figure>", "<div>"],
+    correct: 2,
+    explanation: "الوسم `< figure>` هو الحاوية السيميائية لـ `< figcaption>`.",
+  },
+  {
+   
+    question: "ما هي السمة الحاسمة لغرض الوصولية (Accessibility) لوسمي `<audio>` و `<video>` للإشارة إلى لغة مسارات الترجمات/الشروحات؟",
+    options: ["lang", "label", "kind", "srclang"],
+    correct: 3,
+    explanation: "السمة `srclang` في الوسم `< track>` تحدد لغة ملف الترجمة.",
+  },
+  {
+   
+    question: "يمكن أن تكون قيمة السمات `data-*` أي سلسلة من الأحرف، بما في ذلك كود JSON؟",
+    options: ["نعم", "لا، أرقام فقط", "لا، نص عادي فقط", "سلاسل قصيرة فقط"],
+    correct: 0,
+    explanation: "يمكن أن تحتوي سمات `data-*` على أي بيانات سلسلة، بما في ذلك سلاسل JSON التي يمكن تحليلها بواسطة JavaScript.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم لتمييز النص الذي هو عنوان لعمل (مثل فيلم أو أغنية)؟",
+    options: ["<mark>", "<blockquote>", "<em>", "<cite>"],
+    correct: 3,
+    explanation: "الوسم `< cite>` يستخدم لتمييز عنوان المصدر الإبداعي.",
+  },
+  {
+    
+    question: "السمة `novalidate` على الوسم `<form>` تُستخدم لـ:",
+    options: ["تعطيل التحقق من جانب الخادم", "تعطيل التحقق من HTML5 (من جانب العميل) لجميع الحقول", "جعل النموذج غير مرئي", "الإشارة إلى أن النموذج يستخدم JavaScript للتحقق"],
+    correct: 1,
+    explanation: "السمة المنطقية `novalidate` تتجاوز آليات التحقق الافتراضية للمتصفح (مثل `required` و `pattern`).",
+  },
+
+  {
+   
+    question: "ما هي واجهة برمجة تطبيقات HTML5 المستخدمة للحصول على الموقع الجغرافي للمستخدم؟",
+    options: ["Device API", "Storage API", "Geolocation API", "WebSockets"],
+    correct: 2,
+    explanation: "واجهة `Geolocation API` تسمح بالحصول على إحداثيات الموقع الجغرافي للمستخدم.",
+  },
+  {
+    
+    question: "ما هي واجهة برمجة تطبيقات HTML5 التي تسمح بالاتصال ثنائي الاتجاه في الوقت الحقيقي بين العميل والخادم عبر اتصال واحد؟",
+    options: ["AJAX", "WebRTC", "WebSockets", "Server-Sent Events"],
+    correct: 2,
+    explanation: "واجهة `WebSockets` API توفر اتصالاً مستمراً (Full-Duplex) بين العميل والخادم.",
+  },
+  {
+   
+    question: "ما هي آلية HTML5/JavaScript التي تسمح بتنفيذ السكربتات في الخلفية دون حظر واجهة المستخدم؟",
+    options: ["Async/Await", "Web Workers", "WebSockets", "setTimeout"],
+    correct: 1,
+    explanation: "تسمح `Web Workers` بتشغيل سكربتات في خيوط (Threads) منفصلة لتحرير الخيط الرئيسي لواجهة المستخدم.",
+  },
+  {
+    
+    question: "ما هو نوع الحقل (input) في HTML5 المستخدم للتواريخ والأوقات بدون معلومات المنطقة الزمنية؟",
+    options: ["type='date'", "type='time'", "type='datetime'", "type='datetime-local'"],
+    correct: 3,
+    explanation: "النوع `type='datetime-local'` يسمح باختيار التاريخ والوقت المحلي.",
+  },
+  {
+ 
+    question: "سمة `integrity` على وسم `<script>` أو `<link>` تُستخدم لـ:",
+    options: ["التحقق من حجم الملف", "ضمان أن الملف لن يتم تعديله بواسطة شبكة توصيل المحتوى (CDN)", "تحديد لغة السكربت", "تحديد عنوان URL الأساسي"],
+    correct: 1,
+    explanation: "السمة `integrity` (Subresource Integrity - SRI) تستخدم لضمان أمان الموارد الخارجية عبر التشفير.",
+  },
+  {
+   
+    question: "ما هي الصيغة الصحيحة لربط ملف سكربت JavaScript خارجي في الوضع 'المؤجل' (Deferred)؟",
+    options: ["<script src='file.js' async>", "<script src='file.js' defer>", "<script src='file.js' delay>", "<script src='file.js' load='lazy'>"],
+    correct: 1,
+    explanation: "السمة `defer` تقوم بتأجيل تنفيذ السكربت حتى يتم تحليل DOM بالكامل.",
+  },
+  {
+    
+    question: "سمة `async` على وسم `<script>` تشير إلى المتصفح لـ:",
+    options: ["تفويض السكربت إلى Web Worker", "تنزيل السكربت وتنفيذه بمجرد توفره، مما قد يؤدي إلى حظر العرض", "تنفيذ السكربت فقط بعد حدث `load`", "تنفيذ السكربت في وضع غير حاجب فقط"],
+    correct: 1,
+    explanation: "السمة `async` تسمح بتحميل وتنفيذ السكربت بشكل غير متزامن، وقد يوقف تحليل DOM مؤقتاً عند التنفيذ.",
+  },
+  {
+   
+    question: "ما هو `role` ARIA المناسب لعنصر يحتوي على المحتوى الرئيسي للصفحة، مكملاً للوسم `<main>`؟",
+    options: ["role='navigation'", "role='banner'", "role='main'", "role='article'"],
+    correct: 2,
+    explanation: "يتم استخدام `role='main'` لتمييز المحتوى الأساسي للصفحة لإمكانية الوصول (Accessibility).",
+  },
+  {
+    
+    question: "سمة `aria-hidden='true'` على عنصر تشير إلى قارئات الشاشة أن هذا العنصر يجب أن يكون:",
+    options: ["يُقرأ بأولوية عالية", "يتم تجاهله ولا يُقرأ", "يُقرأ في وضع التنقل فقط", "يتم عرضه مرئياً على الشاشة"],
+    correct: 1,
+    explanation: "السمة `aria-hidden='true'` تخفي العنصر عن قارئات الشاشة.",
+  },
+  {
+    
+    question: "السمة `list` في `<input>` مرتبطة بأي وسم لتوفير الاقتراحات؟",
+    options: ["<select>", "<options>", "<datalist>", "<autocomplete>"],
+    correct: 2,
+    explanation: "الوسم `< datalist>` يوفر قائمة خيارات مقترحة للحقل المرتبط.",
+  },
+  {
+    
+    question: "ما هو نوع الحقل (input) في HTML5 المستخدم لإدخال فاصل زمني أو نطاق رقمي بواجهة شريط التمرير (Slider)؟",
+    options: ["type='range'", "type='number'", "type='slider'", "type='level'"],
+    correct: 0,
+    explanation: "النوع `type='range'` يوفر شريط تمرير لاختيار قيمة رقمية ضمن نطاق.",
+  },
+  {
+    
+    question: "يُستخدم الوسم `<samp>` سيميائياً لتمثيل:",
+    options: ["كتلة من كود المصدر", "عنوان عمل", "مثال على ناتج برنامج حاسوبي", "متغير رياضي"],
+    correct: 2,
+    explanation: "الوسم `< samp>` يستخدم لتمثيل مخرجات برنامج كمبيوتر.",
+  },
+  {
+   
+    question: "يُستخدم الوسم `<dfn>` لتمييز:",
+    options: ["اختصار", "تعريف مصطلح", "كتلة كود", "فاصل سطر"],
+    correct: 1,
+    explanation: "الوسم `< dfn>`  يستخدم لتعريف مصطلح جديد.",
+  },
+  {
+    
+    question: "ما هو الوسم المستخدم لتحديد الرابط إلى النسخة القانونية (Canonical) لصفحة ما (لـ SEO، إذا كانت عناوين URL متعددة تؤدي إلى نفس المحتوى)؟",
+    options: ["<link rel='canonical' href='...' />", "<meta name='canonical' content='...'>", "<link rel='main' href='...' />", "<meta name='original' content='...'>"],
+    correct: 0,
+    explanation: "الوسم `<link rel='canonical' >` يحدد النسخة المفضلة من الصفحة لمحركات البحث.",
+  },
+  {
+    
+    question: "ما هي قيمة السمة `rel` المستخدمة للإشارة إلى أن الرابط يفتح على موقع خارجي، مما يحسن الأمان والأداء؟",
+    options: ["rel='external'", "rel='safe'", "rel='noopener'", "rel='secure'"],
+    correct: 2,
+    explanation: "السمة `rel='noopener'` (غالباً مع `rel='noreferrer'`) تمنع الصفحة المفتوحة من التحكم في الصفحة الأصلية عبر JavaScript.",
+  },
+  {
+   
+    question: "سمة `poster` على وسم `<video>` تُستخدم لـ:",
+    options: ["تحديد عنوان الفيديو", "تحديد مصدر الفيديو الرئيسي", "عرض صورة ثابتة قبل بدء التشغيل", "تحديد الصورة المصغرة للفيديو"],
+    correct: 2,
+    explanation: "السمة `poster` تحدد صورة ثابتة لعرضها قبل تشغيل الفيديو.",
+  },
+  {
+    
+    question: "ما هي السمة في وسم `<img>` المستخدمة لتقديم تلميحات للمتصفح حول حجم الملف الذي سيتم تنزيله (لعرض الحاوية قبل تحميل الصورة)؟",
+    options: ["alt", "title", "width و height", "src"],
+    correct: 2,
+    explanation: "تحديد `width` و `height` يساعد المتصفح على حجز مساحة للصورة مسبقاً، مما يمنع تحول التصميم (Layout Shift).",
+  },
+  {
+   
+    question: "افتراضياً، ما هو `type` الوسم `<button>` إذا لم يتم تحديد سمة `type`؟",
+    options: ["button", "submit", "reset", "text"],
+    correct: 1,
+    explanation: "النوع الافتراضي هو `submit`، والذي يؤدي إلى إرسال النموذج إذا كان داخل وسم `<form>`.",
+  },
+  {
+    
+    question: "ما هو كيان HTML لكود رمز العلامة التجارية المسجلة (®)؟",
+    options: ["&copy;", "&trade;", "&reg;", "&#174;"],
+    correct: 2,
+    explanation: "الكيان `&reg;` هو الرمز المسمى لـ Registered Trade Mark.",
+  },
+  {
+    
+    question: "ما هي سمة الوسم `<html>` المستخدمة للإشارة إلى لغة محتوى الصفحة لمحركات البحث وإمكانية الوصول؟",
+    options: ["charset", "lang", "dir", "locale"],
+    correct: 1,
+    explanation: "السمة `lang` على `< html>` تحدد اللغة الرئيسية للمستند (مثل `<html lang='ar' >`).",
+  },
+  {
+   
+    question: "السمة `autocomplete='new-password'` تُستخدم لـ:",
+    options: ["إنشاء كلمة مرور قوية تلقائياً", "مطالبة المتصفح بعدم حفظ كلمة المرور هذه أبداً", "الإشارة إلى أن الحقل يتعلق بكلمة مرور جديدة يجب حفظها", "تعطيل الإدخال التلقائي"],
+    correct: 2,
+    explanation: "هذه السمة تساعد المتصفحات على فهم سياق حقل كلمة المرور الجديد لتوفير خيار الحفظ.",
+  },
+  {
+   
+    question: "السمة `for` في الوسم `<label>` مرتبطة بأي سمة لحقل النموذج المرتبط؟",
+    options: ["name", "class", "id", "value"],
+    correct: 2,
+    explanation: "يجب أن تتطابق قيمة `for` في `< label>` مع `id` الحقل المرتبط.",
+  },
+  {
+    
+    question: "يُستخدم الوسم `<dialog>` لإنشاء:",
+    options: ["حقل إدخال نصي", "صندوق حوار تفاعلي أو مشروط (Modal)", "تذييل صفحة", "حاوية للأشكال"],
+    correct: 1,
+    explanation: "الوسم `< dialog>` يستخدم لتمثيل مربع حوار أو نافذة منبثقة تفاعلية.",
+  },
+  {
+   
+    question: "كيف يتم إنشاء رابط يكون عنوان URL له نسبياً (مسار في نفس شجرة الملفات)؟",
+    options: ["<a href='/path/file.html'></a>", "<a href='path/file.html'></a>", "<a href='http://site/path/file.html'></a>", "الخياران الأولان"],
+    correct: 3,
+    explanation: "الرابط النسبي يمكن أن يكون بالنسبة للجذر (`/`) أو بالنسبة للمجلد الحالي (`path/file.html`).",
+  },
+  {
+   
+    question: "سمة `scope='col'` على وسم `<th>` تُستخدم لـ:",
+    options: ["تحديد عرض العمود", "الإشارة إلى أن العنوان ينطبق على خلايا عموده (إمكانية الوصول)", "دمج خلايا العمود", "تحديد ارتفاع العمود"],
+    correct: 1,
+    explanation: "السمة `scope='col'` تحدد خلايا العنوان في عمود معين لإمكانية الوصول إلى الجدول.",
+  },
+  {
+   
+    question: "ما هي السمة التي، عند تطبيقها على زر الإرسال، تسمح بتجاوز عنوان URL الخاص بالـ `action` المحدد في الوسم `<form>` الأب؟",
+    options: ["formtarget", "formmethod", "formaction", "formsubmit"],
+    correct: 2,
+    explanation: "السمة `formaction` تسمح للزر بإرسال النموذج إلى عنوان URL مختلف عن عنوان النموذج الافتراضي.",
+  },
+  {
+   
+    question: "ما هو نوع MIME المستخدم عادةً لصور JPEG؟",
+    options: ["image/png", "text/image", "image/jpeg", "application/jpg"],
+    correct: 2,
+    explanation: "النوع القياسي لـ MIME لصور JPEG هو `image/jpeg`.",
+  },
+  {
+    
+    question: "يُستخدم الوسم `<wbr>` (Word Break Opportunity) لـ:",
+    options: ["إنشاء فاصل سطر إجباري", "الإشارة إلى مكان يمكن قطع كلمة فيه (فاصل سطر) إذا كانت الحاوية ضيقة جداً", "إدراج مسافة غير قابلة للكسر", "تمييز كلمة مهمة"],
+    correct: 1,
+    explanation: "الوسم `< wbr>` يحدد نقطة كسر اختيارية في الكلمة الطويلة عندما لا تكون هناك مساحة كافية.",
+  },
+  {
+   
+    question: "سمة `hreflang` على رابط (`<a>`) تُستخدم لـ:",
+    options: ["تحديد لغة المستند الحالي", "تحديد لغة المستند المرتبط", "تحديد ترميز الرابط", "فرض الفتح في نافذة جديدة"],
+    correct: 1,
+    explanation: "السمة `hreflang` تشير إلى لغة المستند الهدف.",
+  },
+ 
+  { 
+    question:  "ما هي الصيغة الصحيحة لتعليق شرطي، والذي كان يستخدم تاريخياً لاستهداف متصفح Internet Explorer فقط؟",
+    options: ["", "//[if IE]", "/* [if IE] */", ""],
+    correct: 0,
+    explanation: "التعليقات الشرطية كانت طريقة خاصة بـ Internet Explorer لتمييز كود معين لنسخ محددة منه.",
+  },
+  {
+   
+    question: "في وسم `<source>` داخل `<picture>`، تُستخدم سمة `media` لـ:",
+    options: ["تحديد حجم الصورة", "تحديد استعلام وسائط CSS لتحميل الصورة المناسبة", "تحديد نوع MIME للصورة", "الإشارة إلى النص البديل"],
+    correct: 1,
+    explanation: "السمة `media` تحتوي على استعلام وسائط CSS، ويتم تحميل الصورة المقابلة إذا كان الاستعلام صحيحاً (استجابة العرض).",
+  },
+  {
+    
+    question: "ما هي السمة المستخدمة على عنصر الوسائط لتعطيل الصوت افتراضياً؟",
+    options: ["volume='0'", "silent", "muted", "controls='false'"],
+    correct: 2,
+    explanation: "السمة المنطقية `muted` تجعل الوسائط مكتومة.",
+  },
+  {
+   
+    question: "سمة `formnovalidate` على زر الإرسال تسمح بـ:",
+    options: ["تعطيل JavaScript على النموذج", "تعطيل التحقق من جانب العميل لهذا الإرسال المحدد", "جعل الزر غير مرئي", "فرض التحقق بواسطة JavaScript"],
+    correct: 1,
+    explanation: "السمة `formnovalidate` تجعل عملية إرسال النموذج هذه تتخطى التحقق من HTML5.",
+  },
+  {
+    
+    question: "لحقل بطاقة الائتمان، ما هي سمة `autocomplete` التي تسمح بتحديد حقل الاسم على البطاقة سيميائياً؟",
+    options: ["autocomplete='cc-name'", "autocomplete='card-holder'", "autocomplete='full-name'", "autocomplete='name'"],
+    correct: 0,
+    explanation: "القيمة `autocomplete='cc-name'` تحدد اسم حامل بطاقة الائتمان.",
+  },
+  {
+   
+    question: "ما هي السمة الشاملة في HTML5 التي تسمح بجعل عنصر قابلاً للسحب (draggable) بواسطة المستخدم؟",
+    options: ["movable='true'", "drag='true'", "draggable='true'", "data-drag='true'"],
+    correct: 2,
+    explanation: "السمة `draggable='true'` تُفعل خاصية السحب والإفلات للمتصفح.",
+  },
+  {
+   
+    question: "يُستخدم الوسم `<hgroup>` لـ:",
+    options: ["تجميع روابط تنقل متعددة", "تجميع مجموعة من وسوم العنوان (h1, h2, إلخ) التي تشكل عنواناً فريداً", "إنشاء مجموعة من الفقرات", "العناوين من المستوى 1 فقط"],
+    correct: 1,
+    explanation: "الوسم `< hgroup>` يستخدم لتجميع العناوين والرؤوس الفرعية كعنوان واحد (مثل عنوان رئيسي وعنوان فرعي).",
+  },
+  {
+   
+    question: "ما هي سمة الوسم `<textarea>` المستخدمة لتحديد أن إدخال المستخدم لا يجب أن ينقطع بفواصل أسطر تلقائية (من جانب الخادم)؟",
+    options: ["wrap='off'", "nowrap", "wrap='hard'", "wrap='soft'"],
+    correct: 3,
+    explanation: "القيمة `wrap='soft'` (افتراضي) ترسل النص دون إضافة فواصل أسطر، بينما `wrap='hard'` يرسل الفواصل المعروضة.",
+  },
+  {
+   
+    question: "ما هو `role` ARIA المستخدم لتحديد عنصر كتحذير أو معلومات مهمة (يُقرأ تلقائياً بواسطة قارئات الشاشة)؟",
+    options: ["role='alert'", "role='info'", "role='status'", "role='warning'"],
+    correct: 0,
+    explanation: "السمة `role='alert'` تستخدم للرسائل العاجلة التي يجب إبلاغ المستخدم بها فوراً.",
+  },
+  {
+   
+    question: "ما هي قاعدة التسمية لسمات `data-*`؟",
+    options: ["يجب أن تبدأ بـ `data-` ولا يمكن أن تحتوي إلا على أحرف صغيرة", "يجب أن تبدأ بـ `data-` ولا يمكن أن تحتوي إلا على أرقام", "يجب أن تبدأ بـ `data-` ويمكن أن تشمل الواصلات، ولكن بدون مسافات", "يمكن تسميتها بأي شكل طالما أنها ليست كلمات رئيسية في HTML"],
+    correct: 2,
+    explanation: "يجب أن تتبع أسماء سمات `data-*` قاعدة التسمية المحددة ويجب أن تبدأ بـ `data-`.",
+  },
+  {
+   
+    question: "يُستخدم الوسم `<bdi>` (Bidirectional Isolation) لـ:",
+    options: ["فرض اتجاه النص من اليسار إلى اليمين", "عزل جزء من النص الذي اتجاهه غير معروف (مثل اسم المستخدم) عن اتجاهات النص الأخرى", "جعل النص غامقاً", "تجاهل تنسيق CSS"],
+    correct: 1,
+    explanation: "الوسم `<bdi>` يستخدم لعزل جزء من النص عن اتجاه النص المحيط به، وهو مفيد للغات من اليمين إلى اليسار (RTL) مثل العربية.",
+  },
+  {
+   
+    question: "ما هو الوسم الذي، عند وضعه في بداية `<head>`، يستخدم لتحسين عرض الصفحات للطباعة؟",
+    options: ["<link rel='stylesheet' media='print'>", "<meta name='print-ready'>", "<link rel='print' href='...'>", "لا شيء، المتصفح يدير كل شيء"],
+    correct: 0,
+    explanation: "يتم استخدام `media='print'` لربط ورقة أنماط مخصصة للطباعة.",
+  },
+  {
+    
+    question: "ما هو الوسم المناسب لتمييز تعبير عادي أو صيغة رياضية؟",
+    options: ["<regex>", "<math>", "<code>", "<var>"],
+    correct: 1,
+    explanation: "الوسم `< math>` يمثل التعبيرات الرياضية (وهو جزء من مواصفات MathML المدمجة في HTML5).",
+  },
+  {
+    
+    question: "تُستخدم سمة `title` على حقل مع `pattern` لـ:",
+    options: ["تحديد نص الـ placeholder", "تحديد القيمة الافتراضية", "توفير رسالة خطأ التحقق (النافذة المنبثقة الأصلية)", "ربط الحقل بتسمية"],
+    correct: 2,
+    explanation: "يستخدم المتصفح قيمة `title` كرسالة خطأ للتحقق من صحة `pattern`.",
+  },
+  {
+   
+    question: "سمة `ping` على رابط (`<a>`) تُستخدم لـ:",
+    options: ["التحقق مما إذا كان الرابط نشطاً", "إرسال إشعارات تتبع إلى عناوين URL المحددة عند النقر", "عرض فقاعة مساعدة", "فتح الرابط في صندوق حوار مشروط"],
+    correct: 1,
+    explanation: "السمة `ping` (التي أصبحت مهملة) كانت تسمح بإرسال إشعارات عند النقر على الرابط.",
+  },
+  {
+   
+    question: "ما هي السمة التي، عند تطبيقها على الوسم `<html>`، تسمح بتنفيذ سكربت JavaScript عند التحميل الكامل للصفحة وجميع أصولها (صور، إلخ)؟",
+    options: ["onload", "onready", "oncomplete", "onclick"],
+    correct: 0,
+    explanation: "الحدث `onload` يُطلق عند اكتمال تحميل جميع محتويات النافذة (الـ DOM والأصول).",
+  },
+  {
+   
+    question: "في `<img>`، تُستخدم سمة `srcset` لـ:",
+    options: ["تحديد مصادر صور مختلفة بناءً على حجم الحاوية أو كثافة البكسل", "تحديد عنوان URL لشبكة CDN", "تحديد عرض وارتفاع الصورة", "تحديد الصورة الافتراضية"],
+    correct: 0,
+    explanation: "السمة `srcset` تسمح للمتصفح باختيار الصورة الأكثر ملاءمة لجهاز المستخدم (Responsive Images).",
+  },
+  {
+   
+    question: "ما هو الوسم المناسب لتمييز النص الذي هو جزء من مجموعة فرعية لا تحتاج إلى عرضه بشكل افتراضي (لأغراض بديلة)؟",
+    options: ["<output>", "<ins>", "<a>", "<rp>"],
+    correct: 3,
+    explanation: "الوسم `< rp>`  يستخدم لتوفير أقواس احتياطية للمتصفحات التي لا تدعم تعليقات روبي (`< ruby>`).",
+  },
+  {
+    
+    question: "بالنسبة لحقول `<input type='number'>`، تُستخدم سمة `step` لـ:",
+    options: ["تحديد عدد الأرقام العشرية", "تحديد الزيادة أو النقصان لأسهم الحقل", "تحديد الحد الأقصى لعدد الأرقام", "تحديد خطوة التقدم"],
+    correct: 1,
+    explanation: "السمة `step` تحدد قيمة الزيادة أو النقصان المسموح بها للقيمة الرقمية.",
+  },
+  {
+   
+    question: "يُستخدم الوسم `<base>` لـ:",
+    options: ["تحديد المسار إلى خادم الملفات", "تحديد عنوان URL أساسي لجميع الروابط والصور النسبية في المستند", "تحديد إصدار المستند", "تحديد عنوان المستند"],
+    correct: 1,
+    explanation: "الوسم `< base>` يحدد عنوان URL الأساسي لجميع المسارات النسبية في الصفحة.",
+  },
+  {
+   
+    question: "ما هي السمة المستخدمة في الوسم `<link>` للإشارة إلى المتصفح بضرورة التحميل المسبق للمورد المحدد؟",
+    options: ["rel='prefetch'", "rel='prerender'", "rel='preload'", "rel='preconnect'"],
+    correct: 2,
+    explanation: "السمة `rel='preload'` توجه المتصفح لبدء جلب المورد على الفور لأنه ضروري للعرض الحالي.",
+  },
+
+
+
+
+],
+
+  fr: [ 
+
+   
+  
+  {
+    question: "Quelle balise est utilisée pour définir un paragraphe en HTML5 ?",
+    options: ["<p>", "<para>", "<section>", "<h1>"],
+    correct: 0,
+    explanation: "La balise '< p>' est l'élément standard utilisé pour définir un paragraphe dans un document HTML.",
+  },
+  
+  {
+    question: "Quelle balise est sémantiquement correcte pour envelopper un groupe de liens de navigation ?",
+    options: ["<header>", "<footer>", "<nav>", "<div>"],
+    correct: 2,
+    explanation: "La balise sémantique '<nav>' (Navigation) est spécifiquement conçue pour contenir des liens de navigation majeurs.",
+  },
+  
+  {
+    question: "Quelle est la structure de base d'un lien hypertexte en HTML ?",
+    options: [
+      "<link src='page.html'>Texte</link>",
+      "<a href='page.html'>Texte du lien</a>",
+      "<href a='page.html'>Texte du lien</href>",
+      "<url page='page.html'>Texte</url>",
+    ],
+    correct: 1,
+    explanation: "La balise '< a>' est utilisée pour les liens, avec l'attribut 'href' spécifiant l'URL de destination.",
+  },
+  
+  {
+    question: "Dans un formulaire HTML, quel attribut est crucial pour identifier la donnée après soumission ?",
+    options: ["id", "class", "value", "name"],
+    correct: 3,
+    explanation: "L'attribut 'name' est utilisé par les navigateurs et les serveurs pour identifier et récupérer la valeur du champ (input) lors de la soumission du formulaire.",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour insérer une image dans une page HTML ?",
+    options: ["<picture>", "<img>", "<image>", "<src>"],
+    correct: 1,
+    explanation: "La balise '< img>' est la balise standard pour intégrer des images. Elle nécessite l'attribut 'src' pour spécifier le chemin de l'image.",
+  },
+
+  {
+    question: "Quelle balise est utilisée pour définir une cellule d'en-tête dans un tableau HTML ?",
+    options: ["<td>", "<th>", "<tr>", "<thead>"],
+    correct: 1,
+    explanation: "La balise '< th>' (Table Header) est utilisée pour les cellules contenant des titres de colonnes ou de lignes, offrant une signification sémantique en plus du formatage.",
+  },
+  
+  {
+    question: "Dans un tableau, comment fusionner deux cellules horizontalement ?",
+    options: ["rowspan='2'", "colspan='2'", "merge='2'", "cells='2'"],
+    correct: 1,
+    explanation: "L'attribut 'colspan' est utilisé dans les balises '< td>' ou '< th>' pour étendre la cellule sur plusieurs colonnes.",
+  },
+  
+  {
+    question: "Quel attribut spécifie l'URL à laquelle les données du formulaire seront envoyées après soumission ?",
+    options: ["method", "id", "action", "target"],
+    correct: 2,
+    explanation: "L'attribut 'action' de la balise '< form>' définit où les données (URI) seront envoyées pour être traitées (par exemple, un script PHP ou JavaScript).",
+  },
+  
+  {
+    question: "Quel est le type d'input par défaut si l'attribut 'type' n'est pas spécifié ?",
+    options: ["checkbox", "text", "submit", "password"],
+    correct: 1,
+    explanation: "Si l'attribut 'type' est omis pour la balise '< input>', le navigateur utilise par défaut 'type=\"text\"'.",
+  },
+ 
+  {
+    question: "Quelle est la balise sémantique la plus appropriée pour contenir le titre d'une page et un logo ?",
+    options: ["<section>", "<footer>", "<main>", "<header>"],
+    correct: 3,
+    explanation: "La balise '< header>' est destinée à contenir des contenus d'introduction ou un groupe d'aides à la navigation, comme un titre et/ou un logo.",
+  },
+
+  {
+    question: "Quelle balise est utilisée pour rendre le texte en gras tout en indiquant une forte importance sémantique ?",
+    options: ["<b>", "<i>", "<strong>", "<em>"],
+    correct: 2,
+    explanation: "La balise '<strong>' est utilisée pour indiquer que son contenu a une forte importance. La balise '< b>' (bold) est purement stylistique.",
+  },
+  
+  {
+    question: "Quel attribut permet d'afficher un texte alternatif si l'image ne peut pas être chargée ?",
+    options: ["title", "alt", "description", "label"],
+    correct: 1,
+    explanation: "L'attribut 'alt' (Alternative text) est essentiel pour l'accessibilité et est affiché si l'image est manquante ou si le contenu est lu par un lecteur d'écran.",
+  },
+  
+  {
+    question: "Quelle balise crée une liste non ordonnée (avec des puces) ?",
+    options: ["<ol>", "<ul>", "<li>", "<dl>"],
+    correct: 1,
+    explanation: "La balise '< ul>' (Unordered List) est utilisée pour créer une liste où l'ordre des éléments n'a pas d'importance, en utilisant des puces par défaut.",
+  },
+  
+  {
+    question: "Pour diviser le contenu d'une page en thèmes distincts, quelle balise sémantique est recommandée ?",
+    options: ["<div>", "<article>", "<section>", "<aside>"],
+    correct: 2,
+    explanation: "La balise '< section>' est utilisée pour regrouper des contenus thématiquement connexes, souvent avec son propre titre.",
+  },
+  
+  {
+    question: "Quel élément est toujours présent en premier dans un document HTML5 valide ?",
+    options: ["<html>", "<head>", "<!DOCTYPE html>", "<body>"],
+    correct: 2,
+    explanation: "Le doctype '< !DOCTYPE html>' doit être la toute première chose dans le code, avant la balise < html>, pour indiquer au navigateur qu'il s'agit d'un document HTML5.",
+  },
+  
+  {
+    question: "Quelle est la balise racine d'un document HTML ?",
+    options: ["<root>", "<head>", "<html>", "<body>"],
+    correct: 2,
+    explanation: "La balise '< html>' est l'élément racine qui englobe tout le contenu de la page, à l'exception du doctype.",
+  },
+  
+  {
+    question: "Où doit-on placer le code CSS externe (via <link>) dans la structure HTML ?",
+    options: ["À la fin du <body>", "Au début du <body>", "Dans le <head>", "Juste après la balise <html>"],
+    correct: 2,
+    explanation: "Le lien vers les feuilles de style externes est toujours placé dans la section '< head>', car il s'agit d'informations de métadonnées non visibles directement sur la page.",
+  },
+ 
+  {
+    question: "Quel attribut global est utilisé pour appliquer une classe CSS à un ou plusieurs éléments ?",
+    options: ["id", "style", "class", "selector"],
+    correct: 2,
+    explanation: "L'attribut 'class' permet d'associer un élément HTML à un ou plusieurs sélecteurs de classe définis dans une feuille de style CSS.",
+  },
+  
+  {
+    question: "Quel attribut global est utilisé pour fournir un identifiant unique à un élément HTML ?",
+    options: ["class", "name", "id", "data-key"],
+    correct: 2,
+    explanation: "L'attribut 'id' doit être unique pour chaque élément sur l'ensemble de la page HTML. Il est souvent utilisé pour les styles CSS spécifiques ou la manipulation via JavaScript.",
+  },
+  
+  {
+    question: "Quelle balise est nécessaire pour définir chaque élément à l'intérieur d'une liste (<ol> ou <ul>) ?",
+    options: ["<item>", "<element>", "<li>", "<dl>"],
+    correct: 2,
+    explanation: "La balise '< li>' (List Item) est l'élément enfant requis pour contenir le contenu de chaque point d'une liste ordonnée ou non ordonnée.",
+  },
+ 
+  {
+    question: "Comment rendre un champ de formulaire obligatoire avant sa soumission en HTML5 ?",
+    options: ["<input type='text' force>", "<input type='text' validate>", "<input type='text' required>", "<input type='text' must>"],
+    correct: 2,
+    explanation: "L'attribut booléen 'required' (sans valeur) permet la validation côté client pour s'assurer que le champ a été rempli avant la soumission.",
+  },
+  
+  {
+    question: "Quelle est la syntaxe correcte pour ajouter un commentaire en HTML ?",
+    options: [
+      "// Ceci est un commentaire",
+      "",
+      "/* Ceci est un commentaire */",
+      "<comment>Ceci est un commentaire</comment>",
+    ],
+    correct: 1,
+    explanation: "Les commentaires HTML commencent par '// Ceci est un commentaire'. Ils ne sont pas affichés par le navigateur.",
+  },
+  
+  {
+    question: "Quelle balise HTML5 est utilisée pour intégrer du contenu vidéo ?",
+    options: ["<media>", "<video>", "<movie>", "<source>"],
+    correct: 1,
+    explanation: "La balise sémantique '< video>' permet d'intégrer un lecteur vidéo dans le document, avec des attributs pour la source et les contrôles.",
+  },
+  
+  {
+    question: "Laquelle de ces balises est utilisée pour contenir le contenu principal et unique de la page ?",
+    options: ["<section>", "<div>", "<main>", "<article>"],
+    correct: 2,
+    explanation: "La balise '<main>' identifie le contenu dominant de la page. Il ne devrait y avoir qu'une seule balise <main> par page.",
+  },
+  
+  {
+    question: "Quel code d'entité HTML est utilisé pour afficher le caractère '<' ?",
+    options: ["&less;", "&lt;", "&gt;", "&amp;"],
+    correct: 1,
+    explanation: "Le code '&lt;' (less than) est utilisé pour afficher le chevron ouvrant, afin d'éviter qu'il ne soit interprété comme le début d'une balise HTML.",
+  },
+ 
+  {
+    question: "Quelle balise est utilisée dans le <head> pour définir le jeu de caractères du document (généralement UTF-8) ?",
+    options: ["<charset>", "<meta>", "<link>", "<doctype>"],
+    correct: 1,
+    explanation: "La balise '<meta>' avec l'attribut 'charset' est essentielle pour spécifier le jeu de caractères, par exemple: <meta charset='UTF-8'>.",
+  },
+ 
+  {
+    question: "Comment spécifier la source (le chemin) d'une image dans la balise <img> ?",
+    options: ["source='chemin.jpg'", "link='chemin.jpg'", "src='chemin.jpg'", "path='chemin.jpg'"],
+    correct: 2,
+    explanation: "L'attribut 'src' (Source) est requis pour la balise <img> et spécifie l'emplacement du fichier image.",
+  },
+  
+  {
+    question: "Quel attribut, lorsqu'il est ajouté à un lien (<a>), oblige le navigateur à ouvrir la destination dans un nouvel onglet ou fenêtre ?",
+    options: ["href", "new", "target='_blank'", "rel='new'"],
+    correct: 2,
+    explanation: "L'attribut 'target' avec la valeur '_blank' indique au navigateur d'ouvrir la ressource liée dans un nouveau contexte de navigation (un nouvel onglet par défaut).",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour définir un contenu autonome, comme un article de blog ou une entrée de forum ?",
+    options: ["<section>", "<article>", "<main>", "<content>"],
+    correct: 1,
+    explanation: "La balise '< article>' est utilisée pour tout contenu qui pourrait être distribué ou réutilisé indépendamment du reste de la page.",
+  },
+ 
+  {
+    question: "Dans un formulaire, quel type d'input est utilisé pour créer une liste déroulante d'options ?",
+    options: ["<input type='dropdown'>", "<list>", "<select>", "<options>"],
+    correct: 2,
+    explanation: "La balise '<select>', combinée avec des balises <option>, est la méthode standard pour créer des listes déroulantes dans les formulaires HTML.",
+  },
+
+  {
+    question: "Quel attribut est utilisé pour fournir un texte indicatif (placeholder) à l'intérieur d'un champ de saisie avant que l'utilisateur n'y entre une valeur ?",
+    options: ["value", "hint", "title", "placeholder"],
+    correct: 3,
+    explanation: "L'attribut 'placeholder' affiche un texte grisâtre à l'intérieur d'un champ de saisie (input) qui disparaît dès que l'utilisateur commence à taper.",
+  },
+  
+  {
+    question: "Où doit-on placer le code JavaScript interne pour optimiser les performances (selon les bonnes pratiques) ?",
+    options: ["Dans le <head>", "Juste après le <title>", "À la fin du <body>", "N'importe où, cela n'a pas d'importance"],
+    correct: 2,
+    explanation: "Placer la balise < script> à la fin du <body> assure que le contenu de la page est chargé et affiché avant que le script ne s'exécute, améliorant ainsi la perception de rapidité par l'utilisateur.",
+  },
+  
+  {
+    question: "Quelle est la plus grande balise d'en-tête (titre) en HTML ?",
+    options: ["<h6>", "<h1>", "####", "<header>"],
+    correct: 1,
+    explanation: "Les balises d'en-tête vont de < h1> (la plus importante/grande) à < h6> (la moins importante/petite).",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour créer une liste de description (définition) ?",
+    options: ["<ol>", "<ul>", "<dl>", "<li>"],
+    correct: 2,
+    explanation: "La balise '< dl>' (Description List) est le conteneur pour les listes de descriptions, utilisant < dt> pour le terme et <dd> pour la description.",
+  },
+ 
+  {
+    question: "Quel code d'entité est utilisé pour afficher une espace insécable (non-breaking space) ?",
+    options: ["&space;", "&nbsp;", "&#32;", "&nnsp;"],
+    correct: 1,
+    explanation: "L'entité HTML '&nbsp;' est la plus couramment utilisée pour insérer une espace insécable, empêchant la coupure de ligne à cet endroit.",
+  },
+ 
+  {
+    question: "Quelle est la balise HTML5 utilisée pour inclure des fichiers audio dans une page web ?",
+    options: ["<sound>", "<mp3>", "<audio>", "<music>"],
+    correct: 2,
+    explanation: "La balise '< audio>' est l'élément standard pour intégrer du contenu audio, utilisant souvent la balise <source> pour définir différentes sources de fichiers.",
+  },
+  
+  {
+    question: "Quel attribut, appliqué aux balises <video> ou <audio>, permet d'afficher les commandes de lecture par défaut du navigateur ?",
+    options: ["play", "show", "controls", "visible"],
+    correct: 2,
+    explanation: "L'attribut booléen 'controls' active l'interface utilisateur standard du navigateur pour la lecture, la pause et le volume.",
+  },
+ 
+  {
+    question: "La balise <span> est-elle un élément de type 'bloc' ou 'en ligne' (inline) ?",
+    options: ["Bloc", "En ligne", "Structurel", "Global"],
+    correct: 1,
+    explanation: "La balise '< span>' est un conteneur générique de type 'en ligne', n'occupant que la largeur nécessaire à son contenu, contrairement à '< div>' qui est de type 'bloc'.",
+  },
+ 
+  {
+    question: "La balise <div> est-elle un élément de type 'bloc' ou 'en ligne' (inline) ?",
+    options: ["En ligne", "Bloc", "Sémantique", "Uniquement de type 'flex'"],
+    correct: 1,
+    explanation: "La balise '< div>' est un conteneur générique de type 'bloc'. Un élément de bloc occupe toute la largeur disponible et crée un saut de ligne avant et après lui.",
+  },
+ 
+  {
+    question: "Quel préfixe doit être utilisé pour créer un attribut de données personnalisé et valide en HTML5, utilisable par JavaScript ?",
+    options: ["html-", "js-", "data-", "attr-"],
+    correct: 2,
+    explanation: "Les attributs 'data-*' (par exemple, data-id, data-user) sont la manière standard de stocker des informations privées personnalisées sur un élément HTML pour le JavaScript.",
+  },
+ 
+  {
+    question: "Quel est l'objectif principal de la balise <title> dans le <head> ?",
+    options: ["Définir le titre de la page sur la barre des tâches du navigateur", "Définir le titre principal (<h1>) de la page", "Définir le titre de la section courante", "Afficher le titre dans le moteur de recherche"],
+    correct: 0,
+    explanation: "La balise '< title>' définit le titre affiché dans l'onglet du navigateur ou dans les résultats des moteurs de recherche. Elle est différente du <h1> (titre visible dans le corps de la page).",
+  },
+ 
+  {
+    question: "Quel attribut peut être utilisé dans une balise <input> pour empêcher l'utilisateur d'entrer ou de modifier la valeur ?",
+    options: ["hidden", "locked", "disabled", "read"],
+    correct: 2,
+    explanation: "L'attribut booléen 'disabled' rend le champ inutilisable et sa valeur n'est pas envoyée lors de la soumission du formulaire.",
+  },
+ 
+  {
+    question: "Quel type d'input HTML5 offre un sélecteur de date natif (date picker) ?",
+    options: ["type='text'", "type='calendar'", "type='date'", "type='datetime'"],
+    correct: 2,
+    explanation: "L'input 'type=\"date\"' fournit une interface utilisateur optimisée pour la sélection d'une date, selon le système d'exploitation du client.",
+  },
+  
+  {
+    question: "Comment créer un lien vers un élément spécifique à l'intérieur de la même page (ancre) ?",
+    options: ["<a target='#id'></a>", "<a link='id'></a>", "<a href='#id'></a>", "<a goto='id'></a>"],
+    correct: 2,
+    explanation: "Pour créer un lien vers une ancre, on utilise l'attribut 'href' avec le symbole dièse (#) suivi de l'ID de l'élément cible.",
+  },
+  
+  {
+    question: "Quelle balise est sémantiquement correcte pour mettre en évidence ou marquer du texte comme pertinent ou important (comme un surlignage) ?",
+    options: ["<i>", "<u>", "<mark>", "<highlight>"],
+    correct: 2,
+    explanation: "La balise '<mark>' est utilisée pour mettre en évidence des parties de texte par rapport au contexte, souvent affichée par un surlignage jaune par défaut.",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour une citation en bloc (longue citation) avec une indentation par défaut ?",
+    options: ["<q>", "<cite>", "<blockquote>", "<quotation>"],
+    correct: 2,
+    explanation: "La balise '< blockquote>' est destinée aux citations qui nécessitent leur propre paragraphe ou bloc de texte et est souvent rendue avec des marges.",
+  },
+ 
+  {
+    question: "Quelle balise associe un libellé (label) à un champ de formulaire pour l'accessibilité ?",
+    options: ["<text>", "<label>", "<legend>", "<span class='label'>"],
+    correct: 1,
+    explanation: "La balise '< label>', associée à un champ via l'attribut 'for' (qui correspond à l'ID du champ), améliore l'accessibilité : cliquer sur le label active le champ.",
+  },
+  
+  {
+    question: "La balise <footer> est généralement utilisée pour contenir quel type d'information ?",
+    options: ["Le titre principal et la navigation", "Le contenu le plus important de la page", "Les informations de contact, droits d'auteur ou liens connexes", "Des données invisibles pour les moteurs de recherche"],
+    correct: 2,
+    explanation: "La balise '<footer>' contient typiquement le pied de page du document ou de la section la plus proche, incluant souvent le copyright, des liens vers la politique de confidentialité, etc.",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour définir le corps principal des données d'un tableau HTML (Table Body) ?",
+    options: ["<tr>", "<th>", "<tbody>", "<tfoot>"],
+    correct: 2,
+    explanation: "Les sections d'un tableau sont définies par <thead> (en-tête), < tbody> (corps des données) et < tfoot> (pied de tableau).",
+  },
+ 
+  {
+    question: "Quel est l'entité HTML correcte pour afficher le caractère de droit d'auteur (copyright) ?",
+    options: ["&copy;", "&copyright;", "&cpr;", "&#169;"],
+    correct: 0,
+    explanation: "Les deux formes valides sont l'entité nommée '&copy;' et l'entité numérique '&#169;'.",
+  },
+
+
+  
+  {
+    question: "Quel type d'input HTML5 est optimisé pour les adresses e-mail et active la validation native du format ?",
+    options: ["type='text'", "type='email'", "type='mail'", "type='address'"],
+    correct: 1,
+    explanation: "L'input `type='email'` valide que le champ contient une adresse e-mail au format approprié lors de la soumission.",
+  },
+ 
+  {
+    question: "Quel type d'input HTML5 affiche un sélecteur de couleurs (color picker) natif ?",
+    options: ["type='color'", "type='palette'", "type='rgb'", "type='hex'"],
+    correct: 0,
+    explanation: "L'input `type='color'` permet à l'utilisateur de sélectionner une couleur et retourne sa valeur en code hexadécimal.",
+  },
+ 
+  {
+    question: "Quel attribut dans `<input type='number'>` permet de définir la plus petite valeur acceptée ?",
+    options: ["max", "small", "min", "limit"],
+    correct: 2,
+    explanation: "L'attribut `min` (minimum) définit la valeur numérique la plus basse qui peut être soumise.",
+  },
+  
+  {
+    question: "Quel type d'input crée un bouton qui réinitialise tous les champs du formulaire à leurs valeurs par défaut ?",
+    options: ["type='submit'", "type='button'", "type='reset'", "type='clear'"],
+    correct: 2,
+    explanation: "L'input `type='reset'` déclenche l'action native de réinitialisation du formulaire.",
+  },
+  
+  {
+    question: "Quel attribut, appliqué à une cellule de tableau, permet de fusionner deux cellules verticalement ?",
+    options: ["colspan", "rowspan", "merge-vertical", "span-row"],
+    correct: 1,
+    explanation: "L'attribut **`rowspan`** est utilisé pour étendre une cellule sur plusieurs lignes.",
+  },
+  
+  {
+    question: "Quelle balise sémantique est destinée à contenir du contenu annexe au contenu principal, souvent affiché en marge (sidebar) ?",
+    options: ["<section>", "<nav>", "<main>", "<aside>"],
+    correct: 3,
+    explanation: "La balise **`< aside>`** est utilisée pour le contenu qui est indirectement lié au document principal, comme des notes de côté ou des publicités.",
+  },
+  
+  {
+    question: "Quel élément est approprié pour un titre de figure, tel qu'une légende pour une image ou un graphique ?",
+    options: ["<figcaption>", "<legend>", "<caption>", "<figure-title>"],
+    correct: 0,
+    explanation: "La balise **`< figcaption>`** est utilisée à l'intérieur de l'élément `<figure>` pour fournir une légende ou un titre descriptif.",
+  },
+  
+  {
+    question: "Quelle balise HTML5 permet de fournir différentes sources d'images en fonction de la taille de l'écran ou de la densité de pixels du client ?",
+    options: ["<img>", "<src-set>", "<picture>", "<media-img>"],
+    correct: 2,
+    explanation: "La balise **`< picture>`**, utilisée avec `< source>` et l'attribut `srcset`, permet de charger des images optimisées selon le contexte (Responsive Images).",
+  },
+  
+  {
+    question: "Quel attribut est utilisé dans un lien (<a>) pour indiquer que le lien mène à un document téléchargeable ?",
+    options: ["target='_download'", "download", "get", "type='download'"],
+    correct: 1,
+    explanation: "L'attribut booléen **`download`** (sans valeur ou avec un nom de fichier) incite le navigateur à télécharger le fichier au lieu d'y naviguer.",
+  },
+  
+  {
+    question: "La balise `<em>` est utilisée pour mettre l'accent sur un mot, ce qui est généralement affiché en :",
+    options: ["Gras", "Souligné", "Italique", "Petit"],
+    correct: 2,
+    explanation: "La balise **`< em>`** est rendue par défaut en **italique** pour indiquer une emphase ou une importance. Elle est sémantique, contrairement à `<i>` (italique simple).",
+  },
+  
+  {
+    question: "Comment affiche-t-on le signe 'euro' (€) en utilisant une entité HTML ?",
+    options: ["&euro;", "&eur;", "&dollar;", "&#8364;"],
+    correct: 0,
+    explanation: "L'entité nommée **`&euro;`** est la façon la plus simple d'afficher le symbole de l'euro.",
+  },
+  
+  {
+    question: "Quel attribut HTML5 permet d'avoir une liste de suggestions pour un champ de saisie (input) sans obliger l'utilisateur à choisir une option ?",
+    options: ["<datalist>", "list", "autocomplete", "suggest"],
+    correct: 1,
+    explanation: "L'attribut **`list`** dans `< input>` doit pointer vers l'ID d'une balise **`< datalist>`** pour fournir des options de saisie semi-automatique.",
+  },
+
+  {
+    question: "Où doit-on placer le CSS en ligne (inline CSS) dans un élément HTML ?",
+    options: ["Dans l'attribut `class`", "Dans un attribut `css`", "Dans l'attribut `style`", "Dans l'attribut `inline`"],
+    correct: 2,
+    explanation: "Le CSS en ligne est appliqué via l'attribut **`style`** (ex: `<p style='color: red;'>`).",
+  },
+  
+  {
+    question: "Quel élément est utilisé pour regrouper des éléments de formulaire connexes dans un cadre (fieldset) et leur donner une légende ?",
+    options: ["<fieldset> et <legend>", "<group> et <title>", "<section> et <h1>", "<form-group> et <label>"],
+    correct: 0,
+    explanation: "La balise **`< fieldset>`** regroupe les éléments, et **`<legend>`** fournit un titre visible au cadre.",
+  },
+ 
+  {
+    question: "Quelle balise est utilisée à l'intérieur de `<video>` pour spécifier des sous-titres ou des légendes ?",
+    options: ["<caption>", "<subtitle>", "<track>", "<text>"],
+    correct: 2,
+    explanation: "La balise **`< track>`** est utilisée pour spécifier des pistes de texte temporelles (comme des sous-titres) pour les médias.",
+  },
+
+  {
+    question: "La balise `<address>` est utilisée pour contenir :",
+    options: ["Un bloc de texte centré", "Une adresse de livraison ou l'adresse de l'auteur", "Le contenu principal", "Le pied de page"],
+    correct: 1,
+    explanation: "La balise **`< address>`** est sémantiquement utilisée pour fournir les coordonnées de l'auteur/propriétaire du document ou de la section.",
+  },
+  
+  {
+    question: "Quel élément sémantique est utilisé pour contenir des illustrations, des diagrammes, des photos, du code ou un graphique, souvent avec une légende ?",
+    options: ["<picture>", "<figure>", "<media>", "<div>"],
+    correct: 1,
+    explanation: "La balise **`< figure>`** est un conteneur sémantique pour les médias ou le contenu qui est référencé dans le flux principal.",
+  },
+ 
+  {
+    question: "Laquelle de ces options est la syntaxe correcte pour un lien qui déclenche l'envoi d'un e-mail ?",
+    options: ["<a href='send:test@mail.com'></a>", "<a href='email:test@mail.com'></a>", "<a href='mailto:test@mail.com'></a>", "<a mail='test@mail.com'></a>"],
+    correct: 2,
+    explanation: "Le protocole **`mailto:`** est utilisé dans l'attribut `href` pour ouvrir le client de messagerie de l'utilisateur avec l'adresse spécifiée.",
+  },
+  
+  {
+    question: "Quel attribut de la balise `<meta>` est utilisé pour fournir une brève description du contenu de la page pour les moteurs de recherche ?",
+    options: ["name='keywords'", "name='description'", "name='author'", "content='description'"],
+    correct: 1,
+    explanation: "La balise `< meta name='description' content='...'>` est cruciale pour le référencement (SEO), car elle est souvent utilisée comme résumé dans les résultats de recherche.",
+  },
+  
+  {
+    question: "Quelle balise de tableau est utilisée pour donner un titre descriptif à l'ensemble du tableau ?",
+    options: ["<thead>", "<th>", "<caption>", "<figcaption>"],
+    correct: 2,
+    explanation: "La balise **`< caption>`** est un enfant direct de `<table>` et fournit un titre visible au-dessus du tableau.",
+  },
+  
+  {
+    question: "Quel attribut définit le modèle (pattern) d'expression régulière que la valeur d'un champ de saisie doit respecter pour être valide ?",
+    options: ["validate", "regex", "format", "pattern"],
+    correct: 3,
+    explanation: "L'attribut **`pattern`** (pour `type='text'`, `search`, `tel`, `url`, `email`, ou `password`) permet une validation par expression régulière.",
+  },
+  
+  {
+    question: "Quel type d'input est utilisé pour soumettre des données qui ne sont pas visibles ou modifiables par l'utilisateur (ex: un ID d'utilisateur) ?",
+    options: ["type='disabled'", "type='hidden'", "type='invisible'", "type='read-only'"],
+    correct: 1,
+    explanation: "L'input **`type='hidden'`** permet de soumettre des données au serveur tout en les masquant à l'utilisateur.",
+  },
+
+  {
+    question: "Quelle balise est utilisée pour créer un champ de saisie multiligne pour de longues entrées de texte ?",
+    options: ["<input type='textarea'>", "<textarea>", "<input type='multiline'>", "<text>"],
+    correct: 1,
+    explanation: "La balise **`< textarea>`** est l'élément standard pour les grandes zones de texte. Elle supporte les attributs `rows` (lignes) et `cols` (colonnes).",
+  },
+ 
+  {
+    question: "La balise `<small>` est sémantiquement utilisée pour contenir :",
+    options: ["Le texte le moins important de la page", "Des avertissements ou des mentions de droits d'auteur", "Le titre de la page", "Du texte en exposant"],
+    correct: 1,
+    explanation: "La balise **`<small>`** représente les petits caractères, tels que les clauses de non-responsabilité, les mentions légales ou le copyright (souvent affichés plus petits).",
+  },
+ 
+  {
+    question: "Quelle balise est utilisée pour définir une division ou une zone de contenu qui n'a pas de signification sémantique particulière ?",
+    options: ["<section>", "<article>", "<main>", "<div>"],
+    correct: 3,
+    explanation: "La balise **`< div>`** (division) est le conteneur générique non sémantique le plus couramment utilisé, souvent stylisé avec CSS ou manipulé avec JavaScript.",
+  },
+  
+  {
+    question: "L'attribut `autoplay` des balises `<audio>` ou `<video>` est :",
+    options: ["Recommandé pour tous les navigateurs", "Ignoré par certains navigateurs sans interaction utilisateur", "Obligatoire si les contrôles sont masqués", "Toujours désactivé par défaut"],
+    correct: 1,
+    explanation: "Pour des raisons d'expérience utilisateur, de nombreux navigateurs modernes (Chrome, Firefox) bloquent le **`autoplay`** des médias (surtout avec son) sans une interaction préalable de l'utilisateur.",
+  },
+
+  {
+    question: "Quelle est la structure correcte pour définir une ligne de tableau ?",
+    options: ["<td><row>...</td></row>", "<tr><td>...</td></tr>", "<row><col>...</col></row>", "<tr><th>...</th></tr>"],
+    correct: 1,
+    explanation: "La ligne de tableau est définie par **`< tr>`** (Table Row), et chaque cellule à l'intérieur est définie par `< td>` ou `<th>`.",
+  },
+ 
+  {
+    question: "Quel attribut booléen permet d'autoriser l'utilisateur à sélectionner plusieurs options dans une balise `<select>` ?",
+    options: ["multi", "multiple", "checked", "select-many"],
+    correct: 1,
+    explanation: "L'attribut **`multiple`** (sans valeur) permet la sélection de plusieurs options (en maintenant Ctrl/Cmd enfoncé).",
+  },
+ 
+  {
+    question: "Quel attribut de la balise `<ol>` permet de commencer la numérotation à partir d'un nombre différent de 1 (ex: 5) ?",
+    options: ["index='5'", "value='5'", "start='5'", "begin='5'"],
+    correct: 2,
+    explanation: "L'attribut **`start`** permet de spécifier le numéro à partir duquel la liste ordonnée doit commencer à compter.",
+  },
+ 
+  {
+    question: "Quelle balise sémantique est appropriée pour contenir le pied de page d'une section ou d'un article spécifique (pas nécessairement le pied de page global du document) ?",
+    options: ["<footer>", "<sub-section>", "<end>", "<aside>"],
+    correct: 0,
+    explanation: "La balise **`< footer>`** peut être utilisée pour le pied de page du document, mais aussi pour le pied de page d'une `<section>` ou d'un `<article>`.",
+  },
+  
+  {
+    question: "La balise `<sup>` est utilisée pour le texte en :",
+    options: ["Souligné", "Italique", "Exposant (Superscript)", "Indice (Subscript)"],
+    correct: 2,
+    explanation: "La balise **`< sup>`** est utilisée pour le texte en **exposant** (ex: x²). La balise `<sub>` est utilisée pour le texte en indice (ex: H₂O).",
+  },
+  
+  {
+    question: "Quel est le comportement par défaut d'un lien (<a>) sans l'attribut `target` ?",
+    options: ["Ouvrir dans un nouvel onglet", "Ouvrir dans la même fenêtre (`_self`)", "Demander à l'utilisateur", "Ne pas naviguer"],
+    correct: 1,
+    explanation: "La valeur par défaut est **`_self`**, ce qui signifie que le lien s'ouvre dans la même fenêtre de navigation ou le même onglet.",
+  },
+  
+  {
+    question: "Quel code d'entité est utilisé pour afficher une apostrophe ou un guillemet simple ('single quote') ?",
+    options: ["&apostrophe;", "&#039;", "&quot;", "&#x27;"],
+    correct: 1,
+    explanation: "Les deux formes communes sont **`&#039;`** (décimal) ou `&#x27;` (hexadécimal). L'entité nommée `&apos;` n'est pas supportée dans tous les anciens navigateurs.",
+  },
+  
+  {
+    question: "Quel attribut d'un champ de formulaire permet d'empêcher la modification de sa valeur tout en s'assurant qu'elle soit soumise avec le formulaire ?",
+    options: ["disabled", "hidden", "readonly", "locked"],
+    correct: 2,
+    explanation: "L'attribut **`readonly`** empêche l'utilisateur de modifier la valeur du champ, mais la valeur **est** incluse lors de la soumission du formulaire, contrairement à `disabled`.",
+  },
+  
+  {
+    question: "L'attribut `loading='lazy'` appliqué à une image indique au navigateur de :",
+    options: ["Charger l'image immédiatement", "Télécharger l'image uniquement lorsque l'utilisateur la rend visible (défilement)", "Charger l'image après tout le CSS/JS", "Charger l'image en haute résolution"],
+    correct: 1,
+    explanation: "Le chargement paresseux (**`lazy`**) est une fonctionnalité du navigateur qui retarde le téléchargement des images qui ne sont pas visibles à l'écran, améliorant ainsi les performances initiales.",
+  },
+  
+  {
+    question: "Quel est l'attribut par défaut de l'input type='submit' qui est affiché sur le bouton ?",
+    options: ["Submit Query", "Envoyer", "Click Me", "Submit"],
+    correct: 3,
+    explanation: "La valeur par défaut est **`Submit`** (ou 'Soumettre' selon la langue du navigateur), qui peut être modifiée via l'attribut `value`.",
+  },
+ 
+  {
+    question: "Quel attribut, lorsqu'il est défini sur `<video>` ou `<audio>`, permet de charger le fichier en boucle sans interaction utilisateur ?",
+    options: ["repeat", "loop", "autoplay", "endless"],
+    correct: 1,
+    explanation: "L'attribut booléen **`loop`** permet de répéter la lecture du média dès qu'elle est terminée.",
+  },
+ 
+  {
+    question: "La balise `<time>` est utilisée pour marquer :",
+    options: ["Un compte à rebours", "Une heure ou une date lisible par la machine", "Une durée d'animation", "Un horodatage d'événement"],
+    correct: 1,
+    explanation: "La balise **`< time>`** fournit un format lisible par la machine pour les dates et heures (via l'attribut `datetime`), ce qui est utile pour le SEO et les machines.",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour représenter une coupure de ligne unique (saut de ligne) sans créer de nouveau paragraphe ?",
+    options: ["<p>", "<hr>", "<break>", "<br>"],
+    correct: 3,
+    explanation: "La balise **`< br>`** (break) est une balise orpheline (sans balise fermante) qui insère un simple saut de ligne.",
+  },
+ 
+  {
+    question: "L'attribut `rel='nofollow'` sur un lien (<a>) indique aux moteurs de recherche de :",
+    options: ["Ne pas indexer la page de destination", "Ne pas suivre le lien pour le classement SEO", "Ne pas afficher le lien", "Suivre le lien avec une faible priorité"],
+    correct: 1,
+    explanation: "La valeur **`nofollow`** est une directive pour les moteurs de recherche, leur demandant de ne pas considérer ce lien comme un 'vote de confiance' pour la page de destination (souvent utilisé pour les liens payants ou les commentaires utilisateurs).",
+  },
+  
+  {
+    question: "L'utilisation de la balise `<colgroup>` dans un tableau permet de :",
+    options: ["Fusionner toutes les colonnes", "Définir un groupe de colonnes pour appliquer un style", "Créer un groupe de lignes", "Rendre le tableau plus lisible"],
+    correct: 1,
+    explanation: "La balise **`<colgroup>`** est utilisée pour grouper plusieurs colonnes dans un tableau afin d'appliquer des styles ou des attributs communs (souvent via la balise `<col>`).",
+  },
+  
+  {
+    question: "Quel attribut permet de désactiver le remplissage automatique du navigateur pour un champ de formulaire ?",
+    options: ["autocomplete='off'", "autofill='false'", "disable-auto='true'", "no-fill"],
+    correct: 0,
+    explanation: "L'attribut **`autocomplete='off'`** est utilisé pour empêcher le navigateur de suggérer ou d'insérer automatiquement des valeurs dans le champ.",
+  },
+  
+  {
+    question: "Quelle balise sémantique est appropriée pour marquer un court-métrage ou un clip vidéo intégré qui n'est pas le contenu principal ?",
+    options: ["<video>", "<img>", "<figure>", "<aside>"],
+    correct: 2,
+    explanation: "Bien que `< video>` soit utilisé pour la vidéo, `< figure>` est souvent l'élément sémantique qui l'englobe pour indiquer que c'est une unité autonome de contenu (illustration/média).",
+  },
+ 
+  {
+    question: "En JavaScript, comment accède-t-on à la valeur de l'attribut HTML `data-userID` sur un élément `monElement` ?",
+    options: ["monElement.data.userID", "monElement.getAttribute('data-userID')", "monElement.dataset.userid", "Les deux dernières options"],
+    correct: 2,
+    explanation: "La méthode recommandée en JavaScript est via l'API **`dataset`** (ex: `monElement.dataset.userid`), qui utilise le format camelCase pour le nom après 'data-'.",
+  },
+  
+  {
+    question: "La balise `<button>` est-elle préférable à `<input type='button'>` et pourquoi ?",
+    options: ["Non, ils sont identiques", "Oui, car elle permet d'inclure du contenu HTML (images, etc.) à l'intérieur", "Non, l'input est plus sémantique", "Oui, car elle est plus rapide à charger"],
+    correct: 1,
+    explanation: "La balise **`<button>`** est plus flexible car elle supporte le contenu HTML riche (images, spans, icônes) et peut être stylisée plus facilement. L'attribut `type` (button, submit, reset) est obligatoire.",
+  },
+  
+  {
+    question: "Quel est l'URL d'un lien hypertexte vers la page d'accueil (root) du site web courant ?",
+    options: ["href='index.html'", "href='.'", "href='/'", "href='home'"],
+    correct: 2,
+    explanation: "Le chemin absolu **`href='/'`** fait référence à la racine du site web (la page d'accueil ou la page d'index du répertoire principal).",
+  },
+  
+  {
+    question: "La balise `<details>` est utilisée pour créer :",
+    options: ["Un champ de formulaire de saisie de détails", "Une section dépliable/escamotable avec un titre (`<summary>`)", "Une note de bas de page", "Un bloc d'informations pour les développeurs"],
+    correct: 1,
+    explanation: "La balise **`<details>`** est un élément HTML natif qui crée un widget d'information 'divulgation' dans lequel l'utilisateur peut cliquer pour afficher ou masquer le contenu.",
+  },
+ 
+  {
+    question: "Comment spécifier que les puces d'une liste non ordonnée doivent être des cercles vides ?",
+    options: ["<ul type='circle'>", "Via CSS: list-style-type: circle;", "<ul bullets='circle'>", "Via JavaScript"],
+    correct: 1,
+    explanation: "Le style des listes est toujours géré par le **CSS** (Cascading Style Sheets) via la propriété `list-style-type` (valeurs courantes : `disc`, `circle`, `square`, `none`).",
+  },
+  
+  {
+    question: "La balise `<abbr>` est sémantiquement utilisée pour marquer :",
+    options: ["Une abréviation ou un acronyme", "Une erreur de frappe", "Un nom d'auteur", "Du texte supprimé"],
+    correct: 0,
+    explanation: "La balise **`< abbr>`** est utilisée pour marquer les abréviations. Elle peut être combinée avec l'attribut `title` pour fournir l'expansion complète (ex: `<abbr title='HyperText Markup Language'>HTML</abbr>`).",
+  },
+
+  {
+    question: "Quelle est la structure correcte pour définir la tête d'un tableau ?",
+    options: ["<head>...</head>", "<thead>...</thead>", "<th>...</th>", "<caption>...</caption>"],
+    correct: 1,
+    explanation: "La section d'en-tête d'un tableau est définie par la balise **`< thead>`**.",
+  },
+
+  {
+    question: "Quel attribut WAI-ARIA est utilisé pour indiquer l'état actuel (expansé/réduit) d'un élément dépliable ?",
+    options: ["aria-selected", "aria-hidden", "aria-expanded", "aria-state"],
+    correct: 2,
+    explanation: "L'attribut **`aria-expanded='true'`** ou **`'false'`** est utilisé par les lecteurs d'écran pour informer l'utilisateur si le contenu associé est visible ou masqué.",
+  },
+ 
+  {
+    question: "Quel attribut WAI-ARIA est utilisé pour décrire l'objectif d'un élément lorsque le texte visible seul n'est pas suffisant (ex: un bouton icône) ?",
+    options: ["aria-label", "aria-description", "aria-title", "aria-text"],
+    correct: 0,
+    explanation: "L'attribut **`aria-label`** fournit une étiquette textuelle lisible par le lecteur d'écran pour les éléments qui ne disposent pas d'une étiquette visible (comme un bouton qui n'affiche qu'une icône).",
+  },
+ 
+  {
+    question: "Quelle balise sémantique est utilisée pour afficher le résultat d'un calcul (souvent lié à l'élément `<input type='range'>`) ?",
+    options: ["<result>", "<output>", "<calc>", "<data>"],
+    correct: 1,
+    explanation: "La balise **`<output>`** est destinée à afficher le résultat d'une opération ou d'un calcul.",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour afficher une mesure scalaire dans une plage donnée (ex: la température actuelle par rapport à la plage max/min) ?",
+    options: ["<progress>", "<meter>", "<measure>", "<input type='range'>"],
+    correct: 1,
+    explanation: "La balise **`< meter>`** affiche une valeur numérique dans une plage connue (via les attributs `min`, `max`, `value`, `low`, `high`).",
+  },
+ 
+  {
+    question: "Quelle balise est utilisée pour afficher la progression d'une tâche (ex: un téléchargement) ?",
+    options: ["<meter>", "<load>", "<progress>", "<track>"],
+    correct: 2,
+    explanation: "La balise **`<progress>`** représente l'état d'achèvement d'une tâche (via les attributs `value` et `max`).",
+  },
+  
+  {
+    question: "Quelle valeur de l'attribut `rel` est utilisée pour indiquer que le lien mène à une version traduite ou une autre représentation du même contenu ?",
+    options: ["rel='next'", "rel='alternate'", "rel='canonical'", "rel='related'"],
+    correct: 1,
+    explanation: "L'attribut **`rel='alternate'`** est utilisé pour lier à des versions alternatives, par exemple, des versions traduites, des formats d'impression, ou des flux RSS.",
+  },
+  
+  {
+    question: "Quel attribut `rel` est utilisé pour indiquer le lien vers la page suivante d'une série de pages ?",
+    options: ["rel='next'", "rel='forward'", "rel='follow'", "rel='page-next'"],
+    correct: 0,
+    explanation: "L'attribut **`rel='next'`** est utilisé pour signaler la continuité dans une série de documents.",
+  },
+ 
+  {
+    question: "Pour les moteurs de recherche, quelle valeur de l'attribut `name` est utilisée dans `<meta>` pour empêcher la page d'être indexée ?",
+    options: ["name='no-index'", "name='robots' content='noindex'", "name='keywords' content='none'", "name='index-status' content='block'"],
+    correct: 1,
+    explanation: "La balise **`< meta name='robots' content='noindex'>`** indique aux robots des moteurs de recherche de ne pas inclure cette page dans leur index.",
+  },
+  
+  {
+    question: "Quelle balise `<meta>` est utilisée pour forcer le navigateur à rafraîchir la page après un certain délai (ex: 5 secondes) ?",
+    options: ["<meta http-equiv='refresh' content='5'>", "<meta name='reload' content='5'>", "<meta name='delay' content='5'>", "<meta http-equiv='reload' content='5'>"],
+    correct: 0,
+    explanation: "Le **`http-equiv='refresh'`** avec l'attribut `content` définit un délai en secondes avant le rechargement de la page (ou une redirection si une URL est spécifiée).",
+  },
+
+  {
+    question: "La balise `<a>` (lien hypertexte) est-elle un élément de type 'bloc' ou 'en ligne' (inline) par défaut ?",
+    options: ["Bloc", "En ligne", "Flottant", "Sémantique"],
+    correct: 1,
+    explanation: "La balise **`<a>`** est par défaut un élément de type **'en ligne'** (inline). Elle n'occupe que la place nécessaire et n'entraîne pas de saut de ligne.",
+  },
+ 
+  {
+    question: "La balise `<h1>` (titre) est-elle un élément de type 'bloc' ou 'en ligne' (inline) par défaut ?",
+    options: ["En ligne", "Bloc", "Flottant", "Mixte"],
+    correct: 1,
+    explanation: "Toutes les balises d'en-tête (H1 à H6) sont par défaut des éléments de type **'bloc'**.",
+  },
+  
+  {
+    question: "Quel attribut de la balise `<li>` (List Item) permet de changer la valeur numérique affichée dans une liste ordonnée (`<ol>`) ?",
+    options: ["start", "index", "value", "order"],
+    correct: 2,
+    explanation: "L'attribut **`value`** sur le `< li>` permet de forcer la numérotation à commencer à cette valeur (les éléments suivants continueront à compter à partir de là).",
+  },
+  
+  {
+    question: "Quel attribut doit être ajouté à la balise `<form>` pour permettre l'envoi de fichiers (comme des images ou des documents) ?",
+    options: ["method='upload'", "enctype='multipart/form-data'", "type='file'", "encoding='binary'"],
+    correct: 1,
+    explanation: "L'attribut **`enctype='multipart/form-data'`** est obligatoire pour que le navigateur puisse encoder correctement les données binaires des fichiers avant l'envoi au serveur (via `method='post'`).",
+  },
+  
+  {
+    question: "Quel type d'input HTML5 est utilisé pour la saisie d'adresses web et active la validation native du format ?",
+    options: ["type='text'", "type='link'", "type='uri'", "type='url'"],
+    correct: 3,
+    explanation: "L'input **`type='url'`** valide que le champ contient une adresse URL au format correct.",
+  },
+  
+  {
+    question: "Quel type d'input HTML5 est optimisé pour la saisie de numéros de téléphone (bien que la validation soit généralement gérée par `pattern`) ?",
+    options: ["type='phone'", "type='tel'", "type='number'", "type='contact'"],
+    correct: 1,
+    explanation: "L'input **`type='tel'`** optimise le clavier des appareils mobiles pour la saisie de numéros, mais n'applique pas de validation native stricte.",
+  },
+ 
+  {
+    question: "La balise `<source>` est utilisée dans les balises `<picture>`, `<audio>` et `<video>` pour :",
+    options: ["Définir les contrôles de lecture", "Spécifier plusieurs sources de fichiers/images différentes", "Définir la source principale uniquement", "Définir le titre du média"],
+    correct: 1,
+    explanation: "La balise **`< source>`** permet de proposer différentes versions du média ou de l'image pour des raisons de compatibilité ou d'optimisation (Responsive).",
+  },
+ 
+  {
+    question: "Dans les tableaux, à quoi sert la balise `<tfoot>` ?",
+    options: ["À contenir le titre du tableau", "À contenir la première ligne du tableau", "À contenir le pied (sommaire/notes) du tableau", "Elle n'est plus utilisée en HTML5"],
+    correct: 2,
+    explanation: "La balise **`< tfoot>`** est sémantiquement utilisée pour regrouper le contenu de pied de page d'un tableau (ex: des totaux ou des notes de bas de page).",
+  },
+  
+  {
+    question: "Quelle balise est sémantiquement appropriée pour contenir une courte citation en ligne ?",
+    options: ["<blockquote>", "<cite>", "<q>", "<quote>"],
+    correct: 2,
+    explanation: "La balise **`< q>`** est utilisée pour les courtes citations qui se trouvent dans le flux de texte, tandis que `< blockquote>` est pour les citations en bloc.",
+  },
+  
+  {
+    question: "Quelle balise sémantique est utilisée pour marquer un bloc de code ou un échantillon de sortie informatique ?",
+    options: ["<samp>", "<pre>", "<code>", "<data>"],
+    correct: 2,
+    explanation: "La balise **`< code>`** est sémantiquement utilisée pour marquer un fragment de code informatique. Elle est souvent combinée avec `<pre>` pour préserver les espaces et sauts de ligne.",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour représenter une variable dans le contexte de programmation ou mathématique ?",
+    options: ["<code>", "<var>", "<data>", "<samp>"],
+    correct: 1,
+    explanation: "La balise **`< var>`** est destinée à identifier une variable (comme les variables dans un programme informatique ou un terme mathématique).",
+  },
+  
+  {
+    question: "Quel code d'entité est utilisé pour afficher une flèche vers la gauche (←) ?",
+    options: ["&leftarrow;", "&larr;", "&left;", "&#8592;"],
+    correct: 1,
+    explanation: "L'entité nommée **`&larr;`** est l'une des façons standard d'afficher ce symbole de flèche.",
+  },
+ 
+  {
+    question: "Quel code d'entité est utilisé pour afficher le signe 'et commercial' (&) ?",
+    options: ["&et;", "&amp;", "&and;", "&comma;"],
+    correct: 1,
+    explanation: "L'entité **`&amp;`** (ampersand) doit être utilisée pour afficher le signe '&' pour éviter qu'il ne soit interprété comme le début d'une autre entité HTML.",
+  },
+
+  {
+    question: "La propriété `location.hash` en JavaScript correspond à quelle partie d'une URL en HTML ?",
+    options: ["Le protocole (http/https)", "Le chemin du fichier", "La chaîne de requête (?clé=valeur)", "L'identifiant de fragment (#ancre)"],
+    correct: 3,
+    explanation: "Le **hash** (`#ancre`) d'une URL est l'identifiant de fragment qui fait référence à un élément spécifique sur la page.",
+  },
+  
+  {
+    question: "Lequel des éléments suivants est une API de stockage de données côté client native en HTML5 ?",
+    options: ["Cookies", "SessionStorage", "SQL Database", "IndexedDB"],
+    correct: 1,
+    explanation: "**`SessionStorage`** (et `LocalStorage`) sont des API de stockage clé-valeur standardisées par HTML5, permettant de stocker des données directement dans le navigateur.",
+  },
+  
+  {
+    question: "Quelle balise est sémantiquement utilisée pour contenir une note ou une information secondaire (similaire à `<aside>`, mais dans le flux) ?",
+    options: ["<note>", "<article>", "<details>", "<div>"],
+    correct: 2,
+    explanation: "La balise **`< details>`** est sémantique pour indiquer un contenu qui peut être affiché ou masqué (souvent un détail technique ou une note).",
+  },
+  
+  {
+    question: "L'attribut global `contenteditable` est utilisé pour :",
+    options: ["Définir si le contenu est visible", "Permettre à l'utilisateur de modifier le contenu d'un élément directement dans le navigateur", "Définir le type de contenu de l'élément", "Spécifier la langue du contenu"],
+    correct: 1,
+    explanation: "L'attribut **`contenteditable='true'`** permet à l'utilisateur de cliquer et de modifier le contenu de l'élément directement sur la page, sans passer par un champ de formulaire traditionnel.",
+  },
+
+  {
+    question: "Quel attribut global est utilisé pour spécifier la direction du texte (de gauche à droite ou de droite à gauche) ?",
+    options: ["lang", "text-direction", "dir", "direction"],
+    correct: 2,
+    explanation: "L'attribut **`dir`** avec les valeurs `ltr` (left-to-right) ou `rtl` (right-to-left) est utilisé pour définir la direction de base du texte.",
+  },
+ 
+  {
+    question: "L'attribut global `tabindex='0'` sur un élément indique que l'élément :",
+    options: ["Est exclu de l'ordre de tabulation", "Est le premier dans l'ordre de tabulation", "Peut être mis en évidence et naviguer en séquence (accessible au clavier)", "Est invisible pour les lecteurs d'écran"],
+    correct: 2,
+    explanation: "La valeur **`tabindex='0'`** rend l'élément focusable et ajoute cet élément à l'ordre de tabulation naturel du document (accessibilité au clavier).",
+  },
+ 
+  {
+    question: "Quel attribut, appliqué à un bouton, permet d'associer explicitement le bouton à un formulaire spécifique par son ID (même s'il est en dehors du `<form>`) ?",
+    options: ["target", "form", "action", "link"],
+    correct: 1,
+    explanation: "L'attribut **`form`** dans la balise `< button>` ou `<input>` permet de lier l'élément à un formulaire en spécifiant l'ID du formulaire.",
+  },
+  
+  {
+    question: "Quel type d'input HTML5 est utilisé pour les champs de recherche, fournissant souvent des fonctionnalités natives comme un bouton 'effacer' ?",
+    options: ["type='text'", "type='search'", "type='query'", "type='find'"],
+    correct: 1,
+    explanation: "L'input **`type='search'`** est sémantique et peut être stylisé différemment par le navigateur (notamment sur iOS/macOS).",
+  },
+  
+  {
+    question: "L'attribut `minlength` dans `<input type='text'>` permet de spécifier :",
+    options: ["La valeur numérique minimale", "Le nombre de caractères minimum requis", "La largeur minimale du champ", "Le nombre de lignes minimum"],
+    correct: 1,
+    explanation: "L'attribut **`minlength`** (et `maxlength`) définit les limites du nombre de caractères que l'utilisateur peut saisir (validation côté client).",
+  },
+  
+  {
+    question: "Quel attribut est utilisé sur un groupe de boutons radio pour s'assurer qu'un seul peut être sélectionné à la fois ?",
+    options: ["id", "class", "value", "name"],
+    correct: 3,
+    explanation: "Les boutons radio partagent le même **`name`** pour former un groupe exclusif. Le navigateur garantit qu'un seul élément de ce groupe peut être sélectionné.",
+  },
+  
+  {
+    question: "Quelle est la syntaxe correcte pour intégrer un fichier SVG (Scalable Vector Graphics) directement dans le HTML (inline SVG) ?",
+    options: ["<img src='file.svg'>", "<embed src='file.svg'>", "<svg>...</svg> (avec le code vectoriel à l'intérieur)", "<object data='file.svg'>"],
+    correct: 2,
+    explanation: "L'intégration **inline SVG** utilise la balise **`< svg>`** et inclut toutes les balises vectorielles (path, circle, rect) directement dans le code HTML. ",
+  },
+  
+  {
+    question: "La balise `<cite>` est sémantiquement utilisée pour marquer :",
+    options: ["Une longue citation", "Le titre d'une œuvre (livre, chanson, film)", "Le nom de l'auteur d'une citation", "Le droit d'auteur (copyright)"],
+    correct: 1,
+    explanation: "La balise **`< cite>`** est utilisée pour le titre d'une source créative (ex: le titre d'un livre ou d'une pièce de théâtre), et non pour la citation elle-même.",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour indiquer une correction ou un contenu qui a été supprimé (barré) d'un document ?",
+    options: ["<b>", "<mark>", "<s>", "<del>"],
+    correct: 3,
+    explanation: "La balise **`< del>`** (deleted) est sémantiquement utilisée pour marquer le contenu qui a été supprimé du document (généralement affiché avec un texte barré).",
+  },
+ 
+  {
+    question: "Quelle balise est utilisée pour indiquer un nouveau contenu qui a été inséré dans un document ?",
+    options: ["<ins>", "<a>", "<u>", "<mark>"],
+    correct: 0,
+    explanation: "La balise **`< ins>`** (inserted) est sémantiquement utilisée pour marquer le contenu ajouté à un document (généralement souligné par défaut).",
+  },
+  
+  {
+    question: "Comment spécifier que la méthode HTTP POST doit être utilisée pour la soumission d'un formulaire ?",
+    options: ["<form type='post'>", "<form action='post'>", "<form method='POST'>", "<form submit='POST'>"],
+    correct: 2,
+    explanation: "L'attribut **`method`** de la balise `<form>` définit la méthode HTTP. Les plus courantes sont `GET` (par défaut) et **`POST`**.",
+  },
+ 
+  {
+    question: "Quelle balise est utilisée pour définir les zones cliquables (maps) sur une image ?",
+    options: ["<click-map>", "<area>", "<section>", "<img>"],
+    correct: 1,
+    explanation: "La balise **`< area>`**, utilisée dans le contexte d'une balise `< map>`, définit une zone cliquable sur une image côté client (Image Map).",
+  },
+  
+  {
+    question: "La balise `<data>` est utilisée pour :",
+    options: ["Stocker des données JavaScript", "Donner une valeur lisible par la machine à un contenu lisible par l'homme", "Contenir des données de formulaire", "Stocker des attributs personnalisés"],
+    correct: 2,
+    explanation: "La balise **`<data>`** est utilisée pour associer une valeur lisible par la machine (via l'attribut `value`) à un contenu lisible par l'homme (ex: `<data value='2024-03-27'>27 mars 2024</data>`).",
+  },
+  
+  {
+    question: "Si vous souhaitez qu'un élément en ligne se comporte comme un bloc (pour lui donner une largeur et une hauteur), quelle propriété CSS doit-on utiliser ?",
+    options: ["display: inline-block;", "display: block;", "display: inline;", "float: left;"],
+    correct: 0,
+    explanation: "La propriété **`display: inline-block;`** donne les propriétés de bloc (largeur, hauteur, marges verticales) à l'élément, tout en le gardant dans le flux en ligne.",
+  },
+  
+  {
+    question: "L'attribut `media` sur une balise `<link>` est utilisé pour :",
+    options: ["Spécifier le chemin du fichier CSS", "Définir l'URL de base", "Indiquer si la feuille de style s'applique à l'écran, à l'impression, ou aux deux", "Définir la langue du document"],
+    correct: 2,
+    explanation: "L'attribut **`media`** permet d'appliquer la feuille de style uniquement lorsque le média spécifié est utilisé (ex: `media='print'` pour l'impression).",
+  },
+ 
+  {
+    question: "Quelle balise sémantique est utilisée pour un petit script, un exemple de sortie, ou une entrée utilisateur au clavier ?",
+    options: ["<output>", "<kbd>", "<code>", "<data>"],
+    correct: 1,
+    explanation: "La balise **`< kbd>`** (Keyboard Input) est sémantiquement utilisée pour marquer l'entrée que l'utilisateur est censé saisir au clavier.",
+  },
+  
+  {
+    question: "Quelle balise permet de créer une ligne de séparation horizontale entre des éléments ?",
+    options: ["<br>", "<line>", "<separator>", "<hr>"],
+    correct: 3,
+    explanation: "La balise **`<hr>`** (Horizontal Rule) est une balise orpheline qui représente une coupure thématique entre les éléments de niveau bloc.",
+  },
+  
+  {
+    question: "Quel attribut, appliqué à un champ de formulaire, permet de donner automatiquement le focus à ce champ lors du chargement de la page ?",
+    options: ["focused", "select", "autofocus", "default"],
+    correct: 2,
+    explanation: "L'attribut booléen **`autofocus`** déplace le curseur dans ce champ dès que la page est chargée (sauf si l'utilisateur a déjà interagi).",
+  },
+ 
+  {
+    question: "Comment inverser l'ordre de numérotation d'une liste ordonnée (`<ol>`) ?",
+    options: ["<ol order='desc'>", "<ol sort='reverse'>", "<ol reversed>", "<ol direction='rtl'>"],
+    correct: 2,
+    explanation: "L'attribut booléen **`reversed`** sur la balise `< ol>` inverse l'ordre de numérotation (ex: 3, 2, 1).",
+  },
+  
+  {
+    question: "Quelle balise est le conteneur sémantique pour une image ou un média, lui permettant d'avoir une légende ?",
+    options: ["<picture>", "<img>", "<figure>", "<div>"],
+    correct: 2,
+    explanation: "La balise **`< figure>`** est le conteneur sémantique idéal pour les illustrations, elle peut contenir à la fois le média (`<img>` ou `<video>`) et sa légende (`<figcaption>`).",
+  },
+
+  {
+    question: "Quel attribut est crucial pour l'accessibilité des balises `<audio>` et `<video>` pour indiquer la langue des pistes de sous-titres/légendes ?",
+    options: ["lang", "label", "kind", "srclang"],
+    correct: 3,
+    explanation: "L'attribut **`srclang`** dans la balise `<track>` est utilisé pour spécifier la langue du contenu des sous-titres (ex: `srclang='fr'`).",
+  },
+ 
+  {
+    question: "La valeur des attributs `data-*` peut être n'importe quelle chaîne de caractères, y compris du code JSON ?",
+    options: ["Oui", "Non, uniquement des nombres", "Non, uniquement du texte pur", "Uniquement des chaînes courtes"],
+    correct: 0,
+    explanation: "Les attributs **`data-*`** peuvent contenir n'importe quelle chaîne de caractères, y compris des chaînes JSON, qui seront ensuite parsées par JavaScript.",
+  },
+  
+  {
+    question: "Quelle balise est utilisée pour marquer le texte qui est le titre d'une œuvre (comme un film ou une chanson) ?",
+    options: ["<mark>", "<blockquote>", "<em>", "<cite>"],
+    correct: 3,
+    explanation: "La balise **`< cite>`** est spécifiquement destinée à contenir le titre d'une source créative (livre, chanson, etc.).",
+  },
+  
+  {
+    question: "L'attribut `novalidate` sur la balise `<form>` est utilisé pour :",
+    options: ["Désactiver la validation côté serveur", "Désactiver la validation HTML5 (côté client) de tous les champs", "Rendre le formulaire invisible", "Indiquer que le formulaire utilise JavaScript pour la validation"],
+    correct: 1,
+    explanation: "L'attribut booléen **`novalidate`** désactive les mécanismes de validation par défaut du navigateur (comme `required`, `pattern`, etc.).",
+  },
+ 
+  {
+    question: "Quelle API HTML5 est utilisée pour obtenir la position géographique de l'utilisateur ?",
+    options: ["Device API", "Storage API", "Geolocation API", "WebSockets"],
+    correct: 2,
+    explanation: "L'**`Geolocation API`** est utilisée via JavaScript pour demander les coordonnées de latitude et de longitude de l'appareil à l'utilisateur.",
+  },
+ 
+  {
+    question: "Quelle API HTML5 permet une communication bidirectionnelle en temps réel entre le client et le serveur sur une seule connexion ?",
+    options: ["AJAX", "WebRTC", "WebSockets", "Server-Sent Events"],
+    correct: 2,
+    explanation: "L'API **`WebSockets`** permet d'établir une connexion persistante entre le client et le serveur, facilitant l'échange de données en temps réel.",
+  },
+  
+  {
+    question: "Quel mécanisme HTML5/JavaScript permet d'exécuter des scripts en arrière-plan, sans bloquer l'interface utilisateur ?",
+    options: ["Async/Await", "Web Workers", "WebSockets", "setTimeout"],
+    correct: 1,
+    explanation: "Les **`Web Workers`** permettent d'exécuter des scripts dans des threads séparés en arrière-plan, ce qui est crucial pour les tâches gourmandes en ressources.",
+  },
+
+  {
+    question: "Quel type d'input HTML5 est utilisé pour des dates et heures sans information de fuseau horaire ?",
+    options: ["type='date'", "type='time'", "type='datetime'", "type='datetime-local'"],
+    correct: 3,
+    explanation: "L'input **`type='datetime-local'`** combine la sélection de date et d'heure, mais sans spécifier de fuseau horaire.",
+  },
+
+  {
+    question: "L'attribut `integrity` sur une balise `<script>` ou `<link>` est utilisé pour :",
+    options: ["Vérifier la taille du fichier", "Assurer que le fichier ne sera pas modifié par un CDN (Content Delivery Network)", "Définir la langue du script", "Définir l'URL de base"],
+    correct: 1,
+    explanation: "L'attribut **`integrity`** (avec un hash cryptographique) est une mesure de sécurité (Subresource Integrity - SRI) qui garantit que le fichier récupéré depuis un CDN n'a pas été altéré par malveillance.",
+  },
+ 
+  {
+    question: "Quelle est la syntaxe correcte pour lier un fichier de script JavaScript externe en mode 'décalé' (différé) ?",
+    options: ["<script src='file.js' async>", "<script src='file.js' defer>", "<script src='file.js' delay>", "<script src='file.js' load='lazy'>"],
+    correct: 1,
+    explanation: "L'attribut **`defer`** indique au navigateur de télécharger le script en arrière-plan et de l'exécuter **après** que le document (DOM) ait été entièrement analysé, mais avant l'événement `DOMContentLoaded`.",
+  },
+  
+  {
+    question: "L'attribut `async` sur une balise `<script>` indique au navigateur de :",
+    options: ["Déléguer le script à un Web Worker", "Télécharger le script et l'exécuter dès qu'il est disponible, potentiellement bloquant le rendu", "Exécuter le script uniquement après l'événement `load`", "Exécuter le script en mode non bloquant uniquement"],
+    correct: 1,
+    explanation: "L'attribut **`async`** (asynchrone) télécharge le script en parallèle, mais met en pause le parsing HTML dès que le script est prêt pour l'exécution, potentiellement avant que le DOM ne soit complet.",
+  },
+  
+  {
+    question: "Quel `role` ARIA est approprié pour un élément qui contient le contenu principal de la page, complétant la balise `<main>` ?",
+    options: ["role='navigation'", "role='banner'", "role='main'", "role='article'"],
+    correct: 2,
+    explanation: "L'attribut **`role='main'`** est utilisé pour identifier le contenu principal. Il est implicite sur la balise sémantique `<main>`, mais est nécessaire sur des `<div>` non sémantiques.",
+  },
+  
+  {
+    question: "L'attribut `aria-hidden='true'` sur un élément indique aux lecteurs d'écran que cet élément doit être :",
+    options: ["Lu avec une priorité élevée", "Ignoré et non lu", "Lu seulement en mode navigation", "Rendu visible à l'écran"],
+    correct: 1,
+    explanation: "L'attribut **`aria-hidden='true'`** est utilisé pour masquer les éléments décoratifs ou redondants aux technologies d'assistance (lecteurs d'écran).",
+  },
+  
+  {
+    question: "L'attribut `list` dans `<input>` est lié à quelle balise pour fournir les suggestions ?",
+    options: ["<select>", "<options>", "<datalist>", "<autocomplete>"],
+    correct: 2,
+    explanation: "L'attribut `list` prend l'ID de la balise **`<datalist>`** qui contient les options (`<option>`) de suggestion.",
+  },
+  
+  {
+    question: "Quel type d'input HTML5 est utilisé pour saisir un intervalle ou une plage numérique avec une interface de curseur (slider) ?",
+    options: ["type='range'", "type='number'", "type='slider'", "type='level'"],
+    correct: 0,
+    explanation: "L'input **`type='range'`** est idéal pour sélectionner une valeur dans un intervalle sans connaître la valeur exacte (ex: volume, niveau).",
+  },
+
+  {
+    question: "La balise `<samp>` est utilisée pour représenter :",
+    options: ["Un bloc de code source", "Le titre d'une œuvre", "Un exemple de sortie d'un programme informatique", "Une variable mathématique"],
+    correct: 2,
+    explanation: "La balise **`< samp>`** (Sample Output) est sémantiquement utilisée pour marquer le texte qui représente la sortie d'un programme.",
+  },
+  
+  {
+    question: "La balise `<dfn>` est utilisée pour marquer :",
+    options: ["Une abréviation", "Une définition de terme", "Un bloc de code", "Une coupure de ligne"],
+    correct: 1,
+    explanation: "La balise **`< dfn>`** (Definition) est utilisée pour marquer le terme qui est en train d'être défini dans son contexte adjacent.",
+  },
+ 
+  {
+    question: "Quelle balise est utilisée pour définir le lien vers la version canonique d'une page (pour le SEO, si plusieurs URL mènent au même contenu) ?",
+    options: ["<link rel='canonical' href='...' />", "<meta name='canonical' content='...'>", "<link rel='main' href='...' />", "<meta name='original' content='...'>"],
+    correct: 0,
+    explanation: "La balise **`< link rel='canonical'>`** est essentielle pour le SEO, indiquant aux moteurs de recherche quelle version de la page est l'originale.",
+  },
+
+  {
+    question: "Quelle valeur de l'attribut `rel` est utilisée pour indiquer qu'un lien s'ouvre sur un site externe, améliorant la sécurité et les performances ?",
+    options: ["rel='external'", "rel='safe'", "rel='noopener'", "rel='secure'"],
+    correct: 2,
+    explanation: "L'attribut **`rel='noopener'`** (souvent combiné à `rel='noreferrer'` pour la sécurité) est recommandé sur les liens avec `target='_blank'` pour empêcher l'exploitation de la vulnérabilité `window.opener`.",
+  },
+  
+  {
+    question: "L'attribut `poster` sur la balise `<video>` est utilisé pour :",
+    options: ["Définir le titre de la vidéo", "Définir la source vidéo principale", "Afficher une image fixe avant le début de la lecture", "Définir la vignette de la vidéo"],
+    correct: 2,
+    explanation: "L'attribut **`poster`** spécifie l'URL d'une image qui sera affichée tant que le média n'est pas téléchargé ou tant que l'utilisateur n'a pas appuyé sur 'play'.",
+  },
+ 
+  {
+    question: "Quel attribut dans la balise `<img>` est utilisé pour fournir des indices au navigateur sur la taille du fichier à télécharger (pour le rendu du conteneur avant le chargement de l'image) ?",
+    options: ["alt", "title", "width et height", "src"],
+    correct: 2,
+    explanation: "Les attributs **`width` et `height`** définissent les dimensions de l'image. Leur présence permet au navigateur de réserver l'espace nécessaire avant que l'image ne soit chargée, évitant le saut de contenu (Cumulative Layout Shift - CLS).",
+  },
+ 
+  {
+    question: "Par défaut, quel est le `type` d'une balise `<button>` si aucun attribut `type` n'est spécifié ?",
+    options: ["button", "submit", "reset", "text"],
+    correct: 1,
+    explanation: "Par défaut, si l'attribut est omis, la balise **`< button>`** se comporte comme un bouton de **`submit`** et soumet le formulaire. Il est toujours préférable de spécifier `type='button'` si ce n'est pas le comportement souhaité.",
+  },
+ 
+  {
+    question: "Quel est le code d'entité HTML pour le symbole de marque déposée (®) ?",
+    options: ["&copy;", "&trade;", "&reg;", "&#174;"],
+    correct: 2,
+    explanation: "L'entité nommée **`&reg;`** (registered trade mark) est utilisée pour afficher le symbole ®. `&#174;` est l'entité numérique équivalente.",
+  },
+ 
+  {
+    question: "Quel est l'attribut de la balise `<html>` utilisé pour indiquer la langue du contenu de la page pour les moteurs de recherche et l'accessibilité ?",
+    options: ["charset", "lang", "dir", "locale"],
+    correct: 1,
+    explanation: "L'attribut **`lang`** sur la balise `< html>` (ex: `< html lang='fr'>`) est fondamental pour l'accessibilité et le référencement, car il spécifie la langue principale du document.",
+  },
+ 
+  {
+    question: "L'attribut `autocomplete='new-password'` est utilisé pour :",
+    options: ["Générer automatiquement un mot de passe fort", "Demander au navigateur de ne jamais enregistrer ce mot de passe", "Indiquer que le champ concerne un nouveau mot de passe à enregistrer", "Désactiver la saisie automatique"],
+    correct: 2,
+    explanation: "L'attribut **`autocomplete='new-password'`** aide les navigateurs à identifier le champ lorsqu'ils demandent à l'utilisateur d'enregistrer un nouveau mot de passe (UX/Sécurité).",
+  },
+  
+  {
+    question: "L'attribut `for` dans la balise `<label>` est lié à quel attribut du champ de formulaire associé ?",
+    options: ["name", "class", "id", "value"],
+    correct: 2,
+    explanation: "La valeur de l'attribut **`for`** du `<label>` doit correspondre à l'attribut **`id`** du champ de formulaire (input, textarea, select) pour l'associer.",
+  },
+  
+  {
+    question: "La balise `<dialog>` est utilisée pour créer :",
+    options: ["Un champ de saisie de texte", "Une boîte de dialogue interactive ou modale", "Un pied de page", "Un conteneur pour les figures"],
+    correct: 1,
+    explanation: "La balise **`<dialog>`** est sémantique pour représenter une boîte de dialogue ou un composant d'application interactif que l'utilisateur doit fermer (modale).",
+  },
+  
+  {
+    question: "Comment créer un lien dont l'URL est relative (chemin dans la même arborescence de fichiers) ?",
+    options: ["<a href='/path/file.html'></a>", "<a href='path/file.html'></a>", "<a href='http://site/path/file.html'></a>", "Les deux premières options"],
+    correct: 3,
+    explanation: "Un chemin **relatif** commence par un `./` ou directement par un nom de fichier/dossier. Un chemin **absolu au site** commence par un `/` (racine du site). Les deux sont relatifs au site.",
+  },
+  
+  {
+    question: "L'attribut `scope='col'` sur une balise `<th>` est utilisé pour :",
+    options: ["Définir la largeur de la colonne", "Indiquer que l'en-tête s'applique aux cellules de sa colonne (Accessibilité)", "Fusionner les cellules de la colonne", "Définir la hauteur de la colonne"],
+    correct: 1,
+    explanation: "L'attribut **`scope`** sur `< th>` est essentiel pour l'accessibilité. **`scope='col'`** indique qu'il est l'en-tête de la colonne, tandis que `scope='row'` est l'en-tête de la ligne.",
+  },
+  
+  {
+    question: "Quel attribut, appliqué à un bouton de soumission, permet de remplacer l'URL `action` spécifiée dans la balise `<form>` parente ?",
+    options: ["formtarget", "formmethod", "formaction", "formsubmit"],
+    correct: 2,
+    explanation: "L'attribut **`formaction`** dans le `< button type='submit'>` permet de soumettre le formulaire à une URL différente de celle spécifiée dans l'attribut `action` de la balise `<form>`.",
+  },
+  
+  {
+    question: "Quel type MIME est couramment utilisé pour les images JPEG ?",
+    options: ["image/png", "text/image", "image/jpeg", "application/jpg"],
+    correct: 2,
+    explanation: "Le type MIME (Media Type ou Content Type) pour les images JPEG est **`image/jpeg`**.",
+  },
+  
+  {
+    question: "La balise `<wbr>` (Word Break Opportunity) est utilisée pour :",
+    options: ["Créer un saut de ligne forcé", "Indiquer où un mot peut être coupé (saut de ligne) si le conteneur est trop étroit", "Insérer un espace insécable", "Marquer un mot important"],
+    correct: 1,
+    explanation: "La balise **`< wbr>`** est un élément sémantique qui suggère au navigateur un point de césure facultatif dans un mot ou une longue chaîne de caractères.",
+  },
+  
+  {
+    question: "L'attribut `hreflang` sur un lien (<a>) est utilisé pour :",
+    options: ["Définir la langue du document actuel", "Spécifier la langue du document lié", "Définir l'encodage du lien", "Forcer l'ouverture dans une nouvelle fenêtre"],
+    correct: 1,
+    explanation: "L'attribut **`hreflang`** est utilisé pour indiquer la langue du contenu de la ressource vers laquelle le lien pointe (ex: `hreflang='en'`).",
+  },
+ 
+  {
+    question: "Quelle est la syntaxe correcte pour un commentaire conditionnel, utilisé historiquement pour cibler uniquement Internet Explorer ?",
+    options: ["", "//[if IE]", "/* [if IE] */", ""],
+    correct: 0,
+    explanation: "Les **commentaires conditionnels** (ex: ``) étaient une fonctionnalité propriétaire d'Internet Explorer pour cibler des versions spécifiques du navigateur. Ils ne sont plus pris en charge dans IE10+.",
+  },
+  
+  {
+    question: "Dans une balise `<source>` à l'intérieur de `<picture>`, l'attribut `media` est utilisé pour :",
+    options: ["Définir la taille de l'image", "Spécifier une Media Query CSS pour charger l'image appropriée", "Définir le type MIME de l'image", "Indiquer le texte alternatif"],
+    correct: 1,
+    explanation: "L'attribut **`media`** contient une expression de **Media Query** qui, si elle est vraie, indique au navigateur d'utiliser cette source d'image.",
+  },
+  
+  {
+    question: "Quel attribut est utilisé sur un élément média pour désactiver le son par défaut ?",
+    options: ["volume='0'", "silent", "muted", "controls='false'"],
+    correct: 2,
+    explanation: "L'attribut booléen **`muted`** coupe le son du média par défaut.",
+  },
+  
+  {
+    question: "L'attribut `formnovalidate` sur un bouton de soumission permet de :",
+    options: ["Désactiver le JavaScript sur le formulaire", "Désactiver la validation côté client pour cette soumission spécifique", "Rendre le bouton invisible", "Forcer la validation JavaScript"],
+    correct: 1,
+    explanation: "L'attribut booléen **`formnovalidate`** sur `< input type='submit'>` ou `< button type='submit'>` désactive la validation HTML5 uniquement pour cette tentative de soumission.",
+  },
+
+  {
+    question: "Pour un champ de carte de crédit, quel attribut `autocomplete` permet d'identifier sémantiquement le champ du nom sur la carte ?",
+    options: ["autocomplete='cc-name'", "autocomplete='card-holder'", "autocomplete='full-name'", "autocomplete='name'"],
+    correct: 0,
+    explanation: "La spécification HTML utilise des valeurs spécifiques pour l'autocomplétion des cartes de crédit, comme **`cc-name`** pour le nom du titulaire.",
+  },
+  
+  {
+    question: "Quel attribut global HTML5 permet de rendre un élément déplaçable (draggable) par l'utilisateur ?",
+    options: ["movable='true'", "drag='true'", "draggable='true'", "data-drag='true'"],
+    correct: 2,
+    explanation: "L'attribut booléen **`draggable='true'`** (par défaut `false` pour la plupart des éléments) active la fonctionnalité Drag and Drop du navigateur pour cet élément.",
+  },
+ 
+  {
+    question: "La balise `<hgroup>` est utilisée pour :",
+    options: ["Regrouper plusieurs liens de navigation", "Regrouper un ensemble de balises de titre (h1, h2, etc.) qui forment un titre unique", "Créer un groupe de paragraphes", "Uniquement les titres de niveau 1"],
+    correct: 1,
+    explanation: "La balise **`<hgroup>`** regroupe les balises d'en-tête (h1-h6) lorsqu'elles sont utilisées pour former un titre ou un sous-titre composite (ex: titre principal + slogan).",
+  },
+  
+  {
+    question: "Quel attribut de la balise `<textarea>` est utilisé pour spécifier que la saisie de l'utilisateur ne doit pas être interrompue par des retours à la ligne automatiques (côté serveur) ?",
+    options: ["wrap='off'", "nowrap", "wrap='hard'", "wrap='soft'"],
+    correct: 3,
+    explanation: "L'attribut **`wrap='soft'`** (par défaut) laisse le navigateur gérer l'affichage. **`wrap='hard'`** force l'envoi des retours à la ligne du client au serveur.",
+  },
+
+  {
+    question: "Quel `role` ARIA est utilisé pour identifier un élément comme un avertissement ou une information importante (lu automatiquement par les lecteurs d'écran) ?",
+    options: ["role='alert'", "role='info'", "role='status'", "role='warning'"],
+    correct: 0,
+    explanation: "Le **`role='alert'`** est utilisé pour les messages urgents ou importants qui sont mis à jour dynamiquement et que le lecteur d'écran doit annoncer immédiatement à l'utilisateur.",
+  },
+  
+  {
+    question: "Quelle est la règle de nommage pour les attributs `data-*` ?",
+    options: ["Doivent commencer par `data-` et ne peuvent contenir que des lettres minuscules", "Doivent commencer par `data-` et ne peuvent contenir que des chiffres", "Doivent commencer par `data-` et peuvent inclure des tirets, mais pas d'espaces", "Peuvent être nommés n'importe comment tant qu'ils ne sont pas des mots-clés HTML"],
+    correct: 2,
+    explanation: "Les noms d'attributs `data-*` doivent être en minuscules, ne pas contenir de caractères majuscules et peuvent utiliser des traits d'union (`-`) comme séparateurs (ex: `data-user-id`).",
+  },
+  
+  {
+    question: "La balise `<bdi>` (Bidirectional Isolation) est utilisée pour :",
+    options: ["Forcer la direction du texte de gauche à droite", "Isoler un fragment de texte dont la direction est inconnue (ex: un nom d'utilisateur) des autres directions de texte", "Mettre le texte en gras", "Ignorer le formatage CSS"],
+    correct: 1,
+    explanation: "La balise **`< bdi>`** est utilisée pour encapsuler un fragment de texte qui doit être traité de manière isolée de son environnement, en particulier pour gérer le texte mixte de gauche à droite (LTR) et de droite à gauche (RTL).",
+  },
+ 
+  {
+    question: "Quelle balise, placée au début du `<head>`, est utilisée pour optimiser le rendu des pages pour l'impression ?",
+    options: ["<link rel='stylesheet' media='print'>", "<meta name='print-ready'>", "<link rel='print' href='...'>", "Aucune, le navigateur gère tout"],
+    correct: 0,
+    explanation: "Il est de bonne pratique de lier une feuille de style spécifique à l'impression via **`< link rel='stylesheet' media='print'>`** dans le `<head>`.",
+  },
+ 
+  {
+    question: "Quelle balise est utilisée pour représenter une expression régulière ou une formule mathématique ?",
+    options: ["<regex>", "<math>", "<code>", "<var>"],
+    correct: 1,
+    explanation: "La balise **`< math>`** (qui fait partie du langage MathML, intégrable en HTML5) est utilisée pour définir des notations mathématiques structurées.",
+  },
+ 
+  {
+    question: "L'attribut `title` sur un champ avec `pattern` est utilisé pour :",
+    options: ["Définir le texte du placeholder", "Définir la valeur par défaut", "Fournir le message d'erreur de validation (popup native)", "Lier le champ à une étiquette"],
+    correct: 2,
+    explanation: "Si la validation `pattern` échoue, le navigateur utilise la valeur de l'attribut **`title`** comme message d'erreur pour l'utilisateur (validation native côté client).",
+  },
+  
+  {
+    question: "L'attribut `ping` sur un lien (<a>) est utilisé pour :",
+    options: ["Vérifier si le lien est actif", "Envoyer des notifications de suivi aux URL spécifiées lors du clic", "Afficher une bulle d'aide", "Ouvrir le lien dans une boîte modale"],
+    correct: 1,
+    explanation: "L'attribut **`ping`** (désormais obsolète et peu supporté) permettait au navigateur d'envoyer une requête POST aux URL spécifiées lorsqu'un utilisateur cliquait sur le lien (utilisé pour le suivi).",
+  },
+ 
+  {
+    question: "Quel attribut, appliqué à la balise `<html>`, permet d'exécuter un script JavaScript lors du chargement complet de la page et de tous ses actifs (images, etc.) ?",
+    options: ["onload", "onready", "oncomplete", "onclick"],
+    correct: 0,
+    explanation: "L'événement **`onload`** sur la balise `<body>` ou `<html>` se déclenche après que tout le contenu, y compris les images, le CSS et les scripts, ait été complètement chargé (événement `window.load` en JavaScript).",
+  },
+ 
+  {
+    question: "Dans `<img>`, l'attribut `srcset` est utilisé pour :",
+    options: ["Définir différentes sources d'images en fonction de la taille du conteneur ou de la densité de pixels", "Définir l'URL du CDN", "Définir la largeur et la hauteur de l'image", "Définir l'image par défaut"],
+    correct: 0,
+    explanation: "L'attribut **`srcset`** permet au navigateur de choisir l'image la plus appropriée à charger, en fonction des dimensions du viewport ou du DPI de l'appareil.",
+  },
+  
+  {
+    question: "Quelle balise est appropriée pour marquer le texte qui est censé être rendu par un texte alternatif (ex: remplacer un contenu par autre chose) ?",
+    options: ["<output>", "<ins>", "<a>", "<rp>"],
+    correct: 3,
+    explanation: "La balise **`< rp>`** (Ruby Parenthesis) est utilisée pour fournir des parenthèses de secours pour les navigateurs qui ne prennent pas en charge l'affichage des annotations Ruby (`<ruby>`).",
+  },
+  
+  {
+    question: "Pour les champs `<input type='number'>`, l'attribut `step` est utilisé pour :",
+    options: ["Définir le nombre de décimales", "Définir l'incrément ou le décrément des flèches du champ", "Définir le nombre de chiffres maximum", "Définir le pas de la progression"],
+    correct: 1,
+    explanation: "L'attribut **`step`** définit l'incrément légal pour la valeur, contrôlant de combien la valeur augmente ou diminue lorsque les flèches sont utilisées.",
+  },
+  
+  {
+    question: "La balise `<base>` est utilisée pour :",
+    options: ["Définir le chemin vers le serveur de fichiers", "Définir une URL de base pour tous les liens et images relatifs du document", "Définir la version du document", "Définir le titre du document"],
+    correct: 1,
+    explanation: "La balise < base> dans le `< head>` définit l'URL de base utilisée pour résoudre tous les liens relatifs du document (ex: `<base href='/images/'>` pour les images).",
+  },
+ 
+  {
+    question: "Quel attribut est utilisé dans la balise `<link>` pour indiquer au navigateur qu'il doit précharger la ressource spécifiée ?",
+    options: ["rel='prefetch'", "rel='prerender'", "rel='preload'", "rel='preconnect'"],
+    correct: 2,
+    explanation: "L'attribut **`rel='preload'** est une directive pour le navigateur lui indiquant de commencer à télécharger une ressource (CSS, police, image) essentielle pour le rendu initial le plus tôt possible.",
+  },
+
+]
+
+
+};
+
+        const uiTexts = {
+            ar: {
+                headerTitle: "اختبار HTML - أسئلة حول عناصر HTML",
+                headerDesc: "اختبر معرفتك في HTML مع +100 سؤال حول عناصر HTML",
+                questionCounter: "السؤال {current} من {total}",
+                prevBtn: "السابق",
+                nextBtn: "التالي",
+                exitBtn: "خروج",
+                resultsTitle: "نتيجة الاختبار",
+                resultsMessage: "لقد أكملت الاختبار!",
+                congratsMessage: "مبروك! لقد اجتزت الاختبار بنجاح!",
+                restartBtn: "إعادة الاختبار",
+                homeBtn: "العودة إلى الرئيسية",
+                scoreMessages: {
+                    excellent: "ممتاز! أنت خبير في HTML!",
+                    good: "جيد جداً! لديك معرفة قوية في HTML.",
+                    average: "ليس سيئاً! يمكنك تحسين معرفتك بالمزيد من الممارسة.",
+                    poor: "تحتاج إلى دراسة أكثر حول HTML."
+                },
+                exitMessage: "هل تريد الخروج من الاختبار؟ سيتم حساب النتيجة بناءً على الأسئلة التي أجبت عليها.",
+                themeText: {
+                    light: "الوضع الليلي",
+                    dark: "الوضع النهاري"
+                }
+            },
+            fr: {
+                headerTitle: "Quiz HTML - Questions sur les éléments HTML",
+                headerDesc: "Testez vos connaissances en HTML avec +100 questions sur les éléments HTML",
+                questionCounter: "Question {current} sur {total}",
+                prevBtn: "Précédent",
+                nextBtn: "Suivant",
+                exitBtn: "Quitter",
+                resultsTitle: "Résultats du Quiz",
+                resultsMessage: "Vous avez terminé le quiz!",
+                congratsMessage: "Félicitations! Vous avez réussi le quiz!",
+                restartBtn: "Recommencer le Quiz",
+                homeBtn: "Retour à l'accueil",
+                scoreMessages: {
+                    excellent: "Excellent! Vous êtes un expert en HTML!",
+                    good: "Très bien! Vous avez de solides connaissances en HTML.",
+                    average: "Pas mal! Vous pouvez améliorer vos connaissances avec plus de pratique.",
+                    poor: "Vous avez besoin d'étudier davantage le HTML."
+                },
+                exitMessage: "Voulez-vous quitter le quiz? Votre score sera calculé en fonction des questions auxquelles vous avez répondu.",
+                themeText: {
+                    light: "Mode Nuit",
+                    dark: "Mode Jour"
+                }
+            }
+        };
+
+        let currentLanguage = 'ar';
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+
+        const headerTitle = document.getElementById('header-title');
+        const headerDesc = document.getElementById('header-desc');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const progressBar = document.getElementById('progress-bar');
+        const questionCounter = document.getElementById('question-counter');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const exitBtn = document.getElementById('exit-btn');
+        const quizContent = document.getElementById('quiz-content');
+        const resultsElement = document.getElementById('results');
+        const scoreElement = document.getElementById('score');
+        const resultsTitle = document.getElementById('results-title');
+        const resultsMessage = document.getElementById('results-message');
+        const congratsMessage = document.getElementById('congrats-msg');
+        const restartBtn = document.getElementById('restart-btn');
+        const homeBtn = document.getElementById('home-btn');
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const themeSwitcher = document.getElementById('theme-switcher');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+
+       
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', currentTheme === 'dark' ? 'dark' : 'light');
+            
+          
+            if (currentLanguage === 'ar') {
+                themeText.textContent = currentTheme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+                themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            } else {
+                themeText.textContent = currentTheme === 'dark' ? 'Mode Jour' : 'Mode Nuit';
+                themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            }
+            
+           
+            localStorage.setItem('htmlQuizTheme', currentTheme);
+        }
+
+     
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            applyTheme();
+        }
+
+        
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+            circle.classList.add("ripple");
+
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+
+            button.appendChild(circle);
+        }
+
+        function addRippleEffect() {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('click', createRipple);
+            });
+        }
+
+        function saveProgress() {
+            const progress = {
+                currentQuestion: currentQuestion,
+                userAnswers: userAnswers,
+                score: score,
+                language: currentLanguage,
+                theme: currentTheme,
+                timestamp: new Date().getTime()
+            };
+            localStorage.setItem('htmlQuizProgress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('htmlQuizProgress');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            return null;
+        }
+
+        function clearProgress() {
+            localStorage.removeItem('htmlQuizProgress');
+        }
+
+        function initApp() {
+            
+            applyTheme();
+            
+            const savedProgress = loadProgress();
+            if (savedProgress) {
+                currentQuestion = savedProgress.currentQuestion;
+                userAnswers = savedProgress.userAnswers;
+                score = savedProgress.score;
+                currentLanguage = savedProgress.language;
+                
+               
+                if (savedProgress.theme) {
+                    currentTheme = savedProgress.theme;
+                    applyTheme();
+                }
+                
+                showResumeMessage();
+            }
+
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    switchLanguage(lang);
+                });
+            });
+
+            
+            themeSwitcher.addEventListener('click', toggleTheme);
+
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            exitBtn.addEventListener('click', exitQuiz);
+            restartBtn.addEventListener('click', restartQuiz);
+            homeBtn.addEventListener('click', goToHomePage);
+
+            addFeedbackToggle();
+            addRippleEffect();
+
+            loadQuestion();
+        }
+
+        function showResumeMessage() {
+            const message = document.createElement('div');
+            message.className = 'resume-message';
+            message.innerHTML = `
+                <i class="fas fa-sync-alt"></i>
+                <span>${currentLanguage === 'ar' ? 'تم استئمال التقدم من السؤال السابق' : 'Progression reprise de la question précédente'}</span>
+                <button onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            if (!document.querySelector('.resume-message')) {
+                const style = document.createElement('style');
+                style.textContent = `
+                    .resume-message {
+                        background: #e3f2fd;
+                        border: 1px solid #2196f3;
+                        border-radius: 8px;
+                        padding: 12px 15px;
+                        margin-bottom: 20px;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        animation: slideIn 0.5s ease;
+                    }
+                    .resume-message i { color: #2196f3; }
+                    .resume-message button {
+                        background: none;
+                        border: none;
+                        font-size: 18px;
+                        cursor: pointer;
+                        margin-right: auto;
+                        color: #666;
+                    }
+                    @keyframes slideIn {
+                        from { opacity: 0; transform: translateY(-10px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            const quizContainer = document.querySelector('.quiz-container') || document.body;
+            quizContainer.prepend(message);
+            
+            setTimeout(() => {
+                if (message.parentElement) {
+                    message.remove();
+                }
+            }, 5000);
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            langButtons.forEach(button => {
+                if (button.getAttribute('data-lang') === lang) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+
+            headerTitle.textContent = uiTexts[lang].headerTitle;
+            headerDesc.textContent = uiTexts[lang].headerDesc;
+            prevBtn.textContent = uiTexts[lang].prevBtn;
+            nextBtn.textContent = uiTexts[lang].nextBtn;
+            exitBtn.textContent = uiTexts[lang].exitBtn;
+            resultsTitle.textContent = uiTexts[lang].resultsTitle;
+            resultsMessage.textContent = uiTexts[lang].resultsMessage;
+            congratsMessage.textContent = uiTexts[lang].congratsMessage;
+            restartBtn.textContent = uiTexts[lang].restartBtn;
+            homeBtn.textContent = uiTexts[lang].homeBtn;
+            
+            
+            themeText.textContent = uiTexts[lang].themeText[currentTheme === 'dark' ? 'dark' : 'light'];
+
+            saveProgress();
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const questionData = quizData[currentLanguage][currentQuestion];
+            
+            questionElement.textContent = questionData.question;
+            
+            optionsElement.innerHTML = '';
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.setAttribute('data-index', index);
+                optionElement.textContent = option;
+                
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.addEventListener('click', selectOption);
+                optionsElement.appendChild(optionElement);
+            });
+            
+            const explanationElement = document.getElementById('explanation');
+            explanationElement.classList.remove('show');
+            
+            const progress = ((currentQuestion + 1) / quizData[currentLanguage].length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            questionCounter.textContent = uiTexts[currentLanguage].questionCounter
+                .replace('{current}', currentQuestion + 1)
+                .replace('{total}', quizData[currentLanguage].length);
+            
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === quizData[currentLanguage].length - 1) {
+                nextBtn.textContent = currentLanguage === 'ar' ? 'إنهاء' : 'Terminer';
+            } else {
+                nextBtn.textContent = uiTexts[currentLanguage].nextBtn;
+            }
+            
+            document.querySelectorAll('.option').forEach(option => {
+                option.style.pointerEvents = 'auto';
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            if (showImmediateFeedback && userAnswers[currentQuestion] !== undefined) {
+                const questionData = quizData[currentLanguage][currentQuestion];
+                const userAnswer = userAnswers[currentQuestion];
+                
+                document.querySelectorAll('.option').forEach((option, index) => {
+                    if (index === userAnswer) {
+                        option.classList.add('selected');
+                    }
+                    if (index === questionData.correct) {
+                        option.classList.add('correct');
+                    } else if (index === userAnswer && userAnswer !== questionData.correct) {
+                        option.classList.add('incorrect');
+                    }
+                });
+                
+                showExplanation(questionData, userAnswer);
+                
+                document.querySelectorAll('.option').forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+            }
+        }
+
+        function goToHomePage() {
+            saveProgress();
+            window.location.href = "index.html";
+        }
+
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== undefined && showImmediateFeedback) {
+                return;
+            }
+            
+            const selectedOption = e.target;
+            const selectedIndex = parseInt(selectedOption.getAttribute('data-index'));
+            const questionData = quizData[currentLanguage][currentQuestion];
+            
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            selectedOption.classList.add('selected');
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            saveProgress();
+            
+            if (showImmediateFeedback) {
+                document.querySelectorAll('.option').forEach((option, index) => {
+                    if (index === questionData.correct) {
+                        option.classList.add('correct');
+                    } else if (index === selectedIndex && selectedIndex !== questionData.correct) {
+                        option.classList.add('incorrect');
+                    }
+                });
+                
+                showExplanation(questionData, selectedIndex);
+                
+                document.querySelectorAll('.option').forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+                
+                nextBtn.disabled = false;
+            }
+        }
+
+        function showExplanation(questionData, selectedIndex) {
+            const explanationElement = document.getElementById('explanation');
+            const explanationTitle = document.getElementById('explanation-title');
+            const explanationText = document.getElementById('explanation-text');
+            
+            if (currentLanguage === 'ar') {
+                explanationTitle.textContent = 'شرح الإجابة:';
+            } else {
+                explanationTitle.textContent = 'Explication:';
+            }
+            
+            explanationText.textContent = questionData.explanation;
+            explanationElement.classList.add('show');
+            
+            const isCorrect = selectedIndex === questionData.correct;
+            let resultMessage = '';
+            
+            if (currentLanguage === 'ar') {
+                resultMessage = isCorrect ? 
+                    '<span style="color: var(--success-color); font-weight: bold;">✓ إجابة صحيحة!</span>' : 
+                    '<span style="color: var(--danger-color); font-weight: bold;">✗ إجابة خاطئة!</span>';
+            } else {
+                resultMessage = isCorrect ? 
+                    '<span style="color: var(--success-color); font-weight: bold;">✓ Réponse correcte!</span>' : 
+                    '<span style="color: var(--danger-color); font-weight: bold;">✗ Réponse incorrecte!</span>';
+            }
+            
+            explanationText.innerHTML = resultMessage + '<br><br>' + questionData.explanation;
+        }
+
+        function showNextQuestion() {
+            if (userAnswers[currentQuestion] === undefined) {
+                alert(currentLanguage === 'ar' ? 'الرجاء اختيار إجابة!' : 'Veuillez choisir une réponse!');
+                return;
+            }
+            
+            if (currentQuestion === quizData[currentLanguage].length - 1) {
+                showResults();
+                return;
+            }
+            
+            currentQuestion++;
+            
+            saveProgress();
+            
+            loadQuestion();
+        }
+
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                
+                saveProgress();
+                
+                loadQuestion();
+            }
+        }
+
+        function exitQuiz() {
+            if (confirm(uiTexts[currentLanguage].exitMessage)) {
+                calculateScore();
+                showResults();
+            }
+        }
+
+        function calculateScore() {
+            score = 0;
+            quizData[currentLanguage].forEach((question, index) => {
+                if (userAnswers[index] !== undefined && userAnswers[index] === question.correct) {
+                    score++;
+                }
+            });
+        }
+
+        function showResults() {
+            calculateScore();
+            
+            scoreElement.textContent = `${score}/${quizData[currentLanguage].length}`;
+            
+            const percentage = (score / quizData[currentLanguage].length) * 100;
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = uiTexts[currentLanguage].scoreMessages.excellent;
+            } else if (percentage >= 70) {
+                message = uiTexts[currentLanguage].scoreMessages.good;
+            } else if (percentage >= 50) {
+                message = uiTexts[currentLanguage].scoreMessages.average;
+            } else {
+                message = uiTexts[currentLanguage].scoreMessages.poor;
+            }
+            
+            congratsMessage.textContent = message;
+            
+            quizContent.classList.add('hidden');
+            resultsElement.classList.remove('hidden');
+            
+            clearProgress();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            
+            clearProgress();
+            
+            quizContent.classList.remove('hidden');
+            resultsElement.classList.add('hidden');
+            
+            loadQuestion();
+        }
+
+        function addFeedbackToggle() {
+            const toggleContainer = document.createElement('div');
+            toggleContainer.style.cssText = 'margin: 15px 0; text-align: center;';
+            
+            const label = document.createElement('label');
+            label.style.cssText = 'cursor: pointer; display: inline-flex; align-items: center; gap: 8px;';
+            
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = 'feedbackToggle';
+            checkbox.checked = showImmediateFeedback;
+            
+            const toggleText = document.createElement('span');
+            toggleText.id = 'toggleText';
+            toggleText.textContent = currentLanguage === 'ar' 
+                ? (showImmediateFeedback ? 'عرض التصحيح الفوري' : 'إخفاء التصحيح الفوري')
+                : (showImmediateFeedback ? 'Afficher la correction immédiate' : 'Masquer la correction immédiate');
+            
+            label.appendChild(checkbox);
+            label.appendChild(toggleText);
+            toggleContainer.appendChild(label);
+            
+            optionsElement.parentNode.insertBefore(toggleContainer, optionsElement);
+            
+            checkbox.addEventListener('change', function() {
+                showImmediateFeedback = this.checked;
+                toggleText.textContent = currentLanguage === 'ar' 
+                    ? (this.checked ? 'عرض التصحيح الفوري' : 'إخفاء التصحيح الفوري')
+                    : (this.checked ? 'Afficher la correction immédiate' : 'Masquer la correction immédiate');
+                
+                saveProgress();
+                
+                loadQuestion();
+            });
+        }
+
+        initApp();
+    </script>
+</body>
+</html>

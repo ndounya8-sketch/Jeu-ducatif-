@@ -1,0 +1,3484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار CSS - أسئلة حول عنصر body</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #ff6b6b;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --bg-color: #f5f7fa;
+            --text-color: #343a40;
+            --card-bg: white;
+            --border-color: #e9ecef;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a202c;
+            --text-color: #f8f9fa;
+            --card-bg: #2d3748;
+            --border-color: #4a5568;
+            --light-color: #2d3748;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 20px 0;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-switcher::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .theme-switcher:hover::before {
+            left: 100%;
+        }
+
+        .theme-switcher:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .lang-btn:hover::before {
+            left: 100%;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .quiz-container {
+            background-color: var(--card-bg);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: progressShine 2s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .question-counter {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background-color: var(--light-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: floatIn 0.5s ease;
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .option:hover {
+            background-color: var(--border-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 111, 165, 0.3);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, var(--success-color), #20c997);
+            color: white;
+            border-color: var(--success-color);
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, var(--danger-color), #e35d6a);
+            color: white;
+            border-color: var(--danger-color);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-center {
+            display: flex;
+            justify-content: center;
+            flex: 1;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(74, 111, 165, 0.3);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(74, 111, 165, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            background: #a0a0a0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        button:disabled:hover::before {
+            left: -100%;
+        }
+
+        .exit-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff5252);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .exit-btn:hover {
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .score {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .message {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .congratulations {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff5252);
+            font-size: 1.2rem;
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .restart-btn:hover {
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .home-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(74, 111, 165, 0.3);
+        }
+
+        .home-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(74, 111, 165, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        [dir="rtl"] {
+            text-align: right;
+        }
+
+        [dir="ltr"] {
+            text-align: left;
+        }
+
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .quiz-container {
+                padding: 20px;
+            }
+            
+            .question {
+                font-size: 1.1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-center {
+                order: 3;
+            }
+        }
+        
+        .option.correct {
+            background: linear-gradient(135deg, var(--success-color), #20c997);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, var(--danger-color), #e35d6a);
+            color: white;
+            border-color: var(--danger-color);
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .explanation {
+            background-color: var(--light-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .explanation p {
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .results-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 480px) {
+            .results-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .restart-btn, .home-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1 id="header-title">اختبار CSS - أسئلة حول عنصر body</h1>
+                    <p id="header-desc">اختبر معرفتك في CSS مع 100+ سؤال حول عنصر body</p>
+                </div>
+                <div class="header-controls">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="ar">العربية</button>
+                        <button class="lang-btn" data-lang="fr">Français</button>
+                    </div>
+                    <div class="theme-switcher" id="theme-switcher">
+                        <span id="theme-icon">🌙</span>
+                        <span id="theme-text">الوضع الليلي</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="quiz-container">
+            <div id="quiz-content">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress-bar"></div>
+                    </div>
+                    <div class="question-counter" id="question-counter">السؤال 1 من 100</div>
+                </div>
+
+                <div class="question" id="question">ما هي الخاصية المستخدمة لتحديد لون خلفية body؟</div>
+
+                <div class="options" id="options">
+                    <div class="option" data-index="0">background</div>
+                    <div class="option" data-index="1">background-color</div>
+                    <div class="option" data-index="2">color</div>
+                    <div class="option" data-index="3">bg-color</div>
+                </div>
+                
+                <div class="explanation" id="explanation">
+                    <h4 id="explanation-title">شرح الإجابة:</h4>
+                    <p id="explanation-text"></p>
+                </div>
+                
+                <div class="navigation">
+                    <button id="prev-btn" disabled>السابق</button>
+                    <div class="nav-center">
+                        <button id="exit-btn" class="exit-btn">خروج</button>
+                    </div>
+                    <button id="next-btn">التالي</button>
+                </div>
+            </div>
+
+            <div id="results" class="results-container hidden">
+                <h2 id="results-title">نتيجة الاختبار</h2>
+                <div class="score" id="score">0/100</div>
+                <p class="message" id="results-message">لقد أكملت الاختبار!</p>
+                <p class="congratulations" id="congrats-message">مبروك! لقد اجتزت الاختبار بنجاح!</p>
+                <div class="results-buttons">
+                    <button class="restart-btn" id="restart-btn">إعادة الاختبار</button>
+                    <button class="home-btn" id="home-btn">العودة إلى الرئيسية</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let showImmediateFeedback = true; 
+        let currentTheme = 'light'; 
+        
+       
+        const savedTheme = localStorage.getItem('cssQuizTheme');
+        if (savedTheme) {
+            currentTheme = savedTheme;
+        }
+        
+          const quizData = {
+    ar: [
+    {
+        question: "ما هي الخاصية المستخدمة لتغيير لون النص في CSS؟",
+        options: ["text-color", "font-color", "color", "text-style"],
+        correct: 2,
+        explanation: "الخاصية color هي المستخدمة لتغيير لون النص في CSS"
+    },
+    {
+        question: "كيف يتم محاذاة النص إلى الوسط؟",
+        options: ["text-position: center", "align: center", "text-align: center", "text-center: true"],
+        correct: 2,
+        explanation: "text-align: center تستخدم لمحاذاة النص إلى الوسط"
+    },
+    {
+        question: "ما هي الخاصية التي تحدد لون خلفية العنصر؟",
+        options: ["bg-color", "background-color", "color-background", "back-color"],
+        correct: 1,
+        explanation: "background-color تحدد لون خلفية العنصر"
+    },
+    {
+        question: "كيف يتم إضافة صورة كخلفية؟",
+        options: ["bg-image", "background-image", "image-background", "background-img"],
+        correct: 1,
+        explanation: "background-image تستخدم لإضافة صورة كخلفية"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في تكرار صورة الخلفية؟",
+        options: ["background-repeat", "image-repeat", "repeat-background", "bg-repeat"],
+        correct: 0,
+        explanation: "background-repeat تتحكم في تكرار صورة الخلفية"
+    },
+    {
+        question: "كيف يتم تحديد حجم الخط؟",
+        options: ["text-size", "font-size", "size-font", "font-weight"],
+        correct: 1,
+        explanation: "font-size تحدد حجم الخط"
+    },
+    {
+        question: "ما هي الخاصية التي تجعل النص عريضاً؟",
+        options: ["font-weight", "text-bold", "bold-style", "font-style"],
+        correct: 0,
+        explanation: "font-weight: bold تجعل النص عريضاً"
+    },
+    {
+        question: "كيف يتم تحويل النص إلى أحرف كبيرة؟",
+        options: ["text-case: uppercase", "text-transform: uppercase", "font-uppercase", "transform-text: uppercase"],
+        correct: 1,
+        explanation: "text-transform: uppercase تحول النص إلى أحرف كبيرة"
+    },
+    {
+        question: "ما هي الخاصية التي تضيف مسافة داخلية؟",
+        options: ["spacing", "padding", "margin-inner", "inner-space"],
+        correct: 1,
+        explanation: "padding تضيف مسافة داخلية حول المحتوى"
+    },
+    {
+        question: "كيف يتم إضافة حدود للعنصر؟",
+        options: ["border-style", "element-border", "frame", "outline"],
+        correct: 0,
+        explanation: "border-style تحدد نمط الحدود"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في عرض العنصر؟",
+        options: ["element-width", "width", "size-width", "broad"],
+        correct: 1,
+        explanation: "width تتحكم في عرض العنصر"
+    },
+    {
+        question: "كيف يتم إخفاء العنصر مع الاحتفاظ بمساحته؟",
+        options: ["display: none", "visibility: hidden", "opacity: 0", "hidden: true"],
+        correct: 1,
+        explanation: "visibility: hidden تخفي العنصر مع الاحتفاظ بمساحته"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في موقع العنصر؟",
+        options: ["element-position", "position", "location", "place"],
+        correct: 1,
+        explanation: "position تتحكم في طريقة تحديد موقع العنصر"
+    },
+    {
+        question: "كيف يتم إنشاء تخطيط flexbox؟",
+        options: ["display: flex", "layout: flex", "display: flexbox", "flex: true"],
+        correct: 0,
+        explanation: "display: flex تنشئ حاوية flexbox"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في اتجاه flexbox؟",
+        options: ["flex-order", "flex-direction", "flex-flow", "direction-flex"],
+        correct: 1,
+        explanation: "flex-direction تتحكم في اتجاه العناصر داخل flexbox"
+    },
+    {
+        question: "كيف يتم إنشاء ظل للنص؟",
+        options: ["text-effect: shadow", "text-shadow", "font-shadow", "shadow-text"],
+        correct: 1,
+        explanation: "text-shadow تنشئ ظل للنص"
+    },
+    {
+        question: "ما هي الخاصية التي تنشئ ظل للعناصر؟",
+        options: ["element-shadow", "box-shadow", "shadow", "frame-shadow"],
+        correct: 1,
+        explanation: "box-shadow تنشئ ظل للعناصر"
+    },
+    {
+        question: "كيف يتم إنشاء زوايا مستديرة؟",
+        options: ["border-round", "corner-radius", "border-radius", "round-corner"],
+        correct: 2,
+        explanation: "border-radius تنشئ زوايا مستديرة"
+    },
+    {
+        question: "ما هي الخاصية المستخدمة لتدوير العناصر؟",
+        options: ["rotate", "transform-rotate", "transform", "spin"],
+        correct: 2,
+        explanation: "transform مع دالة rotate() تستخدم لتدوير العناصر"
+    },
+    {
+        question: "كيف يتم إنشاء تأثيرات انتقالية؟",
+        options: ["effect", "transition", "animation", "transform-effect"],
+        correct: 1,
+        explanation: "transition تنشئ تأثيرات انتقالية سلسة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في ارتفاع العنصر؟",
+        options: ["element-height", "height", "size-height", "tall"],
+        correct: 1,
+        explanation: "height تتحكم في ارتفاع العنصر"
+    },
+    {
+        question: "كيف يتم تعيين الحد الأقصى للعرض؟",
+        options: ["max-width", "maximum-width", "width-max", "limit-width"],
+        correct: 0,
+        explanation: "max-width تحدد الحد الأقصى للعرض"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في التمركز الأفقي؟",
+        options: ["center-horizontal", "margin: auto", "align-center", "horizontal-center"],
+        correct: 1,
+        explanation: "margin: auto تتمركز العنصر أفقيًا"
+    },
+    {
+        question: "كيف يتم تغيير المؤشر عند التمرير؟",
+        options: ["mouse-cursor", "cursor", "pointer", "mouse-pointer"],
+        correct: 1,
+        explanation: "cursor تتحكم في شكل المؤشر"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في التباعد بين الحروف؟",
+        options: ["letter-spacing", "text-spacing", "font-spacing", "character-spacing"],
+        correct: 0,
+        explanation: "letter-spacing تتحكم في التباعد بين الحروف"
+    },
+    {
+        question: "كيف يتم تغيير لون الرابط عند الزيارة؟",
+        options: ["a:visited", "link:visited", "a:active", "visited-link"],
+        correct: 0,
+        explanation: "a:visited تتحكم في تنسيق الروابط التي تم زيارتها"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في التباعد بين الأسطر؟",
+        options: ["line-height", "text-height", "font-line-height", "spacing-line"],
+        correct: 0,
+        explanation: "line-height تتحكم في التباعد بين الأسطر"
+    },
+    {
+        question: "كيف يتم جعل العنصر عائمًا إلى اليسار؟",
+        options: ["position: left", "float: left", "align: left", "flow: left"],
+        correct: 1,
+        explanation: "float: left تجعل العنصر عائمًا إلى اليسار"
+    },
+    {
+        question: "ما هي الخاصية التي تمنع العناصر من الالتفاف حول العنصر العائم؟",
+        options: ["clear", "stop-float", "no-wrap", "break-float"],
+        correct: 0,
+        explanation: "clear تمنع العناصر من الالتفاف حول العنصر العائم"
+    },
+    {
+        question: "كيف يتم تغيير حجم مربع العنصر؟",
+        options: ["box-size", "box-model", "box-sizing", "element-box"],
+        correct: 2,
+        explanation: "box-sizing تتحكم في نموذج الصندوق"
+    },
+    {
+        question: "ما هي القيمة التي تجعل padding جزءًا من العرض؟",
+        options: ["box-sizing: content-box", "box-sizing: border-box", "box-model: border", "size-include: padding"],
+        correct: 1,
+        explanation: "box-sizing: border-box تجعل padding جزءًا من العرض"
+    },
+    {
+        question: "كيف يتم إنشاء تدرج لوني خطي؟",
+        options: ["gradient-linear", "linear-gradient", "background-gradient", "color-gradient"],
+        correct: 1,
+        explanation: "linear-gradient تنشئ تدرجًا لونيًا خطيًا"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في شفافية العنصر؟",
+        options: ["transparency", "opacity", "alpha", "see-through"],
+        correct: 1,
+        explanation: "opacity تتحكم في شفافية العنصر"
+    },
+    {
+        question: "كيف يتم إضافة محتوى قبل العنصر؟",
+        options: ["before-content", "content-before", "::before", "prepend-content"],
+        correct: 2,
+        explanation: "::before تضيف محتوى قبل العنصر"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في حجم الخط بالنسبة للعنصر الأب؟",
+        options: ["font-relative", "em", "percent-font", "relative-size"],
+        correct: 1,
+        explanation: "وحدات em تعتمد على حجم خط العنصر الأب"
+    },
+    {
+        question: "كيف يتم تغيير نمط القائمة؟",
+        options: ["list-style", "list-type", "list-format", "list-appearance"],
+        correct: 0,
+        explanation: "list-style تتحكم في نمط القائمة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في الفضاء بين خلايا الجدول؟",
+        options: ["table-spacing", "cell-spacing", "border-spacing", "table-border"],
+        correct: 2,
+        explanation: "border-spacing تتحكم في المسافة بين خلايا الجدول"
+    },
+    {
+        question: "كيف يتم دمج حدود الجدول؟",
+        options: ["border-merge", "border-collapse", "table-merge", "collapse-border"],
+        correct: 1,
+        explanation: "border-collapse تدمج حدود الجدول"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في محاذاة العنصر رأسيًا؟",
+        options: ["vertical-align", "align-vertical", "v-align", "y-align"],
+        correct: 0,
+        explanation: "vertical-align تتحكم في المحاذاة الرأسية"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير hover؟",
+        options: ["mouse-over", "hover", ":hover", "on-hover"],
+        correct: 2,
+        explanation: ":hover تطبق التنسيق عند تمرير الماوس"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في ترتيب العناصر في المكدس؟",
+        options: ["stack-order", "z-index", "layer-order", "depth"],
+        correct: 1,
+        explanation: "z-index تتحكم في ترتيب العناصر في المكدس"
+    },
+    {
+        question: "كيف يتم تحديد نمط الخط؟",
+        options: ["font-family", "text-family", "font-type", "typeface"],
+        correct: 0,
+        explanation: "font-family تحدد نمط الخط"
+    },
+    {
+        question: "ما هي الخاصية التي تجعل النص مائلاً؟",
+        options: ["font-slant", "font-style", "text-italic", "italic"],
+        correct: 1,
+        explanation: "font-style: italic تجعل النص مائلاً"
+    },
+    {
+        question: "كيف يتم إضافة مسافة خارجية؟",
+        options: ["outer-space", "margin", "spacing", "external-padding"],
+        correct: 1,
+        explanation: "margin تضيف مسافة خارجية حول العنصر"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في عرض الحدود؟",
+        options: ["border-width", "border-size", "frame-width", "border-thickness"],
+        correct: 0,
+        explanation: "border-width تتحكم في عرض الحدود"
+    },
+    {
+        question: "كيف يتم تغيير لون الحدود؟",
+        options: ["border-color", "frame-color", "border-style-color", "color-border"],
+        correct: 0,
+        explanation: "border-color تغير لون الحدود"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط النص؟",
+        options: ["text-decoration", "font-decoration", "text-style", "decoration"],
+        correct: 0,
+        explanation: "text-decoration تتحكم في تزيين النص"
+    },
+    {
+        question: "كيف يتم إزالة تحت線 النص؟",
+        options: ["text-decoration: none", "underline: false", "text-underline: remove", "no-underline"],
+        correct: 0,
+        explanation: "text-decoration: none تزيل تزيين النص"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في محاذاة العناصر في flexbox؟",
+        options: ["align-items", "flex-align", "items-align", "vertical-flex"],
+        correct: 0,
+        explanation: "align-items تتحكم في محاذاة العناصر في flexbox"
+    },
+    {
+        question: "كيف يتم توزيع المساحة بين العناصر في flexbox؟",
+        options: ["justify-content", "flex-justify", "content-justify", "space-flex"],
+        correct: 0,
+        explanation: "justify-content توزع المساحة بين العناصر في flexbox"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في انعطاف العناصر في flexbox؟",
+        options: ["flex-wrap", "wrap-flex", "flex-flow", "break-flex"],
+        correct: 0,
+        explanation: "flex-wrap تتحكم في انعطاف العناصر في flexbox"
+    },
+    {
+        question: "كيف يتم إنشاء شبكة grid؟",
+        options: ["display: grid", "layout: grid", "display: gridbox", "grid: true"],
+        correct: 0,
+        explanation: "display: grid تنشئ حاوية grid"
+    },
+    {
+        question: "ما هي الخاصية التي تحدد عدد الأعمدة في grid؟",
+        options: ["grid-columns", "grid-template-columns", "columns-grid", "template-columns"],
+        correct: 1,
+        explanation: "grid-template-columns تحدد عدد الأعمدة في grid"
+    },
+    {
+        question: "كيف يتم تحديد موقع العنصر في grid؟",
+        options: ["grid-position", "grid-area", "grid-location", "place-grid"],
+        correct: 1,
+        explanation: "grid-area تحدد موقع العنصر في grid"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في حجم الخط بالنسبة لجذر المستند؟",
+        options: ["font-root", "rem", "root-em", "absolute-size"],
+        correct: 1,
+        explanation: "وحدات rem تعتمد على حجم خط العنصر الجذر"
+    },
+    {
+        question: "كيف يتم تغيير اتجاه النص؟",
+        options: ["text-direction", "direction", "writing-mode", "text-orientation"],
+        correct: 1,
+        explanation: "direction تتحكم في اتجاه النص"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في التحويلات ثلاثية الأبعاد؟",
+        options: ["transform-3d", "transform-style", "3d-transform", "perspective"],
+        correct: 1,
+        explanation: "transform-style تتحكم في التحويلات ثلاثية الأبعاد"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير انتقالي للون الخلفية؟",
+        options: ["transition: background-color", "animate: background", "color-transition", "background-transition"],
+        correct: 0,
+        explanation: "transition: background-color تنشئ تأثير انتقالي للون الخلفية"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في مدة الانتقال؟",
+        options: ["transition-time", "transition-duration", "duration", "transition-length"],
+        correct: 1,
+        explanation: "transition-duration تتحكم في مدة الانتقال"
+    },
+    {
+        question: "كيف يتم إنشاء رسوم متحركة؟",
+        options: ["animation", "animate", "keyframes", "move"],
+        correct: 0,
+        explanation: "animation تنشئ رسوم متحركة"
+    },
+    {
+        question: "ما هي القاعدة التي تحدد إطارات الرسوم المتحركة؟",
+        options: ["@keyframes", "@animation", "@frames", "@animate"],
+        correct: 0,
+        explanation: "@keyframes تحدد إطارات الرسوم المتحركة"
+    },
+    {
+        question: "كيف يتم تطبيق تنسيقات للطباعة؟",
+        options: ["@media print", "@print", "media: print", "print-style"],
+        correct: 0,
+        explanation: "@media print تطبق تنسيقات للطباعة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في حجم العرض في التصميم المتجاوب؟",
+        options: ["viewport", "device-width", "screen-size", "responsive-width"],
+        correct: 1,
+        explanation: "device-width تستخدم في التصميم المتجاوب"
+    },
+    {
+        question: "كيف يتم إخفاء العنصر في الهواتف المحمولة؟",
+        options: ["@media (max-width: 768px) { display: none }", "mobile-hide", "hide-on-mobile", "responsive-hide"],
+        correct: 0,
+        explanation: "@media queries تستخدم لإخفاء العناصر في أحجام شاشة معينة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في تجاوز المحتوى؟",
+        options: ["content-overflow", "overflow", "scroll", "content-scroll"],
+        correct: 1,
+        explanation: "overflow تتحكم في تجاوز المحتوى"
+    },
+    {
+        question: "كيف يتم إنشاء شريط تمرير؟",
+        options: ["overflow: scroll", "scroll: true", "scroll-bar", "overflow-scroll"],
+        correct: 0,
+        explanation: "overflow: scroll تنشئ شريط تمرير"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في محاذاة النص الرأسية؟",
+        options: ["vertical-text", "text-vertical", "writing-mode", "text-orientation"],
+        correct: 2,
+        explanation: "writing-mode تتحكم في محاذاة النص الرأسية"
+    },
+    {
+        question: "كيف يتم تغيير لون التحديد؟",
+        options: ["selection-color", "::selection", "select-color", "highlight-color"],
+        correct: 1,
+        explanation: "::selection تتحكم في تنسيق النص المحدد"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط الخارجي؟",
+        options: ["outline-style", "border-outline", "frame-style", "external-border"],
+        correct: 0,
+        explanation: "outline-style تتحكم في نمط الخط الخارجي"
+    },
+    {
+        question: "كيف يتم إضافة تظليل للصورة؟",
+        options: ["image-shadow", "filter: drop-shadow", "img-shadow", "shadow-filter"],
+        correct: 1,
+        explanation: "filter: drop-shadow تضيف تظليل للصورة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في السلسلة في flexbox؟",
+        options: ["flex-order", "order", "flex-sequence", "sequence"],
+        correct: 1,
+        explanation: "order تتحكم في ترتيب العناصر في flexbox"
+    },
+    {
+        question: "كيف يتم تغيير حجم الخط بناءً على حجم الشاشة؟",
+        options: ["responsive-font", "vw units", "screen-font", "dynamic-size"],
+        correct: 1,
+        explanation: "وحدات vw تعتمد على عرض الشاشة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في محاذاة النص في الجدول؟",
+        options: ["table-align", "text-table-align", "vertical-align", "td-align"],
+        correct: 2,
+        explanation: "vertical-align تتحكم في محاذاة النص في الجدول"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير تكبير عند التمرير؟",
+        options: ["transform: scale", "zoom", "scale", "size-transform"],
+        correct: 0,
+        explanation: "transform: scale تنشئ تأثير تكبير"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط المؤشر عند السحب؟",
+        options: ["drag-cursor", "cursor: grab", "pointer-drag", "mouse-drag"],
+        correct: 1,
+        explanation: "cursor: grab تغير شكل المؤشر عند السحب"
+    },
+    {
+        question: "كيف يتم إنشاء حدود غير منتظمة؟",
+        options: ["border-image", "image-border", "custom-border", "irregular-border"],
+        correct: 0,
+        explanation: "border-image تنشئ حدود باستخدام صورة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في انسياب النص حول العناصر؟",
+        options: ["text-wrap", "wrap-text", "shape-outside", "text-flow"],
+        correct: 2,
+        explanation: "shape-outside تتحكم في انسياب النص حول العناصر"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير ضبابي؟",
+        options: ["filter: blur", "blur-effect", "opacity-blur", "fuzzy"],
+        correct: 0,
+        explanation: "filter: blur تنشئ تأثير ضبابي"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التمرير السلس؟",
+        options: ["smooth-scroll", "scroll-behavior", "scroll-smooth", "behavior-scroll"],
+        correct: 1,
+        explanation: "scroll-behavior: smooth تنشئ تمرير سلس"
+    },
+    {
+        question: "كيف يتم تغيير لون مكان holder الإدخال؟",
+        options: ["input-placeholder", "::placeholder", "placeholder-color", "input-hint"],
+        correct: 1,
+        explanation: "::placeholder تتحكم في تنسيق نصوص placeholder"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في حجم الخط في عناصر العنوان؟",
+        options: ["h1-size", "heading-size", "font-size", "title-size"],
+        correct: 2,
+        explanation: "font-size تحدد حجم الخط في جميع العناصر"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير اهتزاز؟",
+        options: ["animation: shake", "vibrate", "shake-effect", "transform: shake"],
+        correct: 0,
+        explanation: "animation مع keyframes تنشئ تأثير اهتزاز"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط زر الإرسال؟",
+        options: ["input[type=submit]", "submit-button", "button-style", "form-submit"],
+        correct: 0,
+        explanation: "input[type=submit] تستهدف أزرار الإرسال"
+    },
+    {
+        question: "كيف يتم تغيير لون خلفية الصف في الجدول؟",
+        options: ["tr-background", "table-row-bg", "row-color", "tr:nth-child()"],
+        correct: 3,
+        explanation: "tr:nth-child() تستهدف صفوف محددة في الجدول"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في تباعد الكلمات؟",
+        options: ["word-spacing", "text-word-spacing", "spacing-word", "word-space"],
+        correct: 0,
+        explanation: "word-spacing تتحكم في تباعد الكلمات"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير تحويم للصور؟",
+        options: ["img:hover", "image-hover", "hover-image", "picture:hover"],
+        correct: 0,
+        explanation: "img:hover تطبق تأثيرات عند التمرير على الصور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط شريط التمرير؟",
+        options: ["scrollbar-style", "::-webkit-scrollbar", "scroll-bar", "browser-scroll"],
+        correct: 1,
+        explanation: "::-webkit-scrollbar تتحكم في نمط شريط التمرير"
+    },
+    {
+        question: "كيف يتم إنشاء تخطيط عمودي في flexbox؟",
+        options: ["flex-direction: column", "flex-vertical", "vertical-flex", "column-flex"],
+        correct: 0,
+        explanation: "flex-direction: column تنشئ تخطيط عمودي"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في محاذاة النص في الخلية؟",
+        options: ["cell-align", "td-text-align", "text-align", "table-text-align"],
+        correct: 2,
+        explanation: "text-align تحدد محاذاة النص في الخلايا"
+    },
+    {
+        question: "كيف يتم تغيير لون الرابط عند النقر؟",
+        options: ["a:active", "link:active", "a:click", "active-link"],
+        correct: 0,
+        explanation: "a:active تتحكم في تنسيق الروابط عند النقر"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الحدود المستديرة؟",
+        options: ["border-round", "border-radius", "round-border", "corner-style"],
+        correct: 1,
+        explanation: "border-radius تنشئ زوايا مستديرة"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير ظل داخلي؟",
+        options: ["box-shadow: inset", "inner-shadow", "shadow-inside", "internal-shadow"],
+        correct: 0,
+        explanation: "box-shadow: inset تنشئ تأثير ظل داخلي"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط في القائمة؟",
+        options: ["list-style-type", "list-type", "list-bullet", "list-mark"],
+        correct: 0,
+        explanation: "list-style-type تتحكم في نمط علامات القائمة"
+    },
+    {
+        question: "كيف يتم تغيير حجم العنصر بناءً على المحتوى؟",
+        options: ["width: fit-content", "size: auto", "auto-width", "content-size"],
+        correct: 0,
+        explanation: "width: fit-content تجعل العرض يتناسب مع المحتوى"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التحديد؟",
+        options: ["user-select", "text-select", "selection-style", "select-mode"],
+        correct: 0,
+        explanation: "user-select تتحكم في إمكانية تحديد النص"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير توهج؟",
+        options: ["glow-effect", "box-shadow: glow", "filter: glow", "text-shadow: glow"],
+        correct: 1,
+        explanation: "box-shadow يمكنها إنشاء تأثير توهج"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في تباعد العناصر في grid؟",
+        options: ["grid-gap", "gap", "grid-spacing", "spacing-grid"],
+        correct: 1,
+        explanation: "خاصية gap تتحكم في تباعد العناصر في grid وتأخذ قيم للتباعد الأفقي والرأسي"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير تحريك عند التمرير (scroll animation)؟",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline تربط الرسوم المتحركة بخط زمني التمرير في CSS"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التكبير في الصور؟",
+        options: ["image-rendering", "img-quality", "pixelated", "smooth-image"],
+        correct: 0,
+        explanation: "image-rendering تتحكم في خوارزمية التكبير وتأخذ قيم مثل auto, crisp-edges, pixelated"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الشفافية المتدرجة؟",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image تنشئ أقنعة للشفافية باستخدام التدرجات أو الصور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط في عناصر النموذج؟",
+        options: ["input-font", "font-family", "form-style", "text-input"],
+        correct: 1,
+        explanation: "font-family تطبق على جميع العناصر بما في ذلك عناصر النموذج"
+    },
+    {
+        question: "كيف يتم إنشاء تخطيط متعدد الأعمدة للنص؟",
+        options: ["text-columns", "column-count", "multi-column", "text-layout"],
+        correct: 1,
+        explanation: "column-count تنشئ تخطيط متعدد الأعمدة للنص"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في حجم الخط بالنسبة لعرض الشاشة؟",
+        options: ["vw", "screen-font", "responsive-size", "viewport-font"],
+        correct: 0,
+        explanation: "وحدات vw تعتمد على عرض viewport"
+    },
+    {
+        question: "كيف يتم تطبيق تنسيقات مختلفة للطباعة؟",
+        options: ["@media print", "@print", "print-style", "media-print"],
+        correct: 0,
+        explanation: "@media print تستخدم لتطبيق تنسيقات خاصة بالطباعة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التحديد في المتصفحات الحديثة؟",
+        options: ["accent-color", "selection-color", "highlight", "select-style"],
+        correct: 0,
+        explanation: "accent-color تتحكم في ألوان عناصر الواجهة في المتصفحات الحديثة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في حجم الخط بالنسبة لعرض viewport؟",
+        options: ["font-viewport", "vw units", "responsive-font", "viewport-size"],
+        correct: 1,
+        explanation: "وحدات vw (viewport width) تربط حجم الخط بعرض نافذة العرض"
+    },
+    {
+        question: "كيف يتم إنشاء تخطيط متعدد الأعمدة للنص؟",
+        options: ["text-columns", "column-count", "multi-column", "text-flow"],
+        correct: 1,
+        explanation: "column-count تحدد عدد الأعمدة في تخطيط النص المتعدد الأعمدة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في الفجوة بين الأعمدة؟",
+        options: ["column-gap", "gap-columns", "column-spacing", "text-gap"],
+        correct: 0,
+        explanation: "column-gap تحدد المسافة بين الأعمدة في التخطيط المتعدد الأعمدة"
+    },
+    {
+        question: "كيف يتم إنشاء حدود باستخدام صورة؟",
+        options: ["border-image", "image-border", "border-slice", "frame-image"],
+        correct: 0,
+        explanation: "border-image تستخدم صورة كحدود للعنصر مع التحكم في التقطيع والتمدد"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في كيفية تقطيع صورة الحدود؟",
+        options: ["border-slice", "border-image-slice", "image-slice", "slice-border"],
+        correct: 1,
+        explanation: "border-image-slice تحدد كيفية تقطيع صورة الحدود إلى 9 مناطق"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير مرشح للخلفية فقط؟",
+        options: ["backdrop-filter", "background-filter", "filter-backdrop", "bg-filter"],
+        correct: 0,
+        explanation: "backdrop-filter تطبق تأثيرات المرشح على المنطقة خلف العنصر"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط تحت النص؟",
+        options: ["text-underline-offset", "underline-position", "text-underline", "underline-style"],
+        correct: 0,
+        explanation: "text-underline-offset تحدد مسافة الخط تحت النص عن النص نفسه"
+    },
+    {
+        question: "كيف يتم تغيير لون علامة التحديد في المتصفحات الحديثة؟",
+        options: ["accent-color", "selection-color", "highlight-color", "select-color"],
+        correct: 0,
+        explanation: "accent-color تتحكم في لون عناصر واجهة المستخدم مثل checkboxes و radio buttons"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التمرير المتقطع؟",
+        options: ["scroll-snap-type", "snap-scroll", "scroll-type", "snap-type"],
+        correct: 0,
+        explanation: "scroll-snap-type تتحكم في سلوك التمرير المتقطع في الحاويات"
+    },
+    {
+        question: "كيف يتم محاذاة العنصر في التمرير المتقطع؟",
+        options: ["scroll-snap-align", "snap-align", "scroll-align", "align-snap"],
+        correct: 0,
+        explanation: "scroll-snap-align تحدد محاذاة العنصر عند التمرير المتقطع"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط المؤشر عند السحب؟",
+        options: ["cursor: grab", "drag-cursor", "pointer-drag", "mouse-grab"],
+        correct: 0,
+        explanation: "cursor: grab تعطي المؤشر شكل اليد الممسكة عند السحب"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير التموج (ripple effect)?",
+        options: ["ripple-effect", "animation: ripple", "wave-effect", "water-ripple"],
+        correct: 1,
+        explanation: "animation مع @keyframes تنشئ تأثير التموج الذي ينتشر من المركز"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط في عناصر النموذج؟",
+        options: ["input-font", "font-family", "form-style", "text-input"],
+        correct: 1,
+        explanation: "font-family تطبق على جميع العناصر بما في ذلك عناصر النموذج"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الرفرفة (float animation)?",
+        options: ["animation: float", "transform: translateY", "floating-effect", "hover-float"],
+        correct: 1,
+        explanation: "transform: translateY مع animation تنشئ تأثير الرفرفة لأعلى ولأسفل"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التكبير في الصور؟",
+        options: ["image-rendering", "img-quality", "pixelated", "smooth-image"],
+        correct: 0,
+        explanation: "image-rendering تتحكم في خوارزمية التكبير وتأخذ قيم مثل auto, crisp-edges, pixelated"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الشفافية المتدرجة؟",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image تنشئ أقنعة للشفافية باستخدام التدرجات أو الصور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التمرير على الجوال؟",
+        options: ["-webkit-overflow-scrolling", "mobile-scroll", "touch-scroll", "scroll-touch"],
+        correct: 0,
+        explanation: "-webkit-overflow-scrolling: touch تعطي التمرير سلاسة على الأجهزة اللوحية"
+    },
+    {
+        question: "كيف يتم إنشاء حدود مزدوجة اللون؟",
+        options: ["border-double-color", "border-image", "double-border", "outline + border"],
+        correct: 1,
+        explanation: "border-image تسمح بإنشاء حدود معقدة متعددة الألوان باستخدام الصور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط النص المقطوع؟",
+        options: ["text-overflow", "text-cut", "overflow-text", "clip-text"],
+        correct: 0,
+        explanation: "text-overflow تتحكم في عرض النص المقطوع وتأخذ قيم مثل ellipsis, clip"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الظل المتعدد؟",
+        options: ["multiple-shadow", "box-shadow, box-shadow", "shadow-layer", "multi-shadow"],
+        correct: 1,
+        explanation: "box-shadow يمكن إضافة أكثر من ظل بفصلهم بفاصلة للظلال المتعددة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط المتقطع؟",
+        options: ["border-style: dashed", "dotted-border", "line-style", "stroke-dasharray"],
+        correct: 3,
+        explanation: "stroke-dasharray تتحكم في نمط الخطوط المتقطعة في SVG والعناصر المتجهة"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الإضاءة الخلفية؟",
+        options: ["backdrop-filter", "background-glow", "backlight", "glow-back"],
+        correct: 0,
+        explanation: "backdrop-filter تنشئ تأثيرات مرشح على المنطقة خلف العنصر"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الحدود المنحنية؟",
+        options: ["border-curve", "border-radius", "curve-border", "rounded-border"],
+        correct: 1,
+        explanation: "border-radius مع قيم مختلفة لكل زاوية تنشئ حدود منحنية بشكل غير منتظم"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير التدوير المستمر؟",
+        options: ["animation: infinite rotate", "transform: infinite-rotate", "spin-continuous", "rotate-forever"],
+        correct: 0,
+        explanation: "animation مع infinite تنشئ تدوير مستمر بدون توقف"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الظل للنص المتعدد؟",
+        options: ["text-shadow", "multiple-text-shadow", "text-glow", "shadow-text"],
+        correct: 1,
+        explanation: "text-shadow يمكن إضافة أكثر من ظل للنص بفصلهم بفاصلة"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الانزلاق (slide animation)?",
+        options: ["transform: translateX", "slide-animation", "move-horizontal", "shift-effect"],
+        correct: 0,
+        explanation: "transform: translateX مع animation تنشئ تأثير الانزلاق الأفقي"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التحديد في النماذج؟",
+        options: ["accent-color", "selection-color", "form-select", "input-accent"],
+        correct: 0,
+        explanation: "accent-color تتحكم في لون عناصر واجهة المستخدم مثل checkboxes و radio buttons"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير التلاشي التدريجي؟",
+        options: ["@keyframes fade", "opacity + transition", "fade-effect", "gradual-opacity"],
+        correct: 1,
+        explanation: "opacity مع transition تنشئ تأثير التلاشي التدريجي بسلاسة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط تحت النص؟",
+        options: ["text-underline-offset", "underline-position", "text-underline", "underline-style"],
+        correct: 0,
+        explanation: "text-underline-offset تحدد مسافة الخط تحت النص عن النص نفسه"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الاهتزاز الدقيق؟",
+        options: ["animation: subtle-shake", "transform: translateX", "vibration", "shake-motion"],
+        correct: 1,
+        explanation: "transform: translateX مع animation تنشئ اهتزازات دقيقة ومتحكم بها"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التمرير في القوائم؟",
+        options: ["scroll-snap-type", "list-scroll", "snap-scroll", "scroll-list"],
+        correct: 0,
+        explanation: "scroll-snap-type تتحكم في سلوك التمرير المتقطع في القوائم والعناصر"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير التحريك عند التمرير (scroll animation)?",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline تربط الرسوم المتحركة بخط زمني التمرير في CSS"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط المؤشر عند السحب؟",
+        options: ["cursor: grab", "drag-cursor", "pointer-drag", "mouse-drag"],
+        correct: 0,
+        explanation: "cursor: grab تعطي المؤشر شكل اليد الممسكة عند السحب"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الشفافية المتدرجة؟",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image تنشئ أقنعة للشفافية باستخدام التدرجات أو الصور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في تباعد العناصر في grid؟",
+        options: ["grid-gap", "gap", "grid-spacing", "spacing-grid"],
+        correct: 1,
+        explanation: "خاصية gap تتحكم في تباعد العناصر في grid وتأخذ قيم للتباعد الأفقي والرأسي"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير تحريك عند التمرير (scroll animation)?",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline تربط الرسوم المتحركة بخط زمني التمرير في CSS"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التكبير في الصور؟",
+        options: ["image-rendering", "img-quality", "pixelated", "smooth-image"],
+        correct: 0,
+        explanation: "image-rendering تتحكم في خوارزمية التكبير وتأخذ قيم مثل auto, crisp-edges, pixelated"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الشفافية المتدرجة؟",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image تنشئ أقنعة للشفافية باستخدام التدرجات أو الصور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط في عناصر النموذج؟",
+        options: ["input-font", "font-family", "form-style", "text-input"],
+        correct: 1,
+        explanation: "font-family تطبق على جميع العناصر بما في ذلك عناصر النموذج"
+    },
+    {
+        question: "كيف يتم إنشاء تخطيط متعدد الأعمدة للنص؟",
+        options: ["text-columns", "column-count", "multi-column", "text-layout"],
+        correct: 1,
+        explanation: "column-count تنشئ تخطيط متعدد الأعمدة للنص"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في حجم الخط بالنسبة لعرض الشاشة؟",
+        options: ["vw", "screen-font", "responsive-size", "viewport-font"],
+        correct: 0,
+        explanation: "وحدات vw تعتمد على عرض viewport"
+    },
+    {
+        question: "كيف يتم تطبيق تنسيقات مختلفة للطباعة؟",
+        options: ["@media print", "@print", "print-style", "media-print"],
+        correct: 0,
+        explanation: "@media print تستخدم لتطبيق تنسيقات خاصة بالطباعة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التحديد في المتصفحات الحديثة؟",
+        options: ["accent-color", "selection-color", "highlight", "select-style"],
+        correct: 0,
+        explanation: "accent-color تتحكم في ألوان عناصر الواجهة في المتصفحات الحديثة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في مدة الرسوم المتحركة؟",
+        options: ["animation-time", "animation-duration", "animation-length", "duration"],
+        correct: 1,
+        explanation: "animation-duration تحدد المدة الكلية للرسوم المتحركة"
+    },
+    {
+        question: "كيف يتم تكرار الرسوم المتحركة إلى ما لا نهاية؟",
+        options: ["animation-repeat: infinite", "animation-iteration-count: infinite", "animation-loop: forever", "repeat: infinite"],
+        correct: 1,
+        explanation: "animation-iteration-count: infinite تجعل الرسوم المتحركة تتكرر إلى ما لا نهاية"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في توقيت الرسوم المتحركة؟",
+        options: ["animation-speed", "animation-timing-function", "animation-tempo", "timing-function"],
+        correct: 1,
+        explanation: "animation-timing-function تتحكم في منحنى التسارع للرسوم المتحركة (ease, linear, etc.)"
+    },
+    {
+        question: "كيف يتم تأخير بدء الرسوم المتحركة؟",
+        options: ["animation-wait", "animation-delay", "delay-animation", "start-after"],
+        correct: 1,
+        explanation: "animation-delay تؤخر بدء الرسوم المتحركة بعد تحميل العنصر"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في اتجاه تشغيل الرسوم المتحركة؟",
+        options: ["animation-direction", "animation-flow", "direction-animation", "animation-order"],
+        correct: 0,
+        explanation: "animation-direction تتحكم في الاتجاه (normal, reverse, alternate, alternate-reverse)"
+    },
+    {
+        question: "ما هي الدالة المستخدمة لإمالة العناصر في CSS؟",
+        options: ["transform: tilt", "transform: skew", "transform: incline", "transform: slant"],
+        correct: 1,
+        explanation: "transform: skew() تستخدم لإمالة العناصر أفقيًا أو رأسيًا"
+    },
+    {
+        question: "كيف يتم نقل العنصر من موقعه الأصلي؟",
+        options: ["transform: move", "transform: translate", "position: relative", "transform: position"],
+        correct: 1,
+        explanation: "transform: translate() تنقل العنصر بدون التأثير على العناصر الأخرى"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نقطة الأصل للتحويلات؟",
+        options: ["transform-origin", "origin-point", "transform-center", "rotation-point"],
+        correct: 0,
+        explanation: "transform-origin تحدد نقطة الأصل التي تتم حولها التحويلات"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير منظور ثلاثي الأبعاد؟",
+        options: ["perspective", "3d-effect", "transform-perspective", "depth-effect"],
+        correct: 0,
+        explanation: "perspective تحدد المسافة بين المستخدم والمستوى z=0 لإنشاء تأثير المنظور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التحويلات ثلاثية الأبعاد؟",
+        options: ["transform-style", "3d-style", "transform-3d", "perspective-style"],
+        correct: 0,
+        explanation: "transform-style تحدد كيفية تعامل العناصر الفرعية مع الفضاء ثلاثي الأبعاد"
+    },
+    {
+        question: "كيف يتم تدوير العنصر حول المحور X؟",
+        options: ["transform: rotateX", "rotate-x", "transform: rotate-horizontal", "x-rotation"],
+        correct: 0,
+        explanation: "transform: rotateX() تدور العنصر حول المحور الأفقي (المحور X)"
+    },
+    {
+        question: "كيف يتم تدوير العنصر حول المحور Y؟",
+        options: ["transform: rotateY", "rotate-y", "transform: rotate-vertical", "y-rotation"],
+        correct: 0,
+        explanation: "transform: rotateY() تدور العنصر حول المحور الرأسي (المحور Y)"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الظل للنص المتعدد؟",
+        options: ["text-shadow", "multiple-text-shadow", "text-glow", "shadow-text"],
+        correct: 1,
+        explanation: "text-shadow يمكن إضافة أكثر من ظل للنص بفصلهم بفاصلة"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير التموج (ripple effect)?",
+        options: ["ripple-effect", "animation: ripple", "wave-effect", "water-ripple"],
+        correct: 1,
+        explanation: "animation مع @keyframes تنشئ تأثير التموج الذي ينتشر من المركز"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط تحت النص؟",
+        options: ["text-underline-offset", "underline-position", "text-underline", "underline-style"],
+        correct: 0,
+        explanation: "text-underline-offset تحدد مسافة الخط تحت النص عن النص نفسه"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الانزلاق (slide animation)?",
+        options: ["transform: translateX", "slide-animation", "move-horizontal", "shift-effect"],
+        correct: 0,
+        explanation: "transform: translateX مع animation تنشئ تأثير الانزلاق الأفقي"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التحديد في النماذج؟",
+        options: ["accent-color", "selection-color", "form-select", "input-accent"],
+        correct: 0,
+        explanation: "accent-color تتحكم في لون عناصر واجهة المستخدم مثل checkboxes و radio buttons"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير التلاشي التدريجي؟",
+        options: ["@keyframes fade", "opacity + transition", "fade-effect", "gradual-opacity"],
+        correct: 1,
+        explanation: "opacity مع transition تنشئ تأثير التلاشي التدريجي بسلاسة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط تحت النص؟",
+        options: ["text-underline-offset", "underline-position", "text-underline", "underline-style"],
+        correct: 0,
+        explanation: "text-underline-offset تحدد مسافة الخط تحت النص عن النص نفسه"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الاهتزاز الدقيق؟",
+        options: ["animation: subtle-shake", "transform: translateX", "vibration", "shake-motion"],
+        correct: 1,
+        explanation: "transform: translateX مع animation تنشئ اهتزازات دقيقة ومتحكم بها"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التمرير في القوائم؟",
+        options: ["scroll-snap-type", "list-scroll", "snap-scroll", "scroll-list"],
+        correct: 0,
+        explanation: "scroll-snap-type تتحكم في سلوك التمرير المتقطع في القوائم والعناصر"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير التحريك عند التمرير (scroll animation)?",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline تربط الرسوم المتحركة بخط زمني التمرير في CSS"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط المؤشر عند السحب؟",
+        options: ["cursor: grab", "drag-cursor", "pointer-drag", "mouse-drag"],
+        correct: 0,
+        explanation: "cursor: grab تعطي المؤشر شكل اليد الممسكة عند السحب"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الشفافية المتدرجة؟",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image تنشئ أقنعة للشفافية باستخدام التدرجات أو الصور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في تباعد العناصر في grid؟",
+        options: ["grid-gap", "gap", "grid-spacing", "spacing-grid"],
+        correct: 1,
+        explanation: "خاصية gap تتحكم في تباعد العناصر في grid وتأخذ قيم للتباعد الأفقي والرأسي"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير تحريك عند التمرير (scroll animation)?",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline تربط الرسوم المتحركة بخط زمني التمرير في CSS"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التكبير في الصور؟",
+        options: ["image-rendering", "img-quality", "pixelated", "smooth-image"],
+        correct: 0,
+        explanation: "image-rendering تتحكم في خوارزمية التكبير وتأخذ قيم مثل auto, crisp-edges, pixelated"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير الشفافية المتدرجة؟",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image تنشئ أقنعة للشفافية باستخدام التدرجات أو الصور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط الخط في عناصر النموذج؟",
+        options: ["input-font", "font-family", "form-style", "text-input"],
+        correct: 1,
+        explanation: "font-family تطبق على جميع العناصر بما في ذلك عناصر النموذج"
+    },
+    {
+        question: "كيف يتم إنشاء تخطيط متعدد الأعمدة للنص؟",
+        options: ["text-columns", "column-count", "multi-column", "text-layout"],
+        correct: 1,
+        explanation: "column-count تنشئ تخطيط متعدد الأعمدة للنص"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في حجم الخط بالنسبة لعرض الشاشة؟",
+        options: ["vw", "screen-font", "responsive-size", "viewport-font"],
+        correct: 0,
+        explanation: "وحدات vw تعتمد على عرض viewport"
+    },
+    {
+        question: "كيف يتم تطبيق تنسيقات مختلفة للطباعة؟",
+        options: ["@media print", "@print", "print-style", "media-print"],
+        correct: 0,
+        explanation: "@media print تستخدم لتطبيق تنسيقات خاصة بالطباعة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التحديد في المتصفحات الحديثة؟",
+        options: ["accent-color", "selection-color", "highlight", "select-style"],
+        correct: 0,
+        explanation: "accent-color تتحكم في ألوان عناصر الواجهة في المتصفحات الحديثة"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في مدة الرسوم المتحركة؟",
+        options: ["animation-time", "animation-duration", "animation-length", "duration"],
+        correct: 1,
+        explanation: "animation-duration تحدد المدة الكلية للرسوم المتحركة"
+    },
+    {
+        question: "كيف يتم تكرار الرسوم المتحركة إلى ما لا نهاية؟",
+        options: ["animation-repeat: infinite", "animation-iteration-count: infinite", "animation-loop: forever", "repeat: infinite"],
+        correct: 1,
+        explanation: "animation-iteration-count: infinite تجعل الرسوم المتحركة تتكرر إلى ما لا نهاية"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في توقيت الرسوم المتحركة؟",
+        options: ["animation-speed", "animation-timing-function", "animation-tempo", "timing-function"],
+        correct: 1,
+        explanation: "animation-timing-function تتحكم في منحنى التسارع للرسوم المتحركة (ease, linear, etc.)"
+    },
+    {
+        question: "كيف يتم تأخير بدء الرسوم المتحركة؟",
+        options: ["animation-wait", "animation-delay", "delay-animation", "start-after"],
+        correct: 1,
+        explanation: "animation-delay تؤخر بدء الرسوم المتحركة بعد تحميل العنصر"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في اتجاه تشغيل الرسوم المتحركة؟",
+        options: ["animation-direction", "animation-flow", "direction-animation", "animation-order"],
+        correct: 0,
+        explanation: "animation-direction تتحكم في الاتجاه (normal, reverse, alternate, alternate-reverse)"
+    },
+    {
+        question: "ما هي الدالة المستخدمة لإمالة العناصر في CSS؟",
+        options: ["transform: tilt", "transform: skew", "transform: incline", "transform: slant"],
+        correct: 1,
+        explanation: "transform: skew() تستخدم لإمالة العناصر أفقيًا أو رأسيًا"
+    },
+    {
+        question: "كيف يتم نقل العنصر من موقعه الأصلي؟",
+        options: ["transform: move", "transform: translate", "position: relative", "transform: position"],
+        correct: 1,
+        explanation: "transform: translate() تنقل العنصر بدون التأثير على العناصر الأخرى"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نقطة الأصل للتحويلات؟",
+        options: ["transform-origin", "origin-point", "transform-center", "rotation-point"],
+        correct: 0,
+        explanation: "transform-origin تحدد نقطة الأصل التي تتم حولها التحويلات"
+    },
+    {
+        question: "كيف يتم إنشاء تأثير منظور ثلاثي الأبعاد؟",
+        options: ["perspective", "3d-effect", "transform-perspective", "depth-effect"],
+        correct: 0,
+        explanation: "perspective تحدد المسافة بين المستخدم والمستوى z=0 لإنشاء تأثير المنظور"
+    },
+    {
+        question: "ما هي الخاصية التي تتحكم في نمط التحويلات ثلاثية الأبعاد؟",
+        options: ["transform-style", "3d-style", "transform-3d", "perspective-style"],
+        correct: 0,
+        explanation: "transform-style تحدد كيفية تعامل العناصر الفرعية مع الفضاء ثلاثي الأبعاد"
+    },
+    {
+        question: "كيف يتم تدوير العنصر حول المحور X؟",
+        options: ["transform: rotateX", "rotate-x", "transform: rotate-horizontal", "x-rotation"],
+        correct: 0,
+        explanation: "transform: rotateX() تدور العنصر حول المحور الأفقي (المحور X)"
+    },
+    {
+        question: "كيف يتم تدوير العنصر حول المحور Y؟",
+        options: ["transform: rotateY", "rotate-y", "transform: rotate-vertical", "y-rotation"],
+        correct: 0,
+        explanation: "transform: rotateY() تدور العنصر حول المحور الرأسي (المحور Y)"
+    }
+],
+
+    fr: [
+    {
+        question: "Quelle propriété est utilisée pour changer la couleur du texte en CSS ?",
+        options: ["text-color", "font-color", "color", "text-style"],
+        correct: 2,
+        explanation: "La propriété color est utilisée pour changer la couleur du texte en CSS"
+    },
+    {
+        question: "Comment aligner le texte au centre ?",
+        options: ["text-position: center", "align: center", "text-align: center", "text-center: true"],
+        correct: 2,
+        explanation: "text-align: center est utilisé pour aligner le texte au centre"
+    },
+    {
+        question: "Quelle propriété définit la couleur d'arrière-plan d'un élément ?",
+        options: ["bg-color", "background-color", "color-background", "back-color"],
+        correct: 1,
+        explanation: "background-color définit la couleur d'arrière-plan d'un élément"
+    },
+    {
+        question: "Comment ajouter une image en arrière-plan ?",
+        options: ["bg-image", "background-image", "image-background", "background-img"],
+        correct: 1,
+        explanation: "background-image est utilisé pour ajouter une image en arrière-plan"
+    },
+    {
+        question: "Quelle propriété contrôle la répétition de l'image d'arrière-plan ?",
+        options: ["background-repeat", "image-repeat", "repeat-background", "bg-repeat"],
+        correct: 0,
+        explanation: "background-repeat contrôle la répétition de l'image d'arrière-plan"
+    },
+    {
+        question: "Comment définir la taille de la police ?",
+        options: ["text-size", "font-size", "size-font", "font-weight"],
+        correct: 1,
+        explanation: "font-size définit la taille de la police"
+    },
+    {
+        question: "Quelle propriété rend le texte en gras ?",
+        options: ["font-weight", "text-bold", "bold-style", "font-style"],
+        correct: 0,
+        explanation: "font-weight: bold rend le texte en gras"
+    },
+    {
+        question: "Comment convertir le texte en majuscules ?",
+        options: ["text-case: uppercase", "text-transform: uppercase", "font-uppercase", "transform-text: uppercase"],
+        correct: 1,
+        explanation: "text-transform: uppercase convertit le texte en majuscules"
+    },
+    {
+        question: "Quelle propriété ajoute un espacement interne ?",
+        options: ["spacing", "padding", "margin-inner", "inner-space"],
+        correct: 1,
+        explanation: "padding ajoute un espacement interne autour du contenu"
+    },
+    {
+        question: "Comment ajouter des bordures à un élément ?",
+        options: ["border-style", "element-border", "frame", "outline"],
+        correct: 0,
+        explanation: "border-style définit le style des bordures"
+    },
+    {
+        question: "Quelle propriété contrôle la largeur d'un élément ?",
+        options: ["element-width", "width", "size-width", "broad"],
+        correct: 1,
+        explanation: "width contrôle la largeur d'un élément"
+    },
+    {
+        question: "Comment masquer un élément tout en conservant son espace ?",
+        options: ["display: none", "visibility: hidden", "opacity: 0", "hidden: true"],
+        correct: 1,
+        explanation: "visibility: hidden masque l'élément tout en conservant son espace"
+    },
+    {
+        question: "Quelle propriété contrôle la position d'un élément ?",
+        options: ["element-position", "position", "location", "place"],
+        correct: 1,
+        explanation: "position contrôle la méthode de positionnement d'un élément"
+    },
+    {
+        question: "Comment créer une mise en page flexbox ?",
+        options: ["display: flex", "layout: flex", "display: flexbox", "flex: true"],
+        correct: 0,
+        explanation: "display: flex crée un conteneur flexbox"
+    },
+    {
+        question: "Quelle propriété contrôle la direction de flexbox ?",
+        options: ["flex-order", "flex-direction", "flex-flow", "direction-flex"],
+        correct: 1,
+        explanation: "flex-direction contrôle la direction des éléments dans flexbox"
+    },
+    {
+        question: "Comment créer une ombre pour le texte ?",
+        options: ["text-effect: shadow", "text-shadow", "font-shadow", "shadow-text"],
+        correct: 1,
+        explanation: "text-shadow crée une ombre pour le texte"
+    },
+    {
+        question: "Quelle propriété crée une ombre pour les éléments ?",
+        options: ["element-shadow", "box-shadow", "shadow", "frame-shadow"],
+        correct: 1,
+        explanation: "box-shadow crée une ombre pour les éléments"
+    },
+    {
+        question: "Comment créer des coins arrondis ?",
+        options: ["border-round", "corner-radius", "border-radius", "round-corner"],
+        correct: 2,
+        explanation: "border-radius crée des coins arrondis"
+    },
+    {
+        question: "Quelle propriété est utilisée pour faire pivoter les éléments ?",
+        options: ["rotate", "transform-rotate", "transform", "spin"],
+        correct: 2,
+        explanation: "transform avec la fonction rotate() est utilisé pour faire pivoter les éléments"
+    },
+    {
+        question: "Comment créer des effets de transition ?",
+        options: ["effect", "transition", "animation", "transform-effect"],
+        correct: 1,
+        explanation: "transition crée des effets de transition fluides"
+    },
+    {
+        question: "Quelle propriété contrôle la hauteur d'un élément ?",
+        options: ["element-height", "height", "size-height", "tall"],
+        correct: 1,
+        explanation: "height contrôle la hauteur d'un élément"
+    },
+    {
+        question: "Comment définir la largeur maximale ?",
+        options: ["max-width", "maximum-width", "width-max", "limit-width"],
+        correct: 0,
+        explanation: "max-width définit la largeur maximale"
+    },
+    {
+        question: "Quelle propriété contrôle le centrage horizontal ?",
+        options: ["center-horizontal", "margin: auto", "align-center", "horizontal-center"],
+        correct: 1,
+        explanation: "margin: auto centre l'élément horizontalement"
+    },
+    {
+        question: "Comment changer le curseur au survol ?",
+        options: ["mouse-cursor", "cursor", "pointer", "mouse-pointer"],
+        correct: 1,
+        explanation: "cursor contrôle la forme du curseur"
+    },
+    {
+        question: "Quelle propriété contrôle l'espacement entre les lettres ?",
+        options: ["letter-spacing", "text-spacing", "font-spacing", "character-spacing"],
+        correct: 0,
+        explanation: "letter-spacing contrôle l'espacement entre les lettres"
+    },
+    {
+        question: "Comment changer la couleur des liens visités ?",
+        options: ["a:visited", "link:visited", "a:active", "visited-link"],
+        correct: 0,
+        explanation: "a:visited contrôle le formatage des liens visités"
+    },
+    {
+        question: "Quelle propriété contrôle l'espacement entre les lignes ?",
+        options: ["line-height", "text-height", "font-line-height", "spacing-line"],
+        correct: 0,
+        explanation: "line-height contrôle l'espacement entre les lignes"
+    },
+    {
+        question: "Comment faire flotter un élément à gauche ?",
+        options: ["position: left", "float: left", "align: left", "flow: left"],
+        correct: 1,
+        explanation: "float: left fait flotter l'élément à gauche"
+    },
+    {
+        question: "Quelle propriété empêche les éléments de s'enrouler autour de l'élément flottant ?",
+        options: ["clear", "stop-float", "no-wrap", "break-float"],
+        correct: 0,
+        explanation: "clear empêche les éléments de s'enrouler autour de l'élément flottant"
+    },
+    {
+        question: "Comment changer la taille de la boîte d'un élément ?",
+        options: ["box-size", "box-model", "box-sizing", "element-box"],
+        correct: 2,
+        explanation: "box-sizing contrôle le modèle de boîte"
+    },
+    {
+        question: "Quelle valeur fait du padding une partie de la largeur ?",
+        options: ["box-sizing: content-box", "box-sizing: border-box", "box-model: border", "size-include: padding"],
+        correct: 1,
+        explanation: "box-sizing: border-box fait du padding une partie de la largeur"
+    },
+    {
+        question: "Comment créer un dégradé linéaire ?",
+        options: ["gradient-linear", "linear-gradient", "background-gradient", "color-gradient"],
+        correct: 1,
+        explanation: "linear-gradient crée un dégradé linéaire"
+    },
+    {
+        question: "Quelle propriété contrôle la transparence d'un élément ?",
+        options: ["transparency", "opacity", "alpha", "see-through"],
+        correct: 1,
+        explanation: "opacity contrôle la transparence d'un élément"
+    },
+    {
+        question: "Comment ajouter du contenu avant un élément ?",
+        options: ["before-content", "content-before", "::before", "prepend-content"],
+        correct: 2,
+        explanation: "::before ajoute du contenu avant l'élément"
+    },
+    {
+        question: "Quelle propriété contrôle la taille de la police par rapport à l'élément parent ?",
+        options: ["font-relative", "em", "percent-font", "relative-size"],
+        correct: 1,
+        explanation: "Les unités em sont basées sur la taille de police de l'élément parent"
+    },
+    {
+        question: "Comment changer le style de la liste ?",
+        options: ["list-style", "list-type", "list-format", "list-appearance"],
+        correct: 0,
+        explanation: "list-style contrôle le style de la liste"
+    },
+    {
+        question: "Quelle propriété contrôle l'espace entre les cellules du tableau ?",
+        options: ["table-spacing", "cell-spacing", "border-spacing", "table-border"],
+        correct: 2,
+        explanation: "border-spacing contrôle la distance entre les cellules du tableau"
+    },
+    {
+        question: "Comment fusionner les bordures du tableau ?",
+        options: ["border-merge", "border-collapse", "table-merge", "collapse-border"],
+        correct: 1,
+        explanation: "border-collapse fusionne les bordures du tableau"
+    },
+    {
+        question: "Quelle propriété contrôle l'alignement vertical de l'élément ?",
+        options: ["vertical-align", "align-vertical", "v-align", "y-align"],
+        correct: 0,
+        explanation: "vertical-align contrôle l'alignement vertical"
+    },
+    {
+        question: "Comment créer un effet de survol ?",
+        options: ["mouse-over", "hover", ":hover", "on-hover"],
+        correct: 2,
+        explanation: ":hover applique le formatage au survol de la souris"
+    },
+    {
+        question: "Quelle propriété contrôle l'ordre des éléments dans la pile ?",
+        options: ["stack-order", "z-index", "layer-order", "depth"],
+        correct: 1,
+        explanation: "z-index contrôle l'ordre des éléments dans la pile"
+    },
+    {
+        question: "Comment spécifier la famille de polices ?",
+        options: ["font-family", "text-family", "font-type", "typeface"],
+        correct: 0,
+        explanation: "font-family spécifie la famille de polices"
+    },
+    {
+        question: "Quelle propriété rend le texte en italique ?",
+        options: ["font-slant", "font-style", "text-italic", "italic"],
+        correct: 1,
+        explanation: "font-style: italic rend le texte en italique"
+    },
+    {
+        question: "Comment ajouter un espacement externe ?",
+        options: ["outer-space", "margin", "spacing", "external-padding"],
+        correct: 1,
+        explanation: "margin ajoute un espacement externe autour de l'élément"
+    },
+    {
+        question: "Quelle propriété contrôle la largeur des bordures ?",
+        options: ["border-width", "border-size", "frame-width", "border-thickness"],
+        correct: 0,
+        explanation: "border-width contrôle la largeur des bordures"
+    },
+    {
+        question: "Comment changer la couleur des bordures ?",
+        options: ["border-color", "frame-color", "border-style-color", "color-border"],
+        correct: 0,
+        explanation: "border-color change la couleur des bordures"
+    },
+    {
+        question: "Quelle propriété contrôle le style du texte ?",
+        options: ["text-decoration", "font-decoration", "text-style", "decoration"],
+        correct: 0,
+        explanation: "text-decoration contrôle la décoration du texte"
+    },
+    {
+        question: "Comment supprimer le soulignement du texte ?",
+        options: ["text-decoration: none", "underline: false", "text-underline: remove", "no-underline"],
+        correct: 0,
+        explanation: "text-decoration: none supprime la décoration du texte"
+    },
+    {
+        question: "Quelle propriété contrôle l'alignement des éléments dans flexbox ?",
+        options: ["align-items", "flex-align", "items-align", "vertical-flex"],
+        correct: 0,
+        explanation: "align-items contrôle l'alignement des éléments dans flexbox"
+    },
+    {
+        question: "Comment distribuer l'espace entre les éléments dans flexbox ?",
+        options: ["justify-content", "flex-justify", "content-justify", "space-flex"],
+        correct: 0,
+        explanation: "justify-content distribue l'espace entre les éléments dans flexbox"
+    },
+    {
+        question: "Quelle propriété contrôle l'habillage des éléments dans flexbox ?",
+        options: ["flex-wrap", "wrap-flex", "flex-flow", "break-flex"],
+        correct: 0,
+        explanation: "flex-wrap contrôle l'habillage des éléments dans flexbox"
+    },
+    {
+        question: "Comment créer une grille grid ?",
+        options: ["display: grid", "layout: grid", "display: gridbox", "grid: true"],
+        correct: 0,
+        explanation: "display: grid crée un conteneur grid"
+    },
+    {
+        question: "Quelle propriété définit le nombre de colonnes dans grid ?",
+        options: ["grid-columns", "grid-template-columns", "columns-grid", "template-columns"],
+        correct: 1,
+        explanation: "grid-template-columns définit le nombre de colonnes dans grid"
+    },
+    {
+        question: "Comment spécifier la position d'un élément dans grid ?",
+        options: ["grid-position", "grid-area", "grid-location", "place-grid"],
+        correct: 1,
+        explanation: "grid-area spécifie la position d'un élément dans grid"
+    },
+    {
+        question: "Quelle propriété contrôle la taille de la police par rapport à la racine du document ?",
+        options: ["font-root", "rem", "root-em", "absolute-size"],
+        correct: 1,
+        explanation: "Les unités rem sont basées sur la taille de police de l'élément racine"
+    },
+    {
+        question: "Comment changer la direction du texte ?",
+        options: ["text-direction", "direction", "writing-mode", "text-orientation"],
+        correct: 1,
+        explanation: "direction contrôle la direction du texte"
+    },
+    {
+        question: "Quelle propriété contrôle les transformations 3D ?",
+        options: ["transform-3d", "transform-style", "3d-transform", "perspective"],
+        correct: 1,
+        explanation: "transform-style contrôle les transformations 3D"
+    },
+    {
+        question: "Comment créer un effet de transition pour la couleur d'arrière-plan ?",
+        options: ["transition: background-color", "animate: background", "color-transition", "background-transition"],
+        correct: 0,
+        explanation: "transition: background-color crée un effet de transition pour la couleur d'arrière-plan"
+    },
+    {
+        question: "Quelle propriété contrôle la durée de la transition ?",
+        options: ["transition-time", "transition-duration", "duration", "transition-length"],
+        correct: 1,
+        explanation: "transition-duration contrôle la durée de la transition"
+    },
+    {
+        question: "Comment créer des animations ?",
+        options: ["animation", "animate", "keyframes", "move"],
+        correct: 0,
+        explanation: "animation crée des animations"
+    },
+    {
+        question: "Quelle règle définit les images clés des animations ?",
+        options: ["@keyframes", "@animation", "@frames", "@animate"],
+        correct: 0,
+        explanation: "@keyframes définit les images clés des animations"
+    },
+    {
+        question: "Comment appliquer des styles pour l'impression ?",
+        options: ["@media print", "@print", "media: print", "print-style"],
+        correct: 0,
+        explanation: "@media print applique des styles pour l'impression"
+    },
+    {
+        question: "Quelle propriété contrôle la largeur de la fenêtre en conception réactive ?",
+        options: ["viewport", "device-width", "screen-size", "responsive-width"],
+        correct: 1,
+        explanation: "device-width est utilisé en conception réactive"
+    },
+    {
+        question: "Comment masquer un élément sur les mobiles ?",
+        options: ["@media (max-width: 768px) { display: none }", "mobile-hide", "hide-on-mobile", "responsive-hide"],
+        correct: 0,
+        explanation: "@media queries est utilisé pour masquer des éléments sur des tailles d'écran spécifiques"
+    },
+    {
+        question: "Quelle propriété contrôle le dépassement de contenu ?",
+        options: ["content-overflow", "overflow", "scroll", "content-scroll"],
+        correct: 1,
+        explanation: "overflow contrôle le dépassement de contenu"
+    },
+    {
+        question: "Comment créer une barre de défilement ?",
+        options: ["overflow: scroll", "scroll: true", "scroll-bar", "overflow-scroll"],
+        correct: 0,
+        explanation: "overflow: scroll crée une barre de défilement"
+    },
+    {
+        question: "Quelle propriété contrôle l'alignement vertical du texte ?",
+        options: ["vertical-text", "text-vertical", "writing-mode", "text-orientation"],
+        correct: 2,
+        explanation: "writing-mode contrôle l'alignement vertical du texte"
+    },
+    {
+        question: "Comment changer la couleur de sélection ?",
+        options: ["selection-color", "::selection", "select-color", "highlight-color"],
+        correct: 1,
+        explanation: "::selection contrôle le formatage du texte sélectionné"
+    },
+    {
+        question: "Quelle propriété contrôle le style du contour ?",
+        options: ["outline-style", "border-outline", "frame-style", "external-border"],
+        correct: 0,
+        explanation: "outline-style contrôle le style du contour"
+    },
+    {
+        question: "Comment ajouter une ombre portée à l'image ?",
+        options: ["image-shadow", "filter: drop-shadow", "img-shadow", "shadow-filter"],
+        correct: 1,
+        explanation: "filter: drop-shadow ajoute une ombre portée à l'image"
+    },
+    {
+        question: "Quelle propriété contrôle l'ordre dans flexbox ?",
+        options: ["flex-order", "order", "flex-sequence", "sequence"],
+        correct: 1,
+        explanation: "order contrôle l'ordre des éléments dans flexbox"
+    },
+    {
+        question: "Comment changer la taille de la police en fonction de la taille de l'écran ?",
+        options: ["responsive-font", "vw units", "screen-font", "dynamic-size"],
+        correct: 1,
+        explanation: "Les unités vw sont basées sur la largeur de l'écran"
+    },
+    {
+        question: "Quelle propriété contrôle l'alignement du texte dans le tableau ?",
+        options: ["table-align", "text-table-align", "vertical-align", "td-align"],
+        correct: 2,
+        explanation: "vertical-align contrôle l'alignement du texte dans le tableau"
+    },
+    {
+        question: "Comment créer un effet de zoom au survol ?",
+        options: ["transform: scale", "zoom", "scale", "size-transform"],
+        correct: 0,
+        explanation: "transform: scale crée un effet de zoom"
+    },
+    {
+        question: "Quelle propriété contrôle le style du curseur lors du glissement ?",
+        options: ["drag-cursor", "cursor: grab", "pointer-drag", "mouse-drag"],
+        correct: 1,
+        explanation: "cursor: grab change la forme du curseur lors du glissement"
+    },
+    {
+        question: "Comment créer des bordures irrégulières ?",
+        options: ["border-image", "image-border", "custom-border", "irregular-border"],
+        correct: 0,
+        explanation: "border-image crée des bordures en utilisant une image"
+    },
+    {
+        question: "Quelle propriété contrôle l'écoulement du texte autour des éléments ?",
+        options: ["text-wrap", "wrap-text", "shape-outside", "text-flow"],
+        correct: 2,
+        explanation: "shape-outside contrôle l'écoulement du texte autour des éléments"
+    },
+    {
+        question: "Comment créer un effet flou ?",
+        options: ["filter: blur", "blur-effect", "opacity-blur", "fuzzy"],
+        correct: 0,
+        explanation: "filter: blur crée un effet flou"
+    },
+    {
+        question: "Quelle propriété contrôle le style de défilement fluide ?",
+        options: ["smooth-scroll", "scroll-behavior", "scroll-smooth", "behavior-scroll"],
+        correct: 1,
+        explanation: "scroll-behavior: smooth crée un défilement fluide"
+    },
+    {
+        question: "Comment changer la couleur du placeholder de saisie ?",
+        options: ["input-placeholder", "::placeholder", "placeholder-color", "input-hint"],
+        correct: 1,
+        explanation: "::placeholder contrôle le formatage des textes placeholder"
+    },
+    {
+        question: "Quelle propriété contrôle la taille de la police dans les éléments de titre ?",
+        options: ["h1-size", "heading-size", "font-size", "title-size"],
+        correct: 2,
+        explanation: "font-size définit la taille de la police dans tous les éléments"
+    },
+    {
+        question: "Comment créer un effet de secousse ?",
+        options: ["animation: shake", "vibrate", "shake-effect", "transform: shake"],
+        correct: 0,
+        explanation: "animation avec keyframes crée un effet de secousse"
+    },
+    {
+        question: "Quelle propriété contrôle le style du bouton d'envoi ?",
+        options: ["input[type=submit]", "submit-button", "button-style", "form-submit"],
+        correct: 0,
+        explanation: "input[type=submit] cible les boutons d'envoi"
+    },
+    {
+        question: "Comment changer la couleur d'arrière-plan de la ligne du tableau ?",
+        options: ["tr-background", "table-row-bg", "row-color", "tr:nth-child()"],
+        correct: 3,
+        explanation: "tr:nth-child() cible des lignes spécifiques dans le tableau"
+    },
+    {
+        question: "Quelle propriété contrôle l'espacement des mots ?",
+        options: ["word-spacing", "text-word-spacing", "spacing-word", "word-space"],
+        correct: 0,
+        explanation: "word-spacing contrôle l'espacement des mots"
+    },
+    {
+        question: "Comment créer un effet de survol pour les images ?",
+        options: ["img:hover", "image-hover", "hover-image", "picture:hover"],
+        correct: 0,
+        explanation: "img:hover applique des effets au survol des images"
+    },
+    {
+        question: "Quelle propriété contrôle le style de la barre de défilement ?",
+        options: ["scrollbar-style", "::-webkit-scrollbar", "scroll-bar", "browser-scroll"],
+        correct: 1,
+        explanation: "::-webkit-scrollbar contrôle le style de la barre de défilement"
+    },
+    {
+        question: "Comment créer une disposition verticale dans flexbox ?",
+        options: ["flex-direction: column", "flex-vertical", "vertical-flex", "column-flex"],
+        correct: 0,
+        explanation: "flex-direction: column crée une disposition verticale"
+    },
+    {
+        question: "Quelle propriété contrôle l'alignement du texte dans la cellule ?",
+        options: ["cell-align", "td-text-align", "text-align", "table-text-align"],
+        correct: 2,
+        explanation: "text-align spécifie l'alignement du texte dans les cellules"
+    },
+    {
+        question: "Comment changer la couleur du lien au clic ?",
+        options: ["a:active", "link:active", "a:click", "active-link"],
+        correct: 0,
+        explanation: "a:active contrôle le formatage des liens au clic"
+    },
+    {
+        question: "Quelle propriété contrôle le style des bordures arrondies ?",
+        options: ["border-round", "border-radius", "round-border", "corner-style"],
+        correct: 1,
+        explanation: "border-radius crée des coins arrondis"
+    },
+    {
+        question: "Comment créer un effet d'ombre interne ?",
+        options: ["box-shadow: inset", "inner-shadow", "shadow-inside", "internal-shadow"],
+        correct: 0,
+        explanation: "box-shadow: inset crée un effet d'ombre interne"
+    },
+    {
+        question: "Quelle propriété contrôle le style des puces de liste ?",
+        options: ["list-style-type", "list-type", "list-bullet", "list-mark"],
+        correct: 0,
+        explanation: "list-style-type contrôle le style des marqueurs de liste"
+    },
+    {
+        question: "Comment redimensionner l'élément en fonction du contenu ?",
+        options: ["width: fit-content", "size: auto", "auto-width", "content-size"],
+        correct: 0,
+        explanation: "width: fit-content fait correspondre la largeur au contenu"
+    },
+    {
+        question: "Quelle propriété contrôle le style de sélection ?",
+        options: ["user-select", "text-select", "selection-style", "select-mode"],
+        correct: 0,
+        explanation: "user-select contrôle la possibilité de sélectionner le texte"
+    },
+    {
+        question: "Comment créer un effet de lueur ?",
+        options: ["glow-effect", "box-shadow: glow", "filter: glow", "text-shadow: glow"],
+        correct: 1,
+        explanation: "box-shadow peut créer un effet de lueur"
+    },
+     {
+        question: "Quelle propriété contrôle l'espacement des éléments dans grid ?",
+        options: ["grid-gap", "gap", "grid-spacing", "spacing-grid"],
+        correct: 1,
+        explanation: "La propriété gap contrôle l'espacement des éléments dans grid et prend des valeurs pour l'espacement horizontal et vertical"
+    },
+    {
+        question: "Comment créer une animation au défilement (scroll animation) ?",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline lie les animations à une timeline de défilement en CSS"
+    },
+    {
+        question: "Quelle propriété contrôle le style de zoom dans les images ?",
+        options: ["image-rendering", "img-quality", "pixelated", "smooth-image"],
+        correct: 0,
+        explanation: "image-rendering contrôle l'algorithme de zoom et prend des valeurs comme auto, crisp-edges, pixelated"
+    },
+    {
+        question: "Comment créer un effet de transparence dégradée ?",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image crée des masques de transparence en utilisant des dégradés ou des images"
+    },
+    {
+        question: "Quelle propriété contrôle le style de police dans les éléments de formulaire ?",
+        options: ["input-font", "font-family", "form-style", "text-input"],
+        correct: 1,
+        explanation: "font-family s'applique à tous les éléments, y compris les éléments de formulaire"
+    },
+    {
+        question: "Comment créer une mise en page multi-colonnes pour le texte ?",
+        options: ["text-columns", "column-count", "multi-column", "text-layout"],
+        correct: 1,
+        explanation: "column-count crée une mise en page multi-colonnes pour le texte"
+    },
+    {
+        question: "Quelle propriété contrôle la taille de la police par rapport à la largeur de l'écran ?",
+        options: ["vw", "screen-font", "responsive-size", "viewport-font"],
+        correct: 0,
+        explanation: "Les unités vw sont basées sur la largeur du viewport"
+    },
+    {
+        question: "Comment appliquer des formats différents pour l'impression ?",
+        options: ["@media print", "@print", "print-style", "media-print"],
+        correct: 0,
+        explanation: "@media print est utilisé pour appliquer des formats spécifiques à l'impression"
+    },
+    {
+        question: "Quelle propriété contrôle le style de sélection dans les navigateurs modernes ?",
+        options: ["accent-color", "selection-color", "highlight", "select-style"],
+        correct: 0,
+        explanation: "accent-color contrôle les couleurs des éléments d'interface dans les navigateurs modernes"
+    },
+    {
+        question: "Quelle propriété contrôle la taille de la police par rapport à la largeur du viewport ?",
+        options: ["font-viewport", "vw units", "responsive-font", "viewport-size"],
+        correct: 1,
+        explanation: "Les unités vw (viewport width) lient la taille de la police à la largeur de la fenêtre d'affichage"
+    },
+    {
+        question: "Comment créer une mise en page multi-colonnes pour le texte ?",
+        options: ["text-columns", "column-count", "multi-column", "text-flow"],
+        correct: 1,
+        explanation: "column-count spécifie le nombre de colonnes dans une mise en page de texte multi-colonnes"
+    },
+    {
+        question: "Quelle propriété contrôle l'écart entre les colonnes ?",
+        options: ["column-gap", "gap-columns", "column-spacing", "text-gap"],
+        correct: 0,
+        explanation: "column-gap spécifie la distance entre les colonnes dans une mise en page multi-colonnes"
+    },
+    {
+        question: "Comment créer des bordures en utilisant une image ?",
+        options: ["border-image", "image-border", "border-slice", "frame-image"],
+        correct: 0,
+        explanation: "border-image utilise une image comme bordure pour l'élément avec contrôle de la découpe et de l'étirement"
+    },
+    {
+        question: "Quelle propriété contrôle comment l'image de bordure est découpée ?",
+        options: ["border-slice", "border-image-slice", "image-slice", "slice-border"],
+        correct: 1,
+        explanation: "border-image-slice spécifie comment découper l'image de bordure en 9 régions"
+    },
+    {
+        question: "Comment créer un effet de filtre pour l'arrière-plan seulement ?",
+        options: ["backdrop-filter", "background-filter", "filter-backdrop", "bg-filter"],
+        correct: 0,
+        explanation: "backdrop-filter applique des effets de filtre à la zone derrière l'élément"
+    },
+    {
+        question: "Quelle propriété contrôle le style du soulignement du texte ?",
+        options: ["text-underline-offset", "underline-position", "text-underline", "underline-style"],
+        correct: 0,
+        explanation: "text-underline-offset spécifie la distance du soulignement du texte par rapport au texte lui-même"
+    },
+    {
+        question: "Comment changer la couleur de la sélection dans les navigateurs modernes ?",
+        options: ["accent-color", "selection-color", "highlight-color", "select-color"],
+        correct: 0,
+        explanation: "accent-color contrôle la couleur des éléments d'interface utilisateur comme les cases à cocher et les boutons radio"
+    },
+    {
+        question: "Quelle propriété contrôle le style de défilement par accroche ?",
+        options: ["scroll-snap-type", "snap-scroll", "scroll-type", "snap-type"],
+        correct: 0,
+        explanation: "scroll-snap-type contrôle le comportement de défilement par accroche dans les conteneurs"
+    },
+    {
+        question: "Comment aligner un élément dans le défilement par accroche ?",
+        options: ["scroll-snap-align", "snap-align", "scroll-align", "align-snap"],
+        correct: 0,
+        explanation: "scroll-snap-align spécifie l'alignement de l'élément lors du défilement par accroche"
+    },
+    {
+        question: "Quelle propriété contrôle le style du curseur lors du glissement ?",
+        options: ["cursor: grab", "drag-cursor", "pointer-drag", "mouse-grab"],
+        correct: 0,
+        explanation: "cursor: grab donne au curseur la forme d'une main saisissante lors du glissement"
+    },
+    {
+        question: "Comment créer un effet d'ondulation (ripple effect) ?",
+        options: ["ripple-effect", "animation: ripple", "wave-effect", "water-ripple"],
+        correct: 1,
+        explanation: "animation avec @keyframes crée un effet d'ondulation qui se propage depuis le centre"
+    },
+    {
+        question: "Quelle propriété contrôle le style de police dans les éléments de formulaire ?",
+        options: ["input-font", "font-family", "form-style", "text-input"],
+        correct: 1,
+        explanation: "font-family s'applique à tous les éléments, y compris les éléments de formulaire"
+    },
+    {
+        question: "Comment créer un effet de flottement (float animation) ?",
+        options: ["animation: float", "transform: translateY", "floating-effect", "hover-float"],
+        correct: 1,
+        explanation: "transform: translateY avec animation crée un effet de flottement de haut en bas"
+    },
+    {
+        question: "Quelle propriété contrôle le style de zoom dans les images ?",
+        options: ["image-rendering", "img-quality", "pixelated", "smooth-image"],
+        correct: 0,
+        explanation: "image-rendering contrôle l'algorithme de zoom et prend des valeurs comme auto, crisp-edges, pixelated"
+    },
+    {
+        question: "Comment créer un effet de transparence dégradée ?",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image crée des masques de transparence en utilisant des dégradés ou des images"
+    },
+    {
+        question: "Quelle propriété contrôle le style de défilement sur mobile ?",
+        options: ["-webkit-overflow-scrolling", "mobile-scroll", "touch-scroll", "scroll-touch"],
+        correct: 0,
+        explanation: "-webkit-overflow-scrolling: touch donne un défilement fluide sur les appareils mobiles"
+    },
+    {
+        question: "Comment créer des bordures à double couleur ?",
+        options: ["border-double-color", "border-image", "double-border", "outline + border"],
+        correct: 1,
+        explanation: "border-image permet de créer des bordures complexes multi-couleurs en utilisant des images"
+    },
+    {
+        question: "Quelle propriété contrôle le style du texte tronqué ?",
+        options: ["text-overflow", "text-cut", "overflow-text", "clip-text"],
+        correct: 0,
+        explanation: "text-overflow contrôle l'affichage du texte tronqué et prend des valeurs comme ellipsis, clip"
+    },
+    {
+        question: "Comment créer un effet d'ombre multiple ?",
+        options: ["multiple-shadow", "box-shadow, box-shadow", "shadow-layer", "multi-shadow"],
+        correct: 1,
+        explanation: "box-shadow peut ajouter plusieurs ombres en les séparant par des virgules"
+    },
+    {
+        question: "Quelle propriété contrôle le style des lignes pointillées ?",
+        options: ["border-style: dashed", "dotted-border", "line-style", "stroke-dasharray"],
+        correct: 3,
+        explanation: "stroke-dasharray contrôle le motif des lignes pointillées dans SVG et les éléments vectoriels"
+    },
+    {
+        question: "Comment créer un effet de rétro-éclairage ?",
+        options: ["backdrop-filter", "background-glow", "backlight", "glow-back"],
+        correct: 0,
+        explanation: "backdrop-filter crée des effets de filtre sur la zone derrière l'élément"
+    },
+    {
+        question: "Quelle propriété contrôle le style des bordures incurvées ?",
+        options: ["border-curve", "border-radius", "curve-border", "rounded-border"],
+        correct: 1,
+        explanation: "border-radius avec des valeurs différentes pour chaque coin crée des bordures incurvées de manière irrégulière"
+    },
+    {
+        question: "Comment créer un effet de rotation continue ?",
+        options: ["animation: infinite rotate", "transform: infinite-rotate", "spin-continuous", "rotate-forever"],
+        correct: 0,
+        explanation: "animation avec infinite crée une rotation continue sans s'arrêter"
+    },
+    {
+        question: "Quelle propriété contrôle le style des ombres multiples pour le texte ?",
+        options: ["text-shadow", "multiple-text-shadow", "text-glow", "shadow-text"],
+        correct: 1,
+        explanation: "text-shadow peut ajouter plusieurs ombres au texte en les séparant par des virgules"
+    },
+    {
+        question: "Comment créer un effet de glissement (slide animation) ?",
+        options: ["transform: translateX", "slide-animation", "move-horizontal", "shift-effect"],
+        correct: 0,
+        explanation: "transform: translateX avec animation crée un effet de glissement horizontal"
+    },
+    {
+        question: "Quelle propriété contrôle le style de sélection dans les formulaires ?",
+        options: ["accent-color", "selection-color", "form-select", "input-accent"],
+        correct: 0,
+        explanation: "accent-color contrôle la couleur des éléments d'interface utilisateur comme les cases à cocher et les boutons radio"
+    },
+    {
+        question: "Comment créer un effet de fondu progressif ?",
+        options: ["@keyframes fade", "opacity + transition", "fade-effect", "gradual-opacity"],
+        correct: 1,
+        explanation: "opacity avec transition crée un effet de fondu progressif en douceur"
+    },
+    {
+        question: "Quelle propriété contrôle le style du soulignement du texte ?",
+        options: ["text-underline-offset", "underline-position", "text-underline", "underline-style"],
+        correct: 0,
+        explanation: "text-underline-offset spécifie la distance du soulignement du texte par rapport au texte lui-même"
+    },
+    {
+        question: "Comment créer un effet de secousse subtile ?",
+        options: ["animation: subtle-shake", "transform: translateX", "vibration", "shake-motion"],
+        correct: 1,
+        explanation: "transform: translateX avec animation crée des secousses subtiles et contrôlées"
+    },
+    {
+        question: "Quelle propriété contrôle le style de défilement dans les listes ?",
+        options: ["scroll-snap-type", "list-scroll", "snap-scroll", "scroll-list"],
+        correct: 0,
+        explanation: "scroll-snap-type contrôle le comportement de défilement par accroche dans les listes et les éléments"
+    },
+    {
+        question: "Comment créer une animation au défilement (scroll animation) ?",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline lie les animations à une timeline de défilement en CSS"
+    },
+    {
+        question: "Quelle propriété contrôle le style du curseur lors du glissement ?",
+        options: ["cursor: grab", "drag-cursor", "pointer-drag", "mouse-drag"],
+        correct: 0,
+        explanation: "cursor: grab donne au curseur la forme d'une main saisissante lors du glissement"
+    },
+    {
+        question: "Comment créer un effet de transparence dégradée ?",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image crée des masques de transparence en utilisant des dégradés ou des images"
+    },
+    {
+        question: "Quelle propriété contrôle l'espacement des éléments dans grid ?",
+        options: ["grid-gap", "gap", "grid-spacing", "spacing-grid"],
+        correct: 1,
+        explanation: "La propriété gap contrôle l'espacement des éléments dans grid et prend des valeurs pour l'espacement horizontal et vertical"
+    },
+    {
+        question: "Comment créer une animation au défilement (scroll animation) ?",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline lie les animations à une timeline de défilement en CSS"
+    },
+    {
+        question: "Quelle propriété contrôle le style de zoom dans les images ?",
+        options: ["image-rendering", "img-quality", "pixelated", "smooth-image"],
+        correct: 0,
+        explanation: "image-rendering contrôle l'algorithme de zoom et prend des valeurs comme auto, crisp-edges, pixelated"
+    },
+    {
+        question: "Comment créer un effet de transparence dégradée ?",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image crée des masques de transparence en utilisant des dégradés ou des images"
+    },
+    {
+        question: "Quelle propriété contrôle le style de police dans les éléments de formulaire ?",
+        options: ["input-font", "font-family", "form-style", "text-input"],
+        correct: 1,
+        explanation: "font-family s'applique à tous les éléments, y compris les éléments de formulaire"
+    },
+    {
+        question: "Comment créer une mise en page multi-colonnes pour le texte ?",
+        options: ["text-columns", "column-count", "multi-column", "text-layout"],
+        correct: 1,
+        explanation: "column-count crée une mise en page multi-colonnes pour le texte"
+    },
+    {
+        question: "Quelle propriété contrôle la taille de la police par rapport à la largeur de l'écran ?",
+        options: ["vw", "screen-font", "responsive-size", "viewport-font"],
+        correct: 0,
+        explanation: "Les unités vw sont basées sur la largeur du viewport"
+    },
+    {
+        question: "Comment appliquer des formats différents pour l'impression ?",
+        options: ["@media print", "@print", "print-style", "media-print"],
+        correct: 0,
+        explanation: "@media print est utilisé pour appliquer des formats spécifiques à l'impression"
+    },
+    {
+        question: "Quelle propriété contrôle le style de sélection dans les navigateurs modernes ?",
+        options: ["accent-color", "selection-color", "highlight", "select-style"],
+        correct: 0,
+        explanation: "accent-color contrôle les couleurs des éléments d'interface dans les navigateurs modernes"
+    },
+    {
+        question: "Quelle propriété contrôle la durée de l'animation ?",
+        options: ["animation-time", "animation-duration", "animation-length", "duration"],
+        correct: 1,
+        explanation: "animation-duration définit la durée totale de l'animation"
+    },
+    {
+        question: "Comment répéter l'animation à l'infini ?",
+        options: ["animation-repeat: infinite", "animation-iteration-count: infinite", "animation-loop: forever", "repeat: infinite"],
+        correct: 1,
+        explanation: "animation-iteration-count: infinite fait répéter l'animation indéfiniment"
+    },
+    {
+        question: "Quelle propriété contrôle le timing de l'animation ?",
+        options: ["animation-speed", "animation-timing-function", "animation-tempo", "timing-function"],
+        correct: 1,
+        explanation: "animation-timing-function contrôle la courbe d'accélération de l'animation (ease, linear, etc.)"
+    },
+    {
+        question: "Comment retarder le début de l'animation ?",
+        options: ["animation-wait", "animation-delay", "delay-animation", "start-after"],
+        correct: 1,
+        explanation: "animation-delay retarde le début de l'animation après le chargement de l'élément"
+    },
+    {
+        question: "Quelle propriété contrôle la direction de lecture de l'animation ?",
+        options: ["animation-direction", "animation-flow", "direction-animation", "animation-order"],
+        correct: 0,
+        explanation: "animation-direction contrôle la direction (normal, reverse, alternate, alternate-reverse)"
+    },
+    {
+        question: "Quelle fonction est utilisée pour incliner les éléments en CSS ?",
+        options: ["transform: tilt", "transform: skew", "transform: incline", "transform: slant"],
+        correct: 1,
+        explanation: "transform: skew() est utilisée pour incliner les éléments horizontalement ou verticalement"
+    },
+    {
+        question: "Comment déplacer un élément de sa position d'origine ?",
+        options: ["transform: move", "transform: translate", "position: relative", "transform: position"],
+        correct: 1,
+        explanation: "transform: translate() déplace l'élément sans affecter les autres éléments"
+    },
+    {
+        question: "Quelle propriété contrôle le point d'origine des transformations ?",
+        options: ["transform-origin", "origin-point", "transform-center", "rotation-point"],
+        correct: 0,
+        explanation: "transform-origin spécifie le point d'origine autour duquel les transformations sont effectuées"
+    },
+    {
+        question: "Comment créer un effet de perspective 3D ?",
+        options: ["perspective", "3d-effect", "transform-perspective", "depth-effect"],
+        correct: 0,
+        explanation: "perspective spécifie la distance entre l'utilisateur et le plan z=0 pour créer un effet de perspective"
+    },
+    {
+        question: "Quelle propriété contrôle le style des transformations 3D ?",
+        options: ["transform-style", "3d-style", "transform-3d", "perspective-style"],
+        correct: 0,
+        explanation: "transform-style spécifie comment les éléments enfants sont positionnés dans l'espace 3D"
+    },
+    {
+        question: "Comment faire pivoter un élément autour de l'axe X ?",
+        options: ["transform: rotateX", "rotate-x", "transform: rotate-horizontal", "x-rotation"],
+        correct: 0,
+        explanation: "transform: rotateX() fait pivoter l'élément autour de l'axe horizontal (axe X)"
+    },
+    {
+        question: "Comment faire pivoter un élément autour de l'axe Y ?",
+        options: ["transform: rotateY", "rotate-y", "transform: rotate-vertical", "y-rotation"],
+        correct: 0,
+        explanation: "transform: rotateY() fait pivoter l'élément autour de l'axe vertical (axe Y)"
+    },
+    {
+        question: "Quelle propriété contrôle le style des ombres multiples pour le texte ?",
+        options: ["text-shadow", "multiple-text-shadow", "text-glow", "shadow-text"],
+        correct: 1,
+        explanation: "text-shadow peut ajouter plusieurs ombres au texte en les séparant par des virgules"
+    },
+    {
+        question: "Comment créer un effet d'ondulation (ripple effect) ?",
+        options: ["ripple-effect", "animation: ripple", "wave-effect", "water-ripple"],
+        correct: 1,
+        explanation: "animation avec @keyframes crée un effet d'ondulation qui se propage depuis le centre"
+    },
+    {
+        question: "Quelle propriété contrôle le style du soulignement du texte ?",
+        options: ["text-underline-offset", "underline-position", "text-underline", "underline-style"],
+        correct: 0,
+        explanation: "text-underline-offset spécifie la distance du soulignement du texte par rapport au texte lui-même"
+    },
+    {
+        question: "Comment créer un effet de glissement (slide animation) ?",
+        options: ["transform: translateX", "slide-animation", "move-horizontal", "shift-effect"],
+        correct: 0,
+        explanation: "transform: translateX avec animation crée un effet de glissement horizontal"
+    },
+    {
+        question: "Quelle propriété contrôle le style de sélection dans les formulaires ?",
+        options: ["accent-color", "selection-color", "form-select", "input-accent"],
+        correct: 0,
+        explanation: "accent-color contrôle la couleur des éléments d'interface utilisateur comme les cases à cocher et les boutons radio"
+    },
+    {
+        question: "Comment créer un effet de fondu progressif ?",
+        options: ["@keyframes fade", "opacity + transition", "fade-effect", "gradual-opacity"],
+        correct: 1,
+        explanation: "opacity avec transition crée un effet de fondu progressif en douceur"
+    },
+    {
+        question: "Quelle propriété contrôle le style du soulignement du texte ?",
+        options: ["text-underline-offset", "underline-position", "text-underline", "underline-style"],
+        correct: 0,
+        explanation: "text-underline-offset spécifie la distance du soulignement du texte par rapport au texte lui-même"
+    },
+    {
+        question: "Comment créer un effet de secousse subtile ?",
+        options: ["animation: subtle-shake", "transform: translateX", "vibration", "shake-motion"],
+        correct: 1,
+        explanation: "transform: translateX avec animation crée des secousses subtiles et contrôlées"
+    },
+    {
+        question: "Quelle propriété contrôle le style de défilement dans les listes ?",
+        options: ["scroll-snap-type", "list-scroll", "snap-scroll", "scroll-list"],
+        correct: 0,
+        explanation: "scroll-snap-type contrôle le comportement de défilement par accroche dans les listes et les éléments"
+    },
+    {
+        question: "Comment créer une animation au défilement (scroll animation) ?",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline lie les animations à une timeline de défilement en CSS"
+    },
+    {
+        question: "Quelle propriété contrôle le style du curseur lors du glissement ?",
+        options: ["cursor: grab", "drag-cursor", "pointer-drag", "mouse-drag"],
+        correct: 0,
+        explanation: "cursor: grab donne au curseur la forme d'une main saisissante lors du glissement"
+    },
+    {
+        question: "Comment créer un effet de transparence dégradée ?",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image crée des masques de transparence en utilisant des dégradés ou des images"
+    },
+    {
+        question: "Quelle propriété contrôle l'espacement des éléments dans grid ?",
+        options: ["grid-gap", "gap", "grid-spacing", "spacing-grid"],
+        correct: 1,
+        explanation: "La propriété gap contrôle l'espacement des éléments dans grid et prend des valeurs pour l'espacement horizontal et vertical"
+    },
+    {
+        question: "Comment créer une animation au défilement (scroll animation) ?",
+        options: ["scroll-animation", "@scroll-timeline", "animation-timeline", "scroll-motion"],
+        correct: 2,
+        explanation: "animation-timeline lie les animations à une timeline de défilement en CSS"
+    },
+    {
+        question: "Quelle propriété contrôle le style de zoom dans les images ?",
+        options: ["image-rendering", "img-quality", "pixelated", "smooth-image"],
+        correct: 0,
+        explanation: "image-rendering contrôle l'algorithme de zoom et prend des valeurs comme auto, crisp-edges, pixelated"
+    },
+    {
+        question: "Comment créer un effet de transparence dégradée ?",
+        options: ["opacity-gradient", "mask-image", "gradient-opacity", "transparency-mask"],
+        correct: 1,
+        explanation: "mask-image crée des masques de transparence en utilisant des dégradés ou des images"
+    },
+    {
+        question: "Quelle propriété contrôle le style de police dans les éléments de formulaire ?",
+        options: ["input-font", "font-family", "form-style", "text-input"],
+        correct: 1,
+        explanation: "font-family s'applique à tous les éléments, y compris les éléments de formulaire"
+    },
+    {
+        question: "Comment créer une mise en page multi-colonnes pour le texte ?",
+        options: ["text-columns", "column-count", "multi-column", "text-layout"],
+        correct: 1,
+        explanation: "column-count crée une mise en page multi-colonnes pour le texte"
+    },
+    {
+        question: "Quelle propriété contrôle la taille de la police par rapport à la largeur de l'écran ?",
+        options: ["vw", "screen-font", "responsive-size", "viewport-font"],
+        correct: 0,
+        explanation: "Les unités vw sont basées sur la largeur du viewport"
+    },
+    {
+        question: "Comment appliquer des formats différents pour l'impression ?",
+        options: ["@media print", "@print", "print-style", "media-print"],
+        correct: 0,
+        explanation: "@media print est utilisé pour appliquer des formats spécifiques à l'impression"
+    },
+    {
+        question: "Quelle propriété contrôle le style de sélection dans les navigateurs modernes ?",
+        options: ["accent-color", "selection-color", "highlight", "select-style"],
+        correct: 0,
+        explanation: "accent-color contrôle les couleurs des éléments d'interface dans les navigateurs modernes"
+    },
+    {
+        question: "Quelle propriété contrôle la durée de l'animation ?",
+        options: ["animation-time", "animation-duration", "animation-length", "duration"],
+        correct: 1,
+        explanation: "animation-duration définit la durée totale de l'animation"
+    },
+    {
+        question: "Comment répéter l'animation à l'infini ?",
+        options: ["animation-repeat: infinite", "animation-iteration-count: infinite", "animation-loop: forever", "repeat: infinite"],
+        correct: 1,
+        explanation: "animation-iteration-count: infinite fait répéter l'animation indéfiniment"
+    },
+    {
+        question: "Quelle propriété contrôle le timing de l'animation ?",
+        options: ["animation-speed", "animation-timing-function", "animation-tempo", "timing-function"],
+        correct: 1,
+        explanation: "animation-timing-function contrôle la courbe d'accélération de l'animation (ease, linear, etc.)"
+    },
+    {
+        question: "Comment retarder le début de l'animation ?",
+        options: ["animation-wait", "animation-delay", "delay-animation", "start-after"],
+        correct: 1,
+        explanation: "animation-delay retarde le début de l'animation après le chargement de l'élément"
+    },
+    {
+        question: "Quelle propriété contrôle la direction de lecture de l'animation ?",
+        options: ["animation-direction", "animation-flow", "direction-animation", "animation-order"],
+        correct: 0,
+        explanation: "animation-direction contrôle la direction (normal, reverse, alternate, alternate-reverse)"
+    },
+    {
+        question: "Quelle fonction est utilisée pour incliner les éléments en CSS ?",
+        options: ["transform: tilt", "transform: skew", "transform: incline", "transform: slant"],
+        correct: 1,
+        explanation: "transform: skew() est utilisée pour incliner les éléments horizontalement ou verticalement"
+    },
+    {
+        question: "Comment déplacer un élément de sa position d'origine ?",
+        options: ["transform: move", "transform: translate", "position: relative", "transform: position"],
+        correct: 1,
+        explanation: "transform: translate() déplace l'élément sans affecter les autres éléments"
+    },
+    {
+        question: "Quelle propriété contrôle le point d'origine des transformations ?",
+        options: ["transform-origin", "origin-point", "transform-center", "rotation-point"],
+        correct: 0,
+        explanation: "transform-origin spécifie le point d'origine autour duquel les transformations sont effectuées"
+    },
+    {
+        question: "Comment créer un effet de perspective 3D ?",
+        options: ["perspective", "3d-effect", "transform-perspective", "depth-effect"],
+        correct: 0,
+        explanation: "perspective spécifie la distance entre l'utilisateur et le plan z=0 pour créer un effet de perspective"
+    },
+    {
+        question: "Quelle propriété contrôle le style des transformations 3D ?",
+        options: ["transform-style", "3d-style", "transform-3d", "perspective-style"],
+        correct: 0,
+        explanation: "transform-style spécifie comment les éléments enfants sont positionnés dans l'espace 3D"
+    },
+    {
+        question: "Comment faire pivoter un élément autour de l'axe X ?",
+        options: ["transform: rotateX", "rotate-x", "transform: rotate-horizontal", "x-rotation"],
+        correct: 0,
+        explanation: "transform: rotateX() fait pivoter l'élément autour de l'axe horizontal (axe X)"
+    },
+    {
+        question: "Comment faire pivoter un élément autour de l'axe Y ?",
+        options: ["transform: rotateY", "rotate-y", "transform: rotate-vertical", "y-rotation"],
+        correct: 0,
+        explanation: "transform: rotateY() fait pivoter l'élément autour de l'axe vertical (axe Y)"
+    }
+
+]
+};
+             
+
+        const uiTexts = {
+            ar: {
+                headerTitle: "اختبار CSS - أسئلة حول عنصر body",
+                headerDesc: "اختبر معرفتك في CSS مع +100 سؤال حول عنصر body",
+                questionCounter: "السؤال {current} من {total}",
+                prevBtn: "السابق",
+                nextBtn: "التالي",
+                exitBtn: "خروج",
+                resultsTitle: "نتيجة الاختبار",
+                resultsMessage: "لقد أكملت الاختبار!",
+                congratsMessage: "مبروك! لقد اجتزت الاختبار بنجاح!",
+                restartBtn: "إعادة الاختبار",
+                homeBtn: "العودة إلى الرئيسية",
+                scoreMessages: {
+                    excellent: "ممتاز! أنت خبير في CSS!",
+                    good: "جيد جداً! لديك معرفة قوية في CSS.",
+                    average: "ليس سيئاً! يمكنك تحسين معرفتك بالمزيد من الممارسة.",
+                    poor: "تحتاج إلى دراسة أكثر حول CSS."
+                },
+                exitMessage: "هل تريد الخروج من الاختبار؟ سيتم حساب النتيجة بناءً على الأسئلة التي أجبت عليها.",
+                themeText: {
+                    light: "الوضع الليلي",
+                    dark: "الوضع النهاري"
+                }
+            },
+            fr: {
+                headerTitle: "Quiz CSS - Questions sur l'élément body",
+                headerDesc: "Testez vos connaissances en CSS avec +100 questions sur l'élément body",
+                questionCounter: "Question {current} sur {total}",
+                prevBtn: "Précédent",
+                nextBtn: "Suivant",
+                exitBtn: "Quitter",
+                resultsTitle: "Résultats du Quiz",
+                resultsMessage: "Vous avez terminé le quiz!",
+                congratsMessage: "Félicitations! Vous avez réussi le quiz!",
+                restartBtn: "Recommencer le Quiz",
+                homeBtn: "Retour à l'accueil",
+                scoreMessages: {
+                    excellent: "Excellent! Vous êtes un expert en CSS!",
+                    good: "Très bien! Vous avez de solides connaissances en CSS.",
+                    average: "Pas mal! Vous pouvez améliorer vos connaissances avec plus de pratique.",
+                    poor: "Vous avez besoin d'étudier davantage le CSS."
+                },
+                exitMessage: "Voulez-vous quitter le quiz? Votre score sera calculé en fonction des questions auxquelles vous avez répondu.",
+                themeText: {
+                    light: "Mode Nuit",
+                    dark: "Mode Jour"
+                }
+            }
+        };
+
+        let currentLanguage = 'ar';
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+
+        const headerTitle = document.getElementById('header-title');
+        const headerDesc = document.getElementById('header-desc');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const progressBar = document.getElementById('progress-bar');
+        const questionCounter = document.getElementById('question-counter');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const exitBtn = document.getElementById('exit-btn');
+        const quizContent = document.getElementById('quiz-content');
+        const resultsElement = document.getElementById('results');
+        const scoreElement = document.getElementById('score');
+        const resultsTitle = document.getElementById('results-title');
+        const resultsMessage = document.getElementById('results-message');
+        const congratsMessage = document.getElementById('congrats-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const homeBtn = document.getElementById('home-btn');
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const themeSwitcher = document.getElementById('theme-switcher');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+
+        
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', currentTheme === 'dark' ? 'dark' : 'light');
+            
+           
+            if (currentLanguage === 'ar') {
+                themeText.textContent = currentTheme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+                themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            } else {
+                themeText.textContent = currentTheme === 'dark' ? 'Mode Jour' : 'Mode Nuit';
+                themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            }
+            
+            
+            localStorage.setItem('cssQuizTheme', currentTheme);
+        }
+
+       
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            applyTheme();
+        }
+
+       
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+            circle.classList.add("ripple");
+
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+
+            button.appendChild(circle);
+        }
+
+        function addRippleEffect() {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('click', createRipple);
+            });
+        }
+
+        function saveProgress() {
+            const progress = {
+                currentQuestion: currentQuestion,
+                userAnswers: userAnswers,
+                score: score,
+                language: currentLanguage,
+                theme: currentTheme,
+                timestamp: new Date().getTime()
+            };
+            localStorage.setItem('cssQuizProgress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('cssQuizProgress');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            return null;
+        }
+
+        function clearProgress() {
+            localStorage.removeItem('cssQuizProgress');
+        }
+
+        function initApp() {
+          
+            applyTheme();
+            
+            const savedProgress = loadProgress();
+            if (savedProgress) {
+                currentQuestion = savedProgress.currentQuestion;
+                userAnswers = savedProgress.userAnswers;
+                score = savedProgress.score;
+                currentLanguage = savedProgress.language;
+                
+               
+                if (savedProgress.theme) {
+                    currentTheme = savedProgress.theme;
+                    applyTheme();
+                }
+                
+                showResumeMessage();
+            }
+
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    switchLanguage(lang);
+                });
+            });
+
+           
+            themeSwitcher.addEventListener('click', toggleTheme);
+
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            exitBtn.addEventListener('click', exitQuiz);
+            restartBtn.addEventListener('click', restartQuiz);
+            homeBtn.addEventListener('click', goToHomePage);
+
+            addFeedbackToggle();
+            addRippleEffect();
+
+            loadQuestion();
+        }
+
+        function showResumeMessage() {
+            const message = document.createElement('div');
+            message.className = 'resume-message';
+            message.innerHTML = `
+                <i class="fas fa-sync-alt"></i>
+                <span>${currentLanguage === 'ar' ? 'تم استئمال التقدم من السؤال السابق' : 'Progression reprise de la question précédente'}</span>
+                <button onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            if (!document.querySelector('.resume-message')) {
+                const style = document.createElement('style');
+                style.textContent = `
+                    .resume-message {
+                        background: #e3f2fd;
+                        border: 1px solid #2196f3;
+                        border-radius: 8px;
+                        padding: 12px 15px;
+                        margin-bottom: 20px;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        animation: slideIn 0.5s ease;
+                    }
+                    .resume-message i { color: #2196f3; }
+                    .resume-message button {
+                        background: none;
+                        border: none;
+                        font-size: 18px;
+                        cursor: pointer;
+                        margin-right: auto;
+                        color: #666;
+                    }
+                    @keyframes slideIn {
+                        from { opacity: 0; transform: translateY(-10px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            const quizContainer = document.querySelector('.quiz-container') || document.body;
+            quizContainer.prepend(message);
+            
+            setTimeout(() => {
+                if (message.parentElement) {
+                    message.remove();
+                }
+            }, 5000);
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            langButtons.forEach(button => {
+                if (button.getAttribute('data-lang') === lang) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+
+            headerTitle.textContent = uiTexts[lang].headerTitle;
+            headerDesc.textContent = uiTexts[lang].headerDesc;
+            prevBtn.textContent = uiTexts[lang].prevBtn;
+            nextBtn.textContent = uiTexts[lang].nextBtn;
+            exitBtn.textContent = uiTexts[lang].exitBtn;
+            resultsTitle.textContent = uiTexts[lang].resultsTitle;
+            resultsMessage.textContent = uiTexts[lang].resultsMessage;
+            congratsMessage.textContent = uiTexts[lang].congratsMessage;
+            restartBtn.textContent = uiTexts[lang].restartBtn;
+            homeBtn.textContent = uiTexts[lang].homeBtn;
+            
+            // Update theme switcher text
+            themeText.textContent = uiTexts[lang].themeText[currentTheme === 'dark' ? 'dark' : 'light'];
+
+            saveProgress();
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const questionData = quizData[currentLanguage][currentQuestion];
+            
+            questionElement.textContent = questionData.question;
+            
+            optionsElement.innerHTML = '';
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.setAttribute('data-index', index);
+                optionElement.textContent = option;
+                
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.addEventListener('click', selectOption);
+                optionsElement.appendChild(optionElement);
+            });
+            
+            const explanationElement = document.getElementById('explanation');
+            explanationElement.classList.remove('show');
+            
+            const progress = ((currentQuestion + 1) / quizData[currentLanguage].length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            questionCounter.textContent = uiTexts[currentLanguage].questionCounter
+                .replace('{current}', currentQuestion + 1)
+                .replace('{total}', quizData[currentLanguage].length);
+            
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === quizData[currentLanguage].length - 1) {
+                nextBtn.textContent = currentLanguage === 'ar' ? 'إنهاء' : 'Terminer';
+            } else {
+                nextBtn.textContent = uiTexts[currentLanguage].nextBtn;
+            }
+            
+            document.querySelectorAll('.option').forEach(option => {
+                option.style.pointerEvents = 'auto';
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            if (showImmediateFeedback && userAnswers[currentQuestion] !== undefined) {
+                const questionData = quizData[currentLanguage][currentQuestion];
+                const userAnswer = userAnswers[currentQuestion];
+                
+                document.querySelectorAll('.option').forEach((option, index) => {
+                    if (index === userAnswer) {
+                        option.classList.add('selected');
+                    }
+                    if (index === questionData.correct) {
+                        option.classList.add('correct');
+                    } else if (index === userAnswer && userAnswer !== questionData.correct) {
+                        option.classList.add('incorrect');
+                    }
+                });
+                
+                showExplanation(questionData, userAnswer);
+                
+                document.querySelectorAll('.option').forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+            }
+        }
+
+        function goToHomePage() {
+            saveProgress();
+            window.location.href = "index.html";
+        }
+
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== undefined && showImmediateFeedback) {
+                return;
+            }
+            
+            const selectedOption = e.target;
+            const selectedIndex = parseInt(selectedOption.getAttribute('data-index'));
+            const questionData = quizData[currentLanguage][currentQuestion];
+            
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            selectedOption.classList.add('selected');
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            saveProgress();
+            
+            if (showImmediateFeedback) {
+                document.querySelectorAll('.option').forEach((option, index) => {
+                    if (index === questionData.correct) {
+                        option.classList.add('correct');
+                    } else if (index === selectedIndex && selectedIndex !== questionData.correct) {
+                        option.classList.add('incorrect');
+                    }
+                });
+                
+                showExplanation(questionData, selectedIndex);
+                
+                document.querySelectorAll('.option').forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+                
+                nextBtn.disabled = false;
+            }
+        }
+
+        function showExplanation(questionData, selectedIndex) {
+            const explanationElement = document.getElementById('explanation');
+            const explanationTitle = document.getElementById('explanation-title');
+            const explanationText = document.getElementById('explanation-text');
+            
+            if (currentLanguage === 'ar') {
+                explanationTitle.textContent = 'شرح الإجابة:';
+            } else {
+                explanationTitle.textContent = 'Explication:';
+            }
+            
+            explanationText.textContent = questionData.explanation;
+            explanationElement.classList.add('show');
+            
+            const isCorrect = selectedIndex === questionData.correct;
+            let resultMessage = '';
+            
+            if (currentLanguage === 'ar') {
+                resultMessage = isCorrect ? 
+                    '<span style="color: var(--success-color); font-weight: bold;">✓ إجابة صحيحة!</span>' : 
+                    '<span style="color: var(--danger-color); font-weight: bold;">✗ إجابة خاطئة!</span>';
+            } else {
+                resultMessage = isCorrect ? 
+                    '<span style="color: var(--success-color); font-weight: bold;">✓ Réponse correcte!</span>' : 
+                    '<span style="color: var(--danger-color); font-weight: bold;">✗ Réponse incorrecte!</span>';
+            }
+            
+            explanationText.innerHTML = resultMessage + '<br><br>' + questionData.explanation;
+        }
+
+        function showNextQuestion() {
+            if (userAnswers[currentQuestion] === undefined) {
+                alert(currentLanguage === 'ar' ? 'الرجاء اختيار إجابة!' : 'Veuillez choisir une réponse!');
+                return;
+            }
+            
+            if (currentQuestion === quizData[currentLanguage].length - 1) {
+                showResults();
+                return;
+            }
+            
+            currentQuestion++;
+            
+            saveProgress();
+            
+            loadQuestion();
+        }
+
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                
+                saveProgress();
+                
+                loadQuestion();
+            }
+        }
+
+        function exitQuiz() {
+            if (confirm(uiTexts[currentLanguage].exitMessage)) {
+                calculateScore();
+                showResults();
+            }
+        }
+
+        function calculateScore() {
+            score = 0;
+            quizData[currentLanguage].forEach((question, index) => {
+                if (userAnswers[index] !== undefined && userAnswers[index] === question.correct) {
+                    score++;
+                }
+            });
+        }
+
+        function showResults() {
+            calculateScore();
+            
+            scoreElement.textContent = `${score}/${quizData[currentLanguage].length}`;
+            
+            const percentage = (score / quizData[currentLanguage].length) * 100;
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = uiTexts[currentLanguage].scoreMessages.excellent;
+            } else if (percentage >= 70) {
+                message = uiTexts[currentLanguage].scoreMessages.good;
+            } else if (percentage >= 50) {
+                message = uiTexts[currentLanguage].scoreMessages.average;
+            } else {
+                message = uiTexts[currentLanguage].scoreMessages.poor;
+            }
+            
+            congratsMessage.textContent = message;
+            
+            quizContent.classList.add('hidden');
+            resultsElement.classList.remove('hidden');
+            
+            clearProgress();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            
+            clearProgress();
+            
+            quizContent.classList.remove('hidden');
+            resultsElement.classList.add('hidden');
+            
+            loadQuestion();
+        }
+
+        function addFeedbackToggle() {
+            const toggleContainer = document.createElement('div');
+            toggleContainer.style.cssText = 'margin: 15px 0; text-align: center;';
+            
+            const label = document.createElement('label');
+            label.style.cssText = 'cursor: pointer; display: inline-flex; align-items: center; gap: 8px;';
+            
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = 'feedbackToggle';
+            checkbox.checked = showImmediateFeedback;
+            
+            const toggleText = document.createElement('span');
+            toggleText.id = 'toggleText';
+            toggleText.textContent = currentLanguage === 'ar' 
+                ? (showImmediateFeedback ? 'عرض التصحيح الفوري' : 'إخفاء التصحيح الفوري')
+                : (showImmediateFeedback ? 'Afficher la correction immédiate' : 'Masquer la correction immédiate');
+            
+            label.appendChild(checkbox);
+            label.appendChild(toggleText);
+            toggleContainer.appendChild(label);
+            
+            optionsElement.parentNode.insertBefore(toggleContainer, optionsElement);
+            
+            checkbox.addEventListener('change', function() {
+                showImmediateFeedback = this.checked;
+                toggleText.textContent = currentLanguage === 'ar' 
+                    ? (this.checked ? 'عرض التصحيح الفوري' : 'إخفاء التصحيح الفوري')
+                    : (this.checked ? 'Afficher la correction immédiate' : 'Masquer la correction immédiate');
+                
+                saveProgress();
+                
+                loadQuestion();
+            });
+        }
+
+        initApp();
+    </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar/fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeQuest - لعبة تعليم الويب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+                <span>CodeQuest</span>
+            </div>
+            <a href="login.html" class="logout-icon" title="تسجيل الخروج">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+        <div class="language-switcher" onclick="toggleLanguage()">
+            <span id="lang-current">AR</span> / 
+            <span id="lang-switch">FR</span>
+            <i class="fas fa-globe"></i>
+        </div>
+    </header>
+
+    <main class="hero-section">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        <div class="hero-content">
+            <h1 data-ar="تعلم البرمجة بمتعة!" data-fr="Apprenez la programmation avec plaisir !">تعلم البرمجة بمتعة!</h1>
+            <p data-ar="اكتشف عالم HTML، CSS، و JavaScript من خلال تحديات تفاعلية وممتعة."
+               data-fr="Découvrez le monde du HTML, CSS et JavaScript à travers des défis interactifs et amusants.">
+               اكتشف عالم HTML، CSS، و JavaScript من خلال تحديات تفاعلية وممتعة.
+            </p>
+            <button class="cta-button pulse-effect" data-ar="ابدأ مغامرتك الآن!" data-fr="Commencez votre aventure maintenant !" onclick="startModule('html')">
+                ابدأ مغامرتك الآن!
+            </button>
+        </div>
+    </main>
+
+    <section class="modules-section">
+        <div class="module-button html-module fade-in" onclick="startModule('html')">
+            <i class="fas fa-code"></i>
+            <h3 data-ar="HTML" data-fr="HTML">HTML</h3>
+            <p data-ar="بناء أساسيات صفحات الويب" data-fr="Construire les bases des pages web">بناء أساسيات صفحات الويب</p>
+        </div>
+
+        <div class="module-button css-module fade-in" onclick="startModule('css')">
+            <i class="fas fa-paint-brush"></i>
+            <h3 data-ar="CSS" data-fr="CSS">CSS</h3>
+            <p data-ar="تنسيق وتصميم صفحاتك" data-fr="Styliser et décorer vos pages">تنسيق وتصميم صفحاتك</p>
+        </div>
+
+        <div class="module-button js-module fade-in" onclick="startModule('javascript')">
+            <i class="fas fa-bolt"></i>
+            <h3 data-ar="JavaScript" data-fr="JavaScript">JavaScript</h3>
+            <p data-ar="إضافة التفاعل والحركة" data-fr="Ajouter interactivité et animations">إضافة التفاعل والحركة</p>
+        </div>
+    </section>
+
+    <script>
+        function startModule(module) {
+           
+            document.body.style.opacity = '0.8';
+            document.body.style.transition = 'opacity 0.5s';
+            
+            setTimeout(() => {
+                if(module === 'html') window.location.href = 'html.html';
+                else if(module === 'css') window.location.href = 'css.html';
+                else if(module === 'javascript') window.location.href = 'js.html';
+            }, 500);
+        }
+
+        function toggleLanguage() {
+            const currentLang = document.getElementById('lang-current');
+            const newLang = currentLang.textContent === 'AR' ? 'FR' : 'AR';
+            
+         
+            document.body.style.opacity = '0.7';
+            document.body.style.transition = 'opacity 0.3s';
+            
+            setTimeout(() => {
+                currentLang.textContent = newLang;
+                
+                document.querySelectorAll('[data-ar]').forEach(el => {
+                    el.textContent = newLang === 'AR' ? el.dataset.ar : el.dataset.fr;
+                });
+                
+             
+                document.body.dir = newLang === 'AR' ? 'rtl' : 'ltr';
+                document.body.style.textAlign = newLang === 'AR' ? 'right' : 'left';
+                
+         
+                document.body.style.opacity = '1';
+            }, 300);
+        }
+      
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => {
+                fadeObserver.observe(el);
+            });
+            
+            const ctaButton = document.querySelector('.cta-button');
+            setInterval(() => {
+                ctaButton.classList.toggle('pulse-effect');
+            }, 4000);
+        });
+    </script>
+</body>
+</html>

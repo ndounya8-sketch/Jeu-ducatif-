@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+:root {
+    --dark-bg: #121212;
+    --card-bg: #1e1e1e;
+    --glow-color: #ff3366; 
+    --text-color: #ffffff;
+    --input-bg: #2a2a2a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif; 
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    direction: ltr; 
+}
+
+.login-container {
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    text-align: center;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--glow-color);
+}
+
+
+.form-card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    padding: 20px;
+   
+    box-shadow: 0 0 15px var(--glow-color), 0 0 5px rgba(255, 51, 102, 0.5) inset;
+    border: 1px solid var(--glow-color);
+    position: relative;
+}
+
+.card-header {
+    text-align: left;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #3a3a3a;
+    padding-bottom: 10px;
+}
+
+.card-header .title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-left: 5px;
+}
+
+.card-header p {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.small-info {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+
+.section-title {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    margin: 15px 0;
+    font-weight: 700;
+    color: #ffcc00;
+}
+
+.section-title i {
+    margin-right: 10px;
+    color: #4CAF50;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--input-bg);
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    text-align: left;
+}
+
+.input-group input:focus {
+    border-color: var(--glow-color);
+    box-shadow: 0 0 8px rgba(255, 51, 102, 0.4);
+    outline: none;
+}
+
+/* --- Boutons --- */
+.create-account-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #333; 
+    color: var(--text-color);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.create-account-btn:hover {
+    background-color: #444;
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background-color: #444;
+    margin: 30px 0;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: var(--glow-color); 
+    color: var(--text-color);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 51, 102, 0.5);
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.login-btn:hover {
+    background-color: #cc2a51;
+}
+
+.login-btn:active {
+    transform: translateY(1px);
+}

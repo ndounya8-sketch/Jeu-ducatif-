@@ -1,0 +1,3453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار JavaScript - أسئلة حول JavaScript</title>
+    <style>
+        :root {
+            --primary-color: #9b59b6;
+            --secondary-color: #8e44ad;
+            --accent-color: #ff6b6b;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --bg-color: #f5f7fa;
+            --text-color: #343a40;
+            --card-bg: white;
+            --border-color: #e9ecef;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a202c;
+            --text-color: #f8f9fa;
+            --card-bg: #2d3748;
+            --border-color: #4a5568;
+            --light-color: #2d3748;
+            --primary-color: #a569bd;
+            --secondary-color: #8e44ad;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 20px 0;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-switcher::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .theme-switcher:hover::before {
+            left: 100%;
+        }
+
+        .theme-switcher:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .lang-btn:hover::before {
+            left: 100%;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .quiz-container {
+            background-color: var(--card-bg);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: progressShine 2s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .question-counter {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background-color: var(--light-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: floatIn 0.5s ease;
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .option:hover {
+            background-color: var(--border-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, var(--success-color), #20c997);
+            color: white;
+            border-color: var(--success-color);
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, var(--danger-color), #e35d6a);
+            color: white;
+            border-color: var(--danger-color);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-center {
+            display: flex;
+            justify-content: center;
+            flex: 1;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            background: #a0a0a0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        button:disabled:hover::before {
+            left: -100%;
+        }
+
+        .exit-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff5252);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .exit-btn:hover {
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .score {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .message {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .congratulations {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff5252);
+            font-size: 1.2rem;
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .restart-btn:hover {
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .home-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
+        }
+
+        .home-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        [dir="rtl"] {
+            text-align: right;
+        }
+
+        [dir="ltr"] {
+            text-align: left;
+        }
+
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .quiz-container {
+                padding: 20px;
+            }
+            
+            .question {
+                font-size: 1.1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-center {
+                order: 3;
+            }
+        }
+        
+        .option.correct {
+            background: linear-gradient(135deg, var(--success-color), #20c997);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, var(--danger-color), #e35d6a);
+            color: white;
+            border-color: var(--danger-color);
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .explanation {
+            background-color: var(--light-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .explanation p {
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .results-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 480px) {
+            .results-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .restart-btn, .home-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1 id="header-title">اختبار JavaScript - أسئلة حول JavaScript</h1>
+                    <p id="header-desc">اختبر معرفتك في JavaScript مع 100+ سؤال حول JavaScript</p>
+                </div>
+                <div class="header-controls">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="ar">العربية</button>
+                        <button class="lang-btn" data-lang="fr">Français</button>
+                    </div>
+                    <div class="theme-switcher" id="theme-switcher">
+                        <span id="theme-icon">🌙</span>
+                        <span id="theme-text">الوضع الليلي</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="quiz-container">
+            <div id="quiz-content">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress-bar"></div>
+                    </div>
+                    <div class="question-counter" id="question-counter">السؤال 1 من 100</div>
+                </div>
+
+                <div class="question" id="question">ما هي الطريقة المستخدمة لإضافة عنصر جديد في نهاية المصفوفة في JavaScript؟</div>
+
+                <div class="options" id="options">
+                    <div class="option" data-index="0">push()</div>
+                    <div class="option" data-index="1">append()</div>
+                    <div class="option" data-index="2">addToEnd()</div>
+                    <div class="option" data-index="3">insertLast()</div>
+                </div>
+                
+                <div class="explanation" id="explanation">
+                    <h4 id="explanation-title">شرح الإجابة:</h4>
+                    <p id="explanation-text"></p>
+                </div>
+                
+                <div class="navigation">
+                    <button id="prev-btn" disabled>السابق</button>
+                    <div class="nav-center">
+                        <button id="exit-btn" class="exit-btn">خروج</button>
+                    </div>
+                    <button id="next-btn">التالي</button>
+                </div>
+            </div>
+
+            <div id="results" class="results-container hidden">
+                <h2 id="results-title">نتيجة الاختبار</h2>
+                <div class="score" id="score">0/100</div>
+                <p class="message" id="results-message">لقد أكملت الاختبار!</p>
+                <p class="congratulations" id="congrats-message">مبروك! لقد اجتزت الاختبار بنجاح!</p>
+                <div class="results-buttons">
+                    <button class="restart-btn" id="restart-btn">إعادة الاختبار</button>
+                    <button class="home-btn" id="home-btn">العودة إلى الرئيسية</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let showImmediateFeedback = true; 
+        let currentTheme = 'light'; 
+        
+       
+        const savedTheme = localStorage.getItem('jsQuizTheme');
+        if (savedTheme) {
+            currentTheme = savedTheme;
+        }
+        
+        const quizData = {
+       
+ar:[ 
+    {
+        "question": "ما هو JavaScript؟",
+        "options": ["لغة برمجة للخادم فقط", "لغة نصية تُستخدم لجعل الصفحات التفاعلية", "لغة تنسيق مثل CSS", "لغة قاعدة بيانات"],
+        "correct": 1,
+        "explanation": "JavaScript هي لغة نصية تُستخدم لتطوير صفحات ويب تفاعلية وتُشغّل على جانب المتصفح (Client-Side)."
+    },
+    {
+        "question": "كيف يمكن تضمين JavaScript داخل صفحة HTML؟",
+        "options": ["<script src='file.js'></scrip>", "<js src='file.js'>", "<link rel='javascript' href='file.js'>", "<javascript>file.js</javascript>"],
+        "correct": 0,
+        "explanation": "يتم تضمين JavaScript باستخدام الوسم <script> مع السمة src للإشارة إلى الملف الخارجي."
+    },
+    {
+        "question": "ما هو نوع المتغير الذي يعرّف باستخدام let؟",
+        "options": ["متغير عام", "متغير محلي داخل دالة", "متغير محلي داخل كتلة", "ثابت"],
+        "correct": 2,
+        "explanation": "let يُستخدم لتحديد متغير ذي نطاق محصور داخل الكتلة (Block Scope)."
+    },
+    {
+        "question": "ما هي نتيجة التعبير التالي: '5' + 3؟",
+        "options": ["8", "53", "خطأ", "undefined"],
+        "correct": 1,
+        "explanation": "عند استخدام + مع نص ورقم، يتم تحويل الرقم إلى نص ويتم التسلسل: '5' + '3' = '53'."
+    },
+    {
+        "question": "ما هي الدالة المستخدمة لتحويل نص إلى عدد صحيح؟",
+        "options": ["Number()", "parseInt()", "parseFloat()", "toString()"],
+        "correct": 1,
+        "explanation": "parseInt() تُستخدم لتحويل نص إلى عدد صحيح."
+    },
+    {
+        "question": "ما هي القيمة المعادة من typeof null؟",
+        "options": ["'null'", "'object'", "'undefined'", "'number'"],
+        "correct": 1,
+        "explanation": "في JavaScript، typeof null يُرجع 'object' (هذا سلوك قديم في اللغة)."
+    },
+    {
+        "question": "ما هي نتيجة: 5 == '5'؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "العامل == يُجري تحويل نوع تلقائي، لذا '5' تُحول إلى 5، والنتيجة true."
+    },
+    {
+        "question": "ما هي نتيجة: 5 === '5'؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 1,
+        "explanation": "العامل === لا يُجري تحويل نوع، لذا 5 (رقم) لا يساوي '5' (نص)، والنتيجة false."
+    },
+    {
+        "question": "ما هي طريقة تعريف دالة في JavaScript؟",
+        "options": ["function myFunc() {}", "def myFunc() {}", "func myFunc() {}", "myFunc = function() {}"],
+        "correct": 0,
+        "explanation": "يتم تعريف الدالة باستخدام الكلمة المفتاحية function متبوعة باسم الدالة وأقواس."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!'false')؟",
+        "options": ["true", "false", "'false'", "undefined"],
+        "correct": 0,
+        "explanation": "السلسلة غير الفارغة 'false' تُعتبر true، والعامل !! يحوّلها إلى boolean: true."
+    },
+    {
+        "question": "ما هي طريقة إضافة عنصر جديد في نهاية مصفوفة؟",
+        "options": [".push()", ".pop()", ".shift()", ".unshift()"],
+        "correct": 0,
+        "explanation": ".push() تُضيف عنصرًا جديدًا في نهاية المصفوفة."
+    },
+    {
+        "question": "ما هي نتيجة: let x = 10; console.log(x++);؟",
+        "options": ["10", "11", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "x++ تُرجع القيمة الأصلية (10) ثم تزيد x، لذا 10 تطبع أولاً."
+    },
+    {
+        "question": "ما هي طريقة تحديد شرط في JavaScript؟",
+        "options": ["if (x > 5) {}", "when (x > 5) {}", "condition (x > 5) {}", "check (x > 5) {}"],
+        "correct": 0,
+        "explanation": "يتم استخدام if لتحديد شرط."
+    },
+    {
+        "question": "ما هو التكرار المناسب لتشغيل كود 5 مرات؟",
+        "options": ["for (let i = 0; i < 5; i++)", "while (i = 5)", "loop (i < 5)", "repeat 5 times"],
+        "correct": 0,
+        "explanation": "for loop هو الأنسب للتكرار بعدد معروف من المرات."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(3 + 2 + '7')؟",
+        "options": ["'327'", "'12'", "'57'", "خطأ"],
+        "correct": 2,
+        "explanation": "يتم تنفيذ 3+2 أولاً (5)، ثم 5 + '7' = '57' بسبب التسلسل."
+    },
+    {
+        "question": "ما هي دالة التأخير (Timer) التي تُنفّذ الكود مرة واحدة بعد فترة؟",
+        "options": ["setTimeout()", "setInterval()", "delay()", "wait()"],
+        "correct": 0,
+        "explanation": "setTimeout() تُنفّذ الكود مرة واحدة بعد تأخير معين بالملي ثانية."
+    },
+    {
+        "question": "كيف يمكن تحويل كائن إلى سلسلة JSON؟",
+        "options": ["JSON.stringify()", "JSON.parse()", "object.toString()", "stringify()"],
+        "correct": 0,
+        "explanation": "JSON.stringify() تحول كائن JavaScript إلى سلسلة JSON."
+    },
+    {
+        "question": "ما هي نتيجة: console.log([] == false)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "المصفوفة الفارغة [] تُحول إلى نص '' ثم إلى boolean false، لذا [] == false هو true."
+    },
+    {
+        "question": "ما هي طريقة إزالة العنصر الأخير من مصفوفة؟",
+        "options": [".pop()", ".shift()", ".splice()", ".remove()"],
+        "correct": 0,
+        "explanation": ".pop() تُزيل العنصر الأخير من المصفوفة وتُعيده."
+    },
+    {
+        "question": "كيف يمكن الوصول إلى العنصر الأول في مصفوفة arr؟",
+        "options": ["arr[0]", "arr[1]", "arr.first", "arr.first()"],
+        "correct": 0,
+        "explanation": "يتم الوصول إلى عناصر المصفوفة باستخدام الفهرس، الأول هو 0."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(typeof function() {})؟",
+        "options": ["'function'", "'object'", "'undefined'", "'array'"],
+        "correct": 0,
+        "explanation": "typeof يُرجع 'function' للدوال."
+    },
+    {
+        "question": "ما هي قيمة x بعد: let x = 5; x += '3'؟",
+        "options": ["'53'", "8", "53", "خطأ"],
+        "correct": 0,
+        "explanation": "x += '3' تُحوّل x إلى نص وتسلسل '5' + '3' = '53'."
+    },
+    {
+        "question": "كيف يمكن تعريف ثابت (constant) في JavaScript؟",
+        "options": ["const x = 5;", "let x = 5;", "var x = 5;", "constant x = 5;"],
+        "correct": 0,
+        "explanation": "const تُستخدم لتعريف ثابت لا يمكن إعادة تعيينه."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(0.1 + 0.2 === 0.3)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 1,
+        "explanation": "بسبب مشاكل الدقة العشرية في JavaScript، 0.1 + 0.2 لا يساوي 0.3 تمامًا."
+    },
+    {
+        "question": "ما هي طريقة إنشاء كائن جديد في JavaScript؟",
+        "options": ["let obj = {};", "let obj = [];", "let obj = new Object();", "كل الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "يمكن إنشاء كائن باستخدام {} أو new Object()."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!0)؟",
+        "options": ["true", "false", "0", "undefined"],
+        "correct": 1,
+        "explanation": "0 هو falsy، و !!0 يحوله إلى boolean: false."
+    },
+    {
+        "question": "ما هي دالة التحقق مما إذا كانت القيمة NaN؟",
+        "options": ["isNaN()", "Number.isNaN()", "كلاهما", "لا شيء"],
+        "correct": 2,
+        "explanation": "isNaN() و Number.isNaN() كلاهما موجودان، لكن Number.isNaN() أكثر دقة."
+    },
+    {
+        "question": "ما هي نتيجة: console.log('5' - 3)؟",
+        "options": ["2", "'53'", "خطأ", "undefined"],
+        "correct": 0,
+        "explanation": "عند استخدام -، يتم تحويل النص '5' إلى رقم 5، ثم 5-3=2."
+    },
+    {
+        "question": "ما هي طريقة إضافة حدث click على عنصر button؟",
+        "options": ["button.addEventListener('click', func);", "button.onclick = func;", "button.click(func);", "الخياران الأول والثاني صحيحان"],
+        "correct": 3,
+        "explanation": "يمكن استخدام addEventListener أو onclick لربط حدث click."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(2 ** 3)؟",
+        "options": ["8", "6", "9", "خطأ"],
+        "correct": 0,
+        "explanation": "** هو عامل الأس، لذا 2 ** 3 = 8."
+    },
+    {
+        "question": "كيف يمكن جعل دالة تُنفّذ بعد تحميل الصفحة؟",
+        "options": ["window.onload", "document.addEventListener('DOMContentLoaded', ...)", "كلاهما", "لا شيء"],
+        "correct": 2,
+        "explanation": "كلا الطريقتين صحيحتان، لكن DOMContentLoaded ينتظر تحميل HTML فقط."
+    },
+    {
+        "question": "ما هي نتيجة: console.log([] + [])؟",
+        "options": ["''", "[]", "[object Object]", "خطأ"],
+        "correct": 0,
+        "explanation": "المصفوفات تُحول إلى نصوص وتسلسل، [] تُحول إلى ''، لذا '' + '' = ''."
+    },
+    {
+        "question": "ما هي طريقة الوصول إلى خاصية name في كائن obj؟",
+        "options": ["obj.name", "obj['name']", "كلاهما", "لا شيء"],
+        "correct": 2,
+        "explanation": "يمكن الوصول إلى الخصائص باستخدام النقطة أو الأقواس."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!'')؟",
+        "options": ["true", "false", "''", "undefined"],
+        "correct": 1,
+        "explanation": "السلسلة الفارغة '' هي falsy، لذا !!'' تُرجع false."
+    },
+    {
+        "question": "ما هي طريقة إنشاء دالة سهم (arrow function)؟",
+        "options": ["() => {}", "function() {}", "arrow function() {}", "=> {}"],
+        "correct": 0,
+        "explanation": "الدالة السهمية تُعرّف باستخدام =>."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!undefined)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 1,
+        "explanation": "undefined هي falsy، لذا !!undefined = false."
+    },
+    {
+        "question": "كيف يمكن نسخ مصفوفة arr؟",
+        "options": ["arr.slice()", "[...arr]", "Array.from(arr)", "كل الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "كل الطرق المذكورة تُنشئ نسخة سطحية (shallow copy) من المصفوفة."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(typeof NaN)؟",
+        "options": ["'number'", "'NaN'", "'undefined'", "'object'"],
+        "correct": 0,
+        "explanation": "NaN هو نوع رقمي (number) في JavaScript."
+    },
+    {
+        "question": "ما هي دالة تحويل نص إلى عدد عشري؟",
+        "options": ["parseFloat()", "parseInt()", "Number()", "كل الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "كل الدوال يمكنها تحويل نص إلى رقم، لكن parseFloat() للحصول على عدد عشري."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(1 < 2 < 3)؟",
+        "options": ["true", "false", "خطأ", "undefined"],
+        "correct": 0,
+        "explanation": "1 < 2 هو true، ثم true < 3 يحول true إلى 1، لذا 1 < 3 هو true."
+    },
+    {
+        "question": "كيف يمكن إزالة عنصر من مصفوفة باستخدام الفهرس؟",
+        "options": ["arr.splice(index, 1);", "arr.remove(index);", "arr.delete(index);", "arr.pop(index);"],
+        "correct": 0,
+        "explanation": ".splice(index, 1) تُزيل عنصرًا من الفهرس المحدد."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('b' + 'a' + + 'a' + 'a')؟",
+        "options": ["'baNaNa'", "'baaa'", "'baNaNa'", "'baNaNa'"],
+        "correct": 2,
+        "explanation": "+'a' يحاول تحويل 'a' إلى رقم فيُصبح NaN، لذا 'b' + 'a' + NaN + 'a' = 'baNaNa'."
+    },
+    {
+        "question": "ما هي نتيجة: console.log([] === [])؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 1,
+        "explanation": "المصفوفات هي كائنات مرجعية، لذا [] و [] يشيران إلى كائنين مختلفين."
+    },
+    {
+        "question": "ما هي طريقة الوصول إلى العنصر الأخير في مصفوفة arr؟",
+        "options": ["arr[arr.length - 1]", "arr.last()", "arr[-1]", "arr.end()"],
+        "correct": 0,
+        "explanation": "يتم الوصول إلى العنصر الأخير باستخدام الفهرس arr.length - 1."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!{})؟",
+        "options": ["true", "false", "{}", "undefined"],
+        "correct": 0,
+        "explanation": "الكائن الفارغ {} هو truthy، لذا !!{} = true."
+    },
+    {
+        "question": "كيف يمكن إنشاء دالة تُنفّذ فورًا (IIFE)؟",
+        "options": ["(function() {})();", "function() {}();", "def(){}();", "لا شيء"],
+        "correct": 0,
+        "explanation": "IIFE تُنشئ بواسطة (function() {})();."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(0 == false)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "0 يُحول إلى false في المقارنة باستخدام ==، لذا 0 == false هو true."
+    },
+    {
+        "question": "ما هي دالة البحث عن عنصر في مصفوفة وإرجاع الفهرس؟",
+        "options": [".indexOf()", ".find()", ".search()", ".locate()"],
+        "correct": 0,
+        "explanation": ".indexOf() تُعيد الفهرس للعنصر المطلوب، أو -1 إذا لم يوجد."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!null)؟",
+        "options": ["true", "false", "null", "undefined"],
+        "correct": 1,
+        "explanation": "null هو falsy، لذا !!null = false."
+    },
+    {
+        "question": "ما هي طريقة تحويل مصفوفة إلى نص مفصول بفواصل؟",
+        "options": [".join()", ".toString()", ".split()", ".concat()"],
+        "correct": 1,
+        "explanation": ".toString() تحول المصفوفة إلى نص مفصول بفواصل."
+    },
+    {
+        "question": "ما هي نتيجة: console.log('5' * 2)؟",
+        "options": ["10", "'52'", "خطأ", "undefined"],
+        "correct": 0,
+        "explanation": "عند استخدام *، يتم تحويل النص '5' إلى رقم 5، ثم 5 * 2 = 10."
+    },
+    {
+        "question": "ما هي طريقة إضافة عنصر في بداية مصفوفة؟",
+        "options": [".unshift()", ".push()", ".shift()", ".prepend()"],
+        "correct": 0,
+        "explanation": ".unshift() تُضيف عنصرًا في بداية المصفوفة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(typeof [])؟",
+        "options": ["'object'", "'array'", "'undefined'", "'list'"],
+        "correct": 0,
+        "explanation": "typeof [] يُرجع 'object' لأن المصفوفات هي نوع فرعي من الكائنات."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!' ')؟",
+        "options": ["true", "false", "' '", "undefined"],
+        "correct": 0,
+        "explanation": "السلسلة التي تحتوي على مسافات فقط هي truthy، لذا !!' ' = true."
+    },
+    {
+        "question": "ما هي طريقة إنشاء رقم عشوائي بين 0 و1؟",
+        "options": ["Math.random()", "random()", "Math.rand()", "randomNumber()"],
+        "correct": 0,
+        "explanation": "Math.random() تُرجع رقمًا عشوائيًا بين 0 (شامل) و 1 (غير شامل)."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(2 + true)؟",
+        "options": ["3", "2", "true", "خطأ"],
+        "correct": 0,
+        "explanation": "true تُحول إلى 1 في العمليات الحسابية، لذا 2 + 1 = 3."
+    },
+    {
+        "question": "ما هي طريقة تقريب رقم إلى أقرب عدد صحيح؟",
+        "options": ["Math.round()", "Math.floor()", "Math.ceil()", "كل الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "كل الدوال المذكورة تُستخدم للتقريب بطرق مختلفة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!Infinity)؟",
+        "options": ["true", "false", "Infinity", "undefined"],
+        "correct": 0,
+        "explanation": "Infinity هو truthy، لذا !!Infinity = true."
+    },
+    {
+        "question": "ما هي نتيجة: console.log('5' - '2')؟",
+        "options": ["3", "'3'", "خطأ", "undefined"],
+        "correct": 0,
+        "explanation": "عند استخدام -، يتم تحويل النصوص إلى أرقام، لذا 5 - 2 = 3."
+    },
+    {
+        "question": "كيف يمكن تحويل نص إلى مصفوفة من الحروف؟",
+        "options": ["str.split('')", "str.toArray()", "str.chars()", "Array.from(str)"],
+        "correct": 3,
+        "explanation": "Array.from(str) يحول السلسلة إلى مصفوفة من الحروف."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!new Boolean(false))؟",
+        "options": ["true", "false", "Boolean", "خطأ"],
+        "correct": 0,
+        "explanation": "new Boolean(false) يُنشئ كائن Boolean وهو truthy، لذا النتيجة true."
+    },
+    {
+        "question": "ما هي طريقة تحديد طول مصفوفة arr؟",
+        "options": ["arr.length", "arr.size", "arr.count", "arr.length()"],
+        "correct": 0,
+        "explanation": ".length هي خاصية تُعيد عدد العناصر في المصفوفة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!Boolean(false))؟",
+        "options": ["true", "false", "Boolean", "undefined"],
+        "correct": 1,
+        "explanation": "Boolean(false) تُرجع القيمة false، لذا !!false = false."
+    },
+    {
+        "question": "ما هي نتيجة: console.log('5' + null)؟",
+        "options": ["'5null'", "5", "null", "خطأ"],
+        "correct": 0,
+        "explanation": "null تُحول إلى نص 'null'، ثم تسلسل مع '5' لتصبح '5null'."
+    },
+    {
+        "question": "كيف يمكن تحديد ما إذا كانت سلسلة تحتوي على كلمة معينة؟",
+        "options": [".includes()", ".contains()", ".indexOf()", "الخياران الأول والثالث صحيحان"],
+        "correct": 3,
+        "explanation": "يمكن استخدام .includes() أو .indexOf() للبحث في سلسلة."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!'0')؟",
+        "options": ["true", "false", "'0'", "undefined"],
+        "correct": 0,
+        "explanation": "السلسلة '0' غير الفارغة هي truthy، لذا !!'0' = true."
+    },
+    {
+        "question": "ما هي طريقة تحويل نص إلى أحرف كبيرة؟",
+        "options": [".toUpperCase()", ".toUpper()", ".uppercase()", ".capitalize()"],
+        "correct": 0,
+        "explanation": ".toUpperCase() تحول جميع الأحرف إلى كبيرة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!0n)؟",
+        "options": ["true", "false", "0n", "undefined"],
+        "correct": 1,
+        "explanation": "0n (BigInt) هو falsy، لذا !!0n = false."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(undefined == null)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "undefined == null هو true بسبب القواعد الخاصة في JavaScript."
+    },
+    {
+        "question": "كيف يمكن إنشاء تاريخ (Date) للوقت الحالي؟",
+        "options": ["new Date()", "Date.now()", "new Date().now()", "Date.current()"],
+        "correct": 0,
+        "explanation": "new Date() يُرجع كائن Date يمثل الوقت الحالي."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!Symbol())؟",
+        "options": ["true", "false", "Symbol", "undefined"],
+        "correct": 0,
+        "explanation": "القيمة الرمزية (Symbol) هي truthy، لذا !!Symbol() = true."
+    },
+    {
+        "question": "ما هي طريقة إزالة المسافات من بداية ونهاية سلسلة؟",
+        "options": [".trim()", ".strip()", ".clean()", ".removeSpaces()"],
+        "correct": 0,
+        "explanation": ".trim() تزيل المسافات البيضاء من بداية ونهاية السلسلة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!document.all)؟",
+        "options": ["true", "false", "document", "undefined"],
+        "correct": 1,
+        "explanation": "document.all هو falsy في المتصفحات الحديثة، لذا النتيجة false."
+    },
+    {
+        "question": "ما هي نتيجة: console.log([] == ![])؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "![] تُرجع false، ثم [] == false هو true كما سبق."
+    },
+    {
+        "question": "كيف يمكن تكرار خصائص كائن obj؟",
+        "options": ["for (let key in obj)", "for (let key of obj)", "obj.forEach()", "obj.keys()"],
+        "correct": 0,
+        "explanation": "for...in تُستخدم للتكرار خلال الخصائص القابلة للعد (enumerable) للكائن."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!-1)؟",
+        "options": ["true", "false", "-1", "undefined"],
+        "correct": 0,
+        "explanation": "جميع الأرقام ما عدا 0 هي truthy، لذا !!-1 = true."
+    },
+    {
+        "question": "ما هي طريقة دمج مصفوفتين؟",
+        "options": [".concat()", "arr1 + arr2", "[...arr1, ...arr2]", "الخياران الأول والثالث صحيحان"],
+        "correct": 3,
+        "explanation": "يمكن استخدام .concat() أو spread operator [...] لدمج مصفوفات."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!{}.toString)؟",
+        "options": ["true", "false", "[object Object]", "undefined"],
+        "correct": 0,
+        "explanation": "{}.toString هي دالة (truthy)، لذا النتيجة true."
+    },
+    {
+        "question": "ما هي نتيجة: console.log('' == false)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "السلسلة الفارغة '' تُحول إلى false، لذا '' == false هو true."
+    },
+    {
+        "question": "كيف يمكن تحويل كائن إلى مصفوفة من القيم؟",
+        "options": ["Object.values(obj)", "obj.values()", "Object.keys(obj).map(key => obj[key])", "الخياران الأول والثالث صحيحان"],
+        "correct": 3,
+        "explanation": "Object.values() أو map على Object.keys() يمكنهما إرجاع قيم الكائن كمصفوفة."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!new Date())؟",
+        "options": ["true", "false", "Date", "undefined"],
+        "correct": 0,
+        "explanation": "كائن Date هو truthy، لذا !!new Date() = true."
+    },
+    {
+        "question": "ما هي طريقة إنشاء تعبير منتظم (regex)؟",
+        "options": ["/pattern/", "new RegExp('pattern')", "كلاهما", "لا شيء"],
+        "correct": 2,
+        "explanation": "يمكن إنشاء regex باستخدام // أو new RegExp()."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!Math.PI)؟",
+        "options": ["true", "false", "3.14", "undefined"],
+        "correct": 0,
+        "explanation": "Math.PI هو رقم (truthy)، لذا !!Math.PI = true."
+    },
+    {
+        "question": "ما هي نتيجة: console.log([] == 0)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "المصفوفة الفارغة [] تُحول إلى '' ثم إلى 0، لذا [] == 0 هو true."
+    },
+    {
+        "question": "كيف يمكن إيقاف تنفيذ setTimeout؟",
+        "options": ["clearTimeout(timerId)", "stopTimeout(timerId)", "cancelTimeout(timerId)", "timerId.stop()"],
+        "correct": 0,
+        "explanation": "clearTimeout() تُلغي تنفيذ setTimeout باستخدام المعرف."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!'false' == false)؟",
+        "options": ["true", "false", "'false'", "خطأ"],
+        "correct": 1,
+        "explanation": "!!'false' هو true، ثم true == false هو false."
+    },
+    {
+        "question": "ما هي طريقة تحويل مصفوفة إلى كائن؟",
+        "options": ["Object.fromEntries(arr)", "arr.toObject()", "Object.assign({}, arr)", "الخياران الأول والثالث صحيحان"],
+        "correct": 3,
+        "explanation": "يمكن استخدام Object.fromEntries() أو Object.assign() لتحويل مصفوفة إلى كائن."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!window)؟",
+        "options": ["true", "false", "window", "undefined"],
+        "correct": 0,
+        "explanation": "window هو كائن (truthy) في متصفح، لذا !!window = true."
+    },
+    {
+        "question": "ما هي نتيجة: console.log([1, 2] + [3, 4])؟",
+        "options": ["'1,23,4'", "[1,2,3,4]", "[1,23,4]", "خطأ"],
+        "correct": 0,
+        "explanation": "المصفوفات تُحول إلى نصوص وتسلسل: '1,2' + '3,4' = '1,23,4'."
+    },
+    {
+        "question": "كيف يمكن تحويل سلسلة JSON إلى كائن؟",
+        "options": ["JSON.parse()", "JSON.decode()", "JSON.toObject()", "parseJSON()"],
+        "correct": 0,
+        "explanation": "JSON.parse() تحول سلسلة JSON إلى كائن JavaScript."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!Array.isArray([]))؟",
+        "options": ["true", "false", "Array", "undefined"],
+        "correct": 0,
+        "explanation": "Array.isArray([]) تُرجع true، لذا !!true = true."
+    },
+    {
+        "question": "ما هي طريقة إزالة خصائص من كائن؟",
+        "options": ["delete obj.prop", "obj.remove('prop')", "obj.prop = undefined", "الخياران الأول والثالث صحيحان"],
+        "correct": 3,
+        "explanation": "يمكن استخدام delete أو تعيين القيمة undefined، لكن delete يزيل الخاصية تمامًا."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!typeof undefined)؟",
+        "options": ["true", "false", "'undefined'", "undefined"],
+        "correct": 0,
+        "explanation": "typeof undefined يُرجع 'undefined' (سلسلة truthy)، لذا !!'undefined' = true."
+    },
+    {
+        "question": "ما هي نتيجة: console.log([] == '')؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "[] تُحول إلى ''، لذا '' == '' هو true."
+    },
+    {
+        "question": "كيف يمكن تحويل رقم إلى سلسلة؟",
+        "options": ["num.toString()", "String(num)", "num + ''", "كل الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "كل الطرق المذكورة تحول رقمًا إلى سلسلة."
+    },
+    {
+        "question": "ما هي نتيجة: console.log(!!Object.keys({}).length)؟",
+        "options": ["true", "false", "0", "undefined"],
+        "correct": 1,
+        "explanation": "Object.keys({}) تُرجع [] (طولها 0)، و !!0 = false."
+    },
+    {
+        "question": "ما هي طريقة إنشاء Promise؟",
+        "options": ["new Promise((resolve, reject) => {})", "Promise.create()", "new Promise()", "Promise.new()"],
+        "correct": 0,
+        "explanation": "يتم إنشاء Promise باستخدام new Promise مع دالة تحتوي على resolve و reject."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!Promise.resolve())؟",
+        "options": ["true", "false", "Promise", "undefined"],
+        "correct": 0,
+        "explanation": "Promise.resolve() يُرجع promise (truthy)، لذا النتيجة true."
+    },
+    
+    {
+        "question": "ما هو الناتج من: console.log(typeof typeof 42)؟",
+        "options": ["'number'", "'string'", "'undefined'", "'object'"],
+        "correct": 1,
+        "explanation": "typeof 42 يُرجع 'number'، ثم typeof 'number' يُرجع 'string'، لأن typeof دائماً يُرجع سلسلة نصية."
+    },
+    {
+        "question": "كيف يمكنك اكتشاف ما إذا كانت المتصفح يدعم خاصية معينة في JavaScript؟",
+        "options": ["if (typeof feature !== 'undefined')", "if (window.feature)", "if ('feature' in window)", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "يمكن استخدام أي من هذه الطرق للتحقق من دعم خاصية ما في المتصفح."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(3 > 2 > 1)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 1,
+        "explanation": "3 > 2 يُرجع true، ثم true > 1 يحول true إلى 1، فتصبح 1 > 1 وهي false."
+    },
+    {
+        "question": "ما هي طريقة إعادة تحميل الصفحة الحالية باستخدام JavaScript؟",
+        "options": ["location.reload()", "window.reload()", "document.reload()", "refresh()"],
+        "correct": 0,
+        "explanation": "location.reload() تُعيد تحميل الصفحة الحالية."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(+'Hello')؟",
+        "options": ["NaN", "0", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "المحاولة لتحويل 'Hello' إلى رقم تُرجع NaN (Not a Number)."
+    },
+    {
+        "question": "كيف يمكنك منع السلوك الافتراضي لحدث ما (مثل منع إرسال نموذج)؟",
+        "options": ["event.preventDefault()", "event.stop()", "event.cancel()", "event.block()"],
+        "correct": 0,
+        "explanation": "event.preventDefault() تمنع السلوك الافتراضي للحدث."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2] == '1,2')؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "المصفوفة [1,2] تتحول إلى السلسلة '1,2'، لذا '1,2' == '1,2' هي true."
+    },
+    {
+        "question": "ما هي طريقة إيقاف انتشار الحدث (event bubbling)؟",
+        "options": ["event.stopPropagation()", "event.stop()", "event.cancelBubble()", "الخياران الأول والثالث صحيحان"],
+        "correct": 3,
+        "explanation": "يمكن استخدام event.stopPropagation() أو event.cancelBubble = true لإيقاف انتشار الحدث."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Number.MAX_SAFE_INTEGER)؟",
+        "options": ["9007199254740991", "Infinity", "Number.MAX_VALUE", "خطأ"],
+        "correct": 0,
+        "explanation": "Number.MAX_SAFE_INTEGER هي أكبر عدد صحيح آمن في JavaScript وتساوي 9007199254740991."
+    },
+    {
+        "question": "كيف يمكنك تحويل HTMLCollection إلى مصفوفة؟",
+        "options": ["Array.from(htmlCollection)", "[...htmlCollection]", "Array.prototype.slice.call(htmlCollection)", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق يمكنها تحويل HTMLCollection إلى مصفوفة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(!!new Boolean(false))؟",
+        "options": ["true", "false", "new Boolean(false)", "undefined"],
+        "correct": 0,
+        "explanation": "new Boolean(false) يُنشئ كائن Boolean وهو truthy، حتى لو كانت قيمته false."
+    },
+    {
+        "question": "كيف يمكنك إنشاء عنصر div جديد وإضافته إلى body؟",
+        "options": ["let div = document.createElement('div'); document.body.appendChild(div);", "document.body.add(new Div())", "new Element('div').appendTo(body)", "document.create('div').appendTo(body)"],
+        "correct": 0,
+        "explanation": "يتم إنشاء عنصر جديد باستخدام createElement ثم إضافته باستخدام appendChild."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(0 || 'Hello')؟",
+        "options": ["0", "'Hello'", "false", "undefined"],
+        "correct": 1,
+        "explanation": "العامل || يُرجع أول قيمة truthy، 0 هي falsy، لذا يُرجع 'Hello'."
+    },
+    {
+        "question": "ما هي طريقة إزالة عنصر من DOM؟",
+        "options": ["element.remove()", "element.parentNode.removeChild(element)", "document.remove(element)", "الخياران الأول والثاني صحيحان"],
+        "correct": 3,
+        "explanation": "يمكن استخدام element.remove() أو removeChild لإزالة عنصر من DOM."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('Hello' && 42)؟",
+        "options": ["'Hello'", "42", "true", "false"],
+        "correct": 1,
+        "explanation": "العامل && يُرجع آخر قيمة إذا كانت جميع القيم truthy، لذا يُرجع 42."
+    },
+    {
+        "question": "كيف يمكنك التحقق مما إذا كان المتغير دالة؟",
+        "options": ["typeof variable === 'function'", "variable instanceof Function", "Object.prototype.toString.call(variable) === '[object Function]'", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق صالحة للتحقق مما إذا كان المتغير دالة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([10, 20, 30].map(x => x * 2))؟",
+        "options": ["[20, 40, 60]", "[10, 20, 30, 10, 20, 30]", "[2, 2, 2]", "خطأ"],
+        "correct": 0,
+        "explanation": "map تُنشئ مصفوفة جديدة بنتائج استدعاء الدالة على كل عنصر، لذا 10*2=20، 20*2=40، 30*2=60."
+    },
+    {
+        "question": "ما هي طريقة إعادة توجيه المستخدم إلى صفحة أخرى؟",
+        "options": ["window.location.href = 'url'", "window.location.assign('url')", "window.location.replace('url')", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق يمكنها إعادة توجيه المستخدم إلى صفحة أخرى."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].filter(x => x > 1))؟",
+        "options": ["[2, 3]", "[1]", "[1, 2, 3]", "[]"],
+        "correct": 0,
+        "explanation": "filter تُرجع مصفوفة جديدة بالعناصر التي تجتاز الاختبار (x > 1)، لذا 2 و 3."
+    },
+    {
+        "question": "كيف يمكنك إضافة فئة CSS لعنصر؟",
+        "options": ["element.classList.add('className')", "element.className += ' className'", "element.addClass('className')", "الخياران الأول والثاني صحيحان"],
+        "correct": 3,
+        "explanation": "يمكن استخدام classList.add() أو إضافة إلى className."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2].concat([3, 4]))؟",
+        "options": ["[1, 2, 3, 4]", "[1, 2]", "[3, 4]", "[[1, 2], [3, 4]]"],
+        "correct": 0,
+        "explanation": "concat تُرجع مصفوفة جديدة تحتوي على العناصر من المصفوفات الأصلية."
+    },
+    {
+        "question": "ما هي طريقة الحصول على النص داخل عنصر؟",
+        "options": ["element.textContent", "element.innerText", "element.innerHTML", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الخصائص يمكنها الحصول على محتوى نصي للعنصر، لكن باختلافات طفيفة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].reduce((a, b) => a + b))؟",
+        "options": ["6", "[1, 2, 3]", "123", "خطأ"],
+        "correct": 0,
+        "explanation": "reduce تُطبق دالة على العناصر لتصغيرها إلى قيمة واحدة: 1+2+3=6."
+    },
+    {
+        "question": "كيف يمكنك التحقق مما إذا كانت المصفوفة تحتوي على عنصر معين؟",
+        "options": ["array.includes(element)", "array.indexOf(element) !== -1", "array.contains(element)", "الخياران الأول والثاني صحيحان"],
+        "correct": 3,
+        "explanation": "يمكن استخدام includes() أو التحقق من indexOf() !== -1."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(String.raw`Hello\nWorld`)؟",
+        "options": ["'Hello\\nWorld'", "'Hello World'", "'Hello\nWorld'", "خطأ"],
+        "correct": 2,
+        "explanation": "String.raw تُرجع السلسلة النصية كما هي دون تفسير محارف الهروب، لذا \\n تبقى كما هي."
+    },
+    {
+        "question": "ما هي طريقة إنشاء نسخة عميقة (deep copy) من كائن؟",
+        "options": ["JSON.parse(JSON.stringify(obj))", "structuredClone(obj)", "_.cloneDeep(obj) (lodash)", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق يمكنها إنشاء نسخة عميقة، لكن لكل منها قيود مختلفة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Array.isArray(new Array()))؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "new Array() يُنشئ مصفوفة فارغة، و Array.isArray() تُرجع true للمصفوفات."
+    },
+    {
+        "question": "كيف يمكنك جعل دالة تُنفّذ فقط بعد فترة زمنية وتتكرر؟",
+        "options": ["setInterval(function, delay)", "setTimeout(function, delay)", "repeat(function, delay)", "interval(function, delay)"],
+        "correct": 0,
+        "explanation": "setInterval تُنفّذ الدالة بشكل متكرر كل فترة زمنية محددة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Number.isInteger(5.0))؟",
+        "options": ["true", "false", "5", "undefined"],
+        "correct": 0,
+        "explanation": "5.0 يُعتبر عددًا صحيحًا في JavaScript، لذا Number.isInteger(5.0) تُرجع true."
+    },
+    {
+        "question": "ما هي طريقة جعل كود JavaScript ينتظر فترة قبل المتابعة؟",
+        "options": ["await new Promise(resolve => setTimeout(resolve, ms))", "sleep(ms)", "wait(ms)", "delay(ms)"],
+        "correct": 0,
+        "explanation": "يمكن استخدام async/await مع Promise و setTimeout لإنشاء تأخير."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([].constructor === Array)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "constructor للمصفوفة الفارغة هو Array، لذا المقارنة تُرجع true."
+    },
+    {
+        "question": "كيف يمكنك تحويل التاريخ إلى سلسلة نصية قابلة للقراءة؟",
+        "options": ["date.toLocaleString()", "date.toString()", "String(date)", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق تحول التاريخ إلى سلسلة نصية، لكن toLocaleString() يعطي تنسيق محلي."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Math.floor(Math.random() * 10))؟",
+        "options": ["عدد صحيح بين 0 و 9", "عدد صحيح بين 1 و 10", "عدد عشري بين 0 و 10", "خطأ"],
+        "correct": 0,
+        "explanation": "Math.random() تُرجع رقم بين 0 و1، ضرب 10 يعطي بين 0 و10، و floor تُقرب لأسفل لتعطي 0-9."
+    },
+    {
+        "question": "ما هي طريقة منع تنفيذ كود JavaScript في وضعية strict mode؟",
+        "options": ["لا يمكن منعه", "use no-strict;", "'no-strict-mode';", "لا يوجد طريقة"],
+        "correct": 3,
+        "explanation": "لا توجد طريقة لتعطيل strict mode بمجرد تفعيله في النطاق."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(2 + + '2')؟",
+        "options": ["4", "'22'", "22", "خطأ"],
+        "correct": 0,
+        "explanation": "+'2' يحول '2' إلى الرقم 2، ثم 2 + 2 = 4."
+    },
+    {
+        "question": "كيف يمكنك إرسال طلب HTTP GET باستخدام fetch؟",
+        "options": ["fetch('url').then(response => response.json())", "fetch.get('url')", "HTTP.get('url')", "request('url')"],
+        "correct": 0,
+        "explanation": "fetch() تُرجع Promise، ويمكن استخدام .json() لتحويل الاستجابة إلى JSON."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(parseInt('101', 2))؟",
+        "options": ["5", "101", "2", "خطأ"],
+        "correct": 0,
+        "explanation": "parseInt مع الأساس 2 تحول الرقم الثنائي '101' إلى عشري: 1*4 + 0*2 + 1*1 = 5."
+    },
+    {
+        "question": "ما هي طريقة إيقاف setInterval؟",
+        "options": ["clearInterval(intervalId)", "stopInterval(intervalId)", "intervalId.stop()", "cancelInterval(intervalId)"],
+        "correct": 0,
+        "explanation": "clearInterval() تُوقف تنفيذ setInterval باستخدام المعرف."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].slice(1, 2))؟",
+        "options": ["[2]", "[1, 2]", "[2, 3]", "[]"],
+        "correct": 0,
+        "explanation": "slice(1, 2) تُرجع عناصر من الفهرس 1 إلى 2 (غير شامل 2)، لذا فقط العنصر في الفهرس 1 وهو 2."
+    },
+    {
+        "question": "كيف يمكنك التحقق مما إذا كان المتغير undefined؟",
+        "options": ["typeof variable === 'undefined'", "variable === undefined", "variable == null", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق صالحة للتحقق من undefined، لكن typeof هو الأكثر أمانًا."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('Hello'.repeat(3))؟",
+        "options": ["'HelloHelloHello'", "'Hello Hello Hello'", "'Hello3'", "خطأ"],
+        "correct": 0,
+        "explanation": "repeat() تُكرر السلسلة النصية عدد المرات المحددة."
+    },
+    {
+        "question": "ما هي طريقة تحويل كائن إلى قائمة من أزواج [key, value]؟",
+        "options": ["Object.entries(obj)", "obj.entries()", "Object.toPairs(obj)", "entries(obj)"],
+        "correct": 0,
+        "explanation": "Object.entries() تُرجع مصفوفة من أزواج [key, value] للكائن."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Number('') === 0)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "Number('') تُرجع 0، لذا 0 === 0 هو true."
+    },
+    {
+        "question": "كيف يمكنك إضافة حدث يستمع مرة واحدة فقط؟",
+        "options": ["element.addEventListener('click', handler, {once: true})", "element.once('click', handler)", "element.addOnceListener('click', handler)", "لا توجد طريقة"],
+        "correct": 0,
+        "explanation": "addEventListener مع الخيار {once: true} يجعل المستمع يُنفّذ مرة واحدة فقط."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].find(x => x > 1))؟",
+        "options": ["2", "[2, 3]", "true", "undefined"],
+        "correct": 0,
+        "explanation": "find() تُرجع أول عنصر يحقق الشرط (x > 1)، وهو 2."
+    },
+    {
+        "question": "ما هي طريقة جعل دالة تُنفّذ في سياق كائن مختلف؟",
+        "options": ["function.call(context, args)", "function.apply(context, args)", "function.bind(context)", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "call و apply و bind جميعها يمكنها تغيير سياق this للدالة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].every(x => x > 0))؟",
+        "options": ["true", "false", "[1, 2, 3]", "[]"],
+        "correct": 0,
+        "explanation": "every() تُرجع true إذا كانت جميع العناصر تحقق الشرط (x > 0)، وهذا صحيح."
+    },
+    {
+        "question": "كيف يمكنك منع تغيير كائن؟",
+        "options": ["Object.freeze(obj)", "Object.seal(obj)", "Object.preventExtensions(obj)", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق تمنع التغييرات لكن بدرجات متفاوتة من الصرامة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('Hello'.charAt(1))؟",
+        "options": ["'e'", "'H'", "'l'", "خطأ"],
+        "correct": 0,
+        "explanation": "charAt(1) تُرجع الحرف في الفهرس 1 (يبدأ العد من 0)، لذا 'e'."
+    },
+    {
+        "question": "ما هي طريقة إنشاء رمز فريد (unique symbol)؟",
+        "options": ["Symbol()", "Symbol('description')", "new Symbol()", "الخياران الأول والثاني صحيحان"],
+        "correct": 3,
+        "explanation": "Symbol() أو Symbol('description') يُنشئ رمزًا فريدًا."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(2 in [1, 2, 3])؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 1,
+        "explanation": "in تتحقق من وجود الخاصية (الفهرس) في الكائن، والمصفوفة لها خصائص 0،1،2، لذا 2 موجود ولكن 2 ليس قيمة."
+    },
+    {
+        "question": "كيف يمكنك تحويل سلسلة نصية إلى كود JavaScript وتنفيذه؟",
+        "options": ["eval('code')", "Function('code')()", "new Function('code')()", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "كل هذه الطرق يمكنها تنفيذ كود من سلسلة نصية، لكن eval هو الأخطر."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([].push(1, 2, 3))؟",
+        "options": ["3", "[1, 2, 3]", "1", "خطأ"],
+        "correct": 0,
+        "explanation": "push() تُرجع الطول الجديد للمصفوفة، بعد إضافة 3 عناصر إلى مصفوفة فارغة، يصبح الطول 3."
+    },
+    {
+        "question": "ما هي طريقة الحصول على اسم المتصفح الحالي؟",
+        "options": ["navigator.userAgent", "window.browser", "document.browser", "لا توجد طريقة مباشرة"],
+        "correct": 3,
+        "explanation": "لا توجد خاصية مباشرة، ولكن يمكن التحليل من navigator.userAgent."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('Hello'.indexOf('l'))؟",
+        "options": ["2", "3", "1", "-1"],
+        "correct": 0,
+        "explanation": "indexOf() تُرجع أول ظهور للحرف 'l'، وهو في الفهرس 2 (H=0, e=1, l=2)."
+    },
+    {
+        "question": "كيف يمكنك جعل الدالة تقبل عدد متغير من الوسائط؟",
+        "options": ["function f(...args) {}", "function f() { let args = arguments; }", "استخدام arguments object", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "يمكن استخدام rest parameters ...args أو arguments object."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Array(3).fill(0))؟",
+        "options": ["[0, 0, 0]", "[3]", "[[0], [0], [0]]", "خطأ"],
+        "correct": 0,
+        "explanation": "Array(3) تُنشئ مصفوفة بطول 3، و fill(0) تملأها بالأصفار."
+    },
+    {
+        "question": "ما هي طريقة إزالة الفراغات من بداية سلسلة نصية فقط؟",
+        "options": ["str.trimStart()", "str.trimLeft()", "str.ltrim()", "الخياران الأول والثاني صحيحان"],
+        "correct": 3,
+        "explanation": "trimStart() و trimLeft() (مرادف) يزيلان الفراغات من البداية فقط."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].reverse())؟",
+        "options": ["[3, 2, 1]", "[1, 2, 3]", "[3]", "خطأ"],
+        "correct": 0,
+        "explanation": "reverse() تعكس ترتيب عناصر المصفوفة في مكانها (in-place)."
+    },
+    {
+        "question": "كيف يمكنك إنشاء كائن مع prototype محدد؟",
+        "options": ["Object.create(proto)", "new Object(proto)", "{ __proto__: proto }", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق يمكنها إنشاء كائن مع prototype محدد."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(0 === -0)؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "في JavaScript، 0 و -0 متساويان باستخدام ===."
+    },
+    {
+        "question": "ما هي طريقة الحصول على الوقت الحالي بوحدة الميلي ثانية منذ epoch؟",
+        "options": ["Date.now()", "new Date().getTime()", "performance.now()", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق تُرجع الوقت الحالي بالميلي ثانية، لكن performance.now() أكثر دقة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('Hello'.substring(1, 4))؟",
+        "options": ["'ell'", "'Hel'", "'ello'", "'lo'"],
+        "correct": 0,
+        "explanation": "substring(1, 4) تُرجع الحروف من الفهرس 1 إلى 4 (غير شامل 4)، 'ell'."
+    },
+    {
+        "question": "كيف يمكنك إضافة خصائص متعددة لكائن مرة واحدة؟",
+        "options": ["Object.assign(obj, {prop1: val1, prop2: val2})", "Object.extend(obj, {prop1: val1})", "obj.{prop1: val1, prop2: val2}", "لا توجد طريقة"],
+        "correct": 0,
+        "explanation": "Object.assign() يمكنه إضافة أو تعديل خصائص متعددة لكائن."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].join('-'))؟",
+        "options": ["'1-2-3'", "'123'", "[1-2-3]", "خطأ"],
+        "correct": 0,
+        "explanation": "join('-') تجمع عناصر المصفوفة بسلسلة نصية مفصولة بـ '-'."
+    },
+    {
+        "question": "ما هي طريقة تحويل عدد إلى سلسلة نصية بأساس محدد؟",
+        "options": ["number.toString(base)", "String(number, base)", "number.toBase(base)", "convert(number, base)"],
+        "correct": 0,
+        "explanation": "toString(base) تحول العدد إلى سلسلة نصية بالأساس المحدد (2، 8، 10، 16)."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Math.max(...[1, 2, 3]))؟",
+        "options": ["3", "1", "NaN", "خطأ"],
+        "correct": 0,
+        "explanation": "Math.max() تأخذ أرقامًا كوسائط منفصلة، و spread operator ... يحول المصفوفة إلى وسائط منفصلة."
+    },
+    {
+        "question": "كيف يمكنك التحقق مما إذا كان الكائن فارغًا (بدون خصائص)؟",
+        "options": ["Object.keys(obj).length === 0", "JSON.stringify(obj) === '{}'", "Object.getOwnPropertyNames(obj).length === 0", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق يمكنها التحقق مما إذا كان الكائن فارغًا من الخصائص القابلة للعد."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('Hello'.endsWith('lo'))؟",
+        "options": ["true", "false", "'lo'", "undefined"],
+        "correct": 0,
+        "explanation": "endsWith('lo') تُرجع true لأن 'Hello' تنتهي بـ 'lo'."
+    },
+    {
+        "question": "ما هي طريقة إنشاء دالة توليد (generator function)؟",
+        "options": ["function* generator() {}", "function generator*() {}", "generator function() {}", "*function generator() {}"],
+        "correct": 0,
+        "explanation": "يتم إنشاء دالة توليد باستخدام function*."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].some(x => x > 2))؟",
+        "options": ["true", "false", "[3]", "[]"],
+        "correct": 0,
+        "explanation": "some() تُرجع true إذا كان على الأقل عنصر واحد يحقق الشرط (x > 2)، والعنصر 3 يحققه."
+    },
+    {
+        "question": "كيف يمكنك تحويل NodeList إلى مصفوفة؟",
+        "options": ["Array.from(nodeList)", "[...nodeList]", "Array.prototype.slice.call(nodeList)", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق يمكنها تحويل NodeList إلى مصفوفة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Number.isNaN('Hello'))؟",
+        "options": ["false", "true", "'Hello'", "خطأ"],
+        "correct": 0,
+        "explanation": "Number.isNaN() تُرجع true فقط للقيمة NaN، و 'Hello' ليست NaN."
+    },
+    {
+        "question": "ما هي طريقة تنفيذ كود بعد أن يصبح DOM جاهزًا؟",
+        "options": ["document.addEventListener('DOMContentLoaded', handler)", "window.onload = handler", "$(document).ready(handler) (jQuery)", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق تنفّذ الكود بعد تحميل DOM."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].shift())؟",
+        "options": ["1", "[2, 3]", "[1, 2]", "3"],
+        "correct": 0,
+        "explanation": "shift() تزيل أول عنصر من المصفوفة وتُعيده، وهو 1."
+    },
+    {
+        "question": "كيف يمكنك إنشاء عنصر نائب (placeholder) للدالة؟",
+        "options": ["function f() {}", "const f = () => {}", "function f() { /* empty */ }", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق تنشئ دالة فارغة يمكن استخدامها كنائب."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('Hello'.padStart(10, '*'))؟",
+        "options": ["'*****Hello'", "'Hello*****'", "'*Hello'", "'Hello*'"],
+        "correct": 0,
+        "explanation": "padStart(10, '*') تجعل السلسلة طولها 10 بإضافة '*' في البداية."
+    },
+    {
+        "question": "ما هي طريقة إزالة خاصية من كائن دون تغيير الكائن الأصلي؟",
+        "options": ["const {prop, ...rest} = obj; return rest;", "delete obj.prop", "obj.prop = undefined", "لا توجد طريقة"],
+        "correct": 0,
+        "explanation": "يمكن استخدام destructuring مع rest operator لإنشاء كائن جديد بدون الخاصية."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].flatMap(x => [x, x*2]))؟",
+        "options": ["[1, 2, 2, 4, 3, 6]", "[1, 2, 3, 2, 4, 6]", "[[1, 2], [2, 4], [3, 6]]", "خطأ"],
+        "correct": 0,
+        "explanation": "flatMap() تُطبق الدالة ثم تسطح النتيجة مستوى واحد، [1,2] ثم [2,4] ثم [3,6] تصبح [1,2,2,4,3,6]."
+    },
+    {
+        "question": "كيف يمكنك جعل الخاصية للقراءة فقط في كائن؟",
+        "options": ["Object.defineProperty(obj, 'prop', {writable: false})", "obj.prop.readOnly = true", "Object.freeze(obj.prop)", "makeReadOnly(obj, 'prop')"],
+        "correct": 0,
+        "explanation": "Object.defineProperty() مع writable: false تجعل الخاصية للقراءة فقط."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('Hello'.split(''))؟",
+        "options": ["['H', 'e', 'l', 'l', 'o']", "['Hello']", "'H,e,l,l,o'", "خطأ"],
+        "correct": 0,
+        "explanation": "split('') تُقسم السلسلة إلى مصفوفة من الحروف الفردية."
+    },
+    {
+        "question": "ما هي طريقة الحصول على جميع مفاتيح كائن بما فيها الموروثة؟",
+        "options": ["for (let key in obj)", "Object.keys(obj)", "Reflect.ownKeys(obj)", "obj.getAllKeys()"],
+        "correct": 0,
+        "explanation": "for...in تتكرر على جميع المفاتيح القابلة للعد بما فيها الموروثة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([1, 2, 3].map(x => x * 2).filter(x => x > 3))؟",
+        "options": ["[4, 6]", "[2, 4, 6]", "[6]", "[]"],
+        "correct": 0,
+        "explanation": "map تُنتج [2, 4, 6]، ثم filter تحتفظ بالعناصر > 3، لذا [4, 6]."
+    },
+    {
+        "question": "كيف يمكنك إنشاء Promise ترفض بعد فترة زمنية؟",
+        "options": ["new Promise((_, reject) => setTimeout(() => reject('error'), ms))", "Promise.rejectAfter(ms, 'error')", "setTimeout(() => Promise.reject('error'), ms)", "لا توجد طريقة"],
+        "correct": 0,
+        "explanation": "يمكن استخدام setTimeout داخل Promise لترفض بعد فترة زمنية."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Array.from({length: 3}, (_, i) => i))؟",
+        "options": ["[0, 1, 2]", "[1, 2, 3]", "[undefined, undefined, undefined]", "خطأ"],
+        "correct": 0,
+        "explanation": "Array.from() مع كائن length: 3 تُنشئ مصفوفة بطول 3، والدالة تحول الفهرس إلى قيمته."
+    },
+    {
+        "question": "ما هي طريقة تحويل قيمة إلى boolean صراحةً؟",
+        "options": ["Boolean(value)", "!!value", "value ? true : false", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق تحول القيمة إلى boolean بشكل صريح."
+    },
+    {
+        "question": "ما هو الناتج من: console.log([...[1, 2], ...[3, 4]])؟",
+        "options": ["[1, 2, 3, 4]", "[[1, 2], [3, 4]]", "[1, 2, [3, 4]]", "خطأ"],
+        "correct": 0,
+        "explanation": "spread operator ... ينشر عناصر المصفوفات داخل مصفوفة جديدة."
+    },
+    {
+        "question": "كيف يمكنك إنشاء دالة تتذكر القيم السابقة (memoization)؟",
+        "options": ["const memoized = (fn) => { const cache = {}; return (...args) => { const key = JSON.stringify(args); return cache[key] || (cache[key] = fn(...args)); }; };", "function memoize(fn) { /* implementation */ }", "استخدام مكتبة مثل lodash.memoize", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق يمكنها تنفيذ memoization."
+    },
+    {
+        "question": "ما هو الناتج من: console.log(Object.is(NaN, NaN))؟",
+        "options": ["true", "false", "undefined", "خطأ"],
+        "correct": 0,
+        "explanation": "Object.is() تُرجع true لـ NaN === NaN، على عكس === العادي."
+    },
+    {
+        "question": "ما هي طريقة إنشاء كائن بتعريف خصائص متقدمة؟",
+        "options": ["Object.defineProperties(obj, descriptors)", "Object.create(proto, descriptors)", "كلاهما", "لا شيء"],
+        "correct": 2,
+        "explanation": "كل من Object.defineProperties() و Object.create() يمكنهما إنشاء كائن بخصائص معرّفة."
+    },
+    {
+        "question": "ما هو الناتج من: console.log('Hello'.replace('l', 'x'))؟",
+        "options": ["'Hexlo'", "'Hexxo'", "'Hexlo'", "'He××o'"],
+        "correct": 0,
+        "explanation": "replace('l', 'x') تستبدل أول ظهور لـ 'l' بـ 'x' فقط."
+    },
+    {
+        "question": "كيف يمكنك إنشاء حدث مخصص (custom event)؟",
+        "options": ["new Event('custom')", "new CustomEvent('custom', {detail: data})", "document.createEvent('CustomEvent')", "جميع الخيارات صحيحة"],
+        "correct": 3,
+        "explanation": "جميع هذه الطرق يمكنها إنشاء أحداث مخصصة، لكن CustomEvent أفضل للبيانات الإضافية."
+    },
+
+],
+fr: [ 
+    {
+        "question": "Qu'est-ce que JavaScript ?",
+        "options": ["Un langage de programmation côté serveur uniquement", "Un langage de script utilisé pour rendre les pages interactives", "Un langage de style comme CSS", "Un langage de base de données"],
+        "correct": 1,
+        "explanation": "JavaScript est un langage de script utilisé pour développer des pages web interactives et s'exécute côté navigateur (Client-Side)."
+    },
+    {
+        "question": "Comment inclure JavaScript dans une page HTML ?",
+        "options": ["<script src='file.js'></scrip>", "<js src='file.js'>", "<link rel='javascript' href='file.js'>", "<javascript>file.js</javascript>"],
+        "correct": 0,
+        "explanation": "On inclut JavaScript en utilisant la balise <script> avec l'attribut src pointant vers le fichier externe."
+    },
+    {
+        "question": "Quel type de variable est défini avec let ?",
+        "options": ["Variable globale", "Variable locale à une fonction", "Variable locale à un bloc", "Constante"],
+        "correct": 2,
+        "explanation": "let définit une variable dont la portée est limitée au bloc (Block Scope)."
+    },
+    {
+        "question": "Quel est le résultat de l'expression suivante : '5' + 3 ?",
+        "options": ["8", "53", "Erreur", "undefined"],
+        "correct": 1,
+        "explanation": "Avec +, si l'un des opérandes est une chaîne, la concaténation a lieu : '5' + '3' = '53'."
+    },
+    {
+        "question": "Quelle fonction permet de convertir une chaîne en entier ?",
+        "options": ["Number()", "parseInt()", "parseFloat()", "toString()"],
+        "correct": 1,
+        "explanation": "parseInt() convertit une chaîne en nombre entier."
+    },
+    {
+        "question": "Que retourne typeof null ?",
+        "options": ["'null'", "'object'", "'undefined'", "'number'"],
+        "correct": 1,
+        "explanation": "En JavaScript, typeof null retourne 'object' (un comportement historique)."
+    },
+    {
+        "question": "Quel est le résultat de : 5 == '5' ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "L'opérateur == effectue une conversion de type, donc '5' devient 5 et le résultat est true."
+    },
+    {
+        "question": "Quel est le résultat de : 5 === '5' ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 1,
+        "explanation": "L'opérateur === ne fait pas de conversion de type, donc 5 (nombre) n'est pas égal à '5' (chaîne)."
+    },
+    {
+        "question": "Comment déclarer une fonction en JavaScript ?",
+        "options": ["function maFonction() {}", "def maFonction() {}", "func maFonction() {}", "maFonction = function() {}"],
+        "correct": 0,
+        "explanation": "On utilise le mot-clé function suivi du nom de la fonction et de parenthèses."
+    },
+    {
+        "question": "Que retourne console.log(!!'false') ?",
+        "options": ["true", "false", "'false'", "undefined"],
+        "correct": 0,
+        "explanation": "La chaîne non vide 'false' est truthy, et !! la convertit en boolean : true."
+    },
+    {
+        "question": "Quelle méthode ajoute un nouvel élément à la fin d'un tableau ?",
+        "options": [".push()", ".pop()", ".shift()", ".unshift()"],
+        "correct": 0,
+        "explanation": ".push() ajoute un élément à la fin du tableau."
+    },
+    {
+        "question": "Que retourne : let x = 10; console.log(x++); ?",
+        "options": ["10", "11", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "x++ retourne la valeur d'origine (10), puis incrémente x."
+    },
+    {
+        "question": "Comment écrire une condition en JavaScript ?",
+        "options": ["if (x > 5) {}", "when (x > 5) {}", "condition (x > 5) {}", "check (x > 5) {}"],
+        "correct": 0,
+        "explanation": "On utilise if pour écrire une condition."
+    },
+    {
+        "question": "Quelle boucle est appropriée pour exécuter un code 5 fois ?",
+        "options": ["for (let i = 0; i < 5; i++)", "while (i = 5)", "loop (i < 5)", "repeat 5 times"],
+        "correct": 0,
+        "explanation": "La boucle for est adaptée pour un nombre d'itérations connu."
+    },
+    {
+        "question": "Que retourne console.log(3 + 2 + '7') ?",
+        "options": ["'327'", "'12'", "'57'", "Erreur"],
+        "correct": 2,
+        "explanation": "3+2 donne 5, puis 5 + '7' donne '57' (concaténation)."
+    },
+    {
+        "question": "Quelle fonction de temporisation exécute le code une seule fois après un délai ?",
+        "options": ["setTimeout()", "setInterval()", "delay()", "wait()"],
+        "correct": 0,
+        "explanation": "setTimeout() exécute le code une fois après un délai spécifié en millisecondes."
+    },
+    {
+        "question": "Comment convertir un objet en chaîne JSON ?",
+        "options": ["JSON.stringify()", "JSON.parse()", "object.toString()", "stringify()"],
+        "correct": 0,
+        "explanation": "JSON.stringify() convertit un objet JavaScript en chaîne JSON."
+    },
+    {
+        "question": "Que retourne console.log([] == false) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "Le tableau vide [] se convertit en chaîne '', puis en boolean false, donc [] == false est true."
+    },
+    {
+        "question": "Comment supprimer le dernier élément d'un tableau ?",
+        "options": [".pop()", ".shift()", ".splice()", ".remove()"],
+        "correct": 0,
+        "explanation": ".pop() supprime le dernier élément du tableau et le retourne."
+    },
+    {
+        "question": "Comment accéder au premier élément d'un tableau arr ?",
+        "options": ["arr[0]", "arr[1]", "arr.first", "arr.first()"],
+        "correct": 0,
+        "explanation": "Les éléments du tableau sont accessibles par index, le premier étant 0."
+    },
+    {
+        "question": "Que retourne typeof function() {} ?",
+        "options": ["'function'", "'object'", "'undefined'", "'array'"],
+        "correct": 0,
+        "explanation": "typeof retourne 'function' pour les fonctions."
+    },
+    {
+        "question": "Quelle est la valeur de x après : let x = 5; x += '3' ?",
+        "options": ["'53'", "8", "53", "Erreur"],
+        "correct": 0,
+        "explanation": "x += '3' convertit x en chaîne et concatène : '5' + '3' = '53'."
+    },
+    {
+        "question": "Comment déclarer une constante en JavaScript ?",
+        "options": ["const x = 5;", "let x = 5;", "var x = 5;", "constant x = 5;"],
+        "correct": 0,
+        "explanation": "const est utilisé pour déclarer une constante qui ne peut pas être réaffectée."
+    },
+    {
+        "question": "Que retourne console.log(0.1 + 0.2 === 0.3) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 1,
+        "explanation": "En raison des imprécisions des nombres à virgule flottante, 0.1 + 0.2 n'est pas exactement égal à 0.3."
+    },
+    {
+        "question": "Comment créer un nouvel objet en JavaScript ?",
+        "options": ["let obj = {};", "let obj = [];", "let obj = new Object();", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut créer un objet avec {} ou new Object()."
+    },
+    {
+        "question": "Que retourne console.log(!!0) ?",
+        "options": ["true", "false", "0", "undefined"],
+        "correct": 1,
+        "explanation": "0 est falsy, donc !!0 donne false."
+    },
+    {
+        "question": "Quelle fonction vérifie si une valeur est NaN ?",
+        "options": ["isNaN()", "Number.isNaN()", "Les deux", "Aucune"],
+        "correct": 2,
+        "explanation": "isNaN() et Number.isNaN() existent, mais Number.isNaN() est plus précis."
+    },
+    {
+        "question": "Que retourne console.log('5' - 3) ?",
+        "options": ["2", "'53'", "Erreur", "undefined"],
+        "correct": 0,
+        "explanation": "Avec -, la chaîne '5' est convertie en nombre 5, donc 5 - 3 = 2."
+    },
+    {
+        "question": "Comment attacher un événement click à un bouton ?",
+        "options": ["button.addEventListener('click', func);", "button.onclick = func;", "button.click(func);", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser addEventListener ou onclick pour attacher un événement click."
+    },
+    {
+        "question": "Que retourne console.log(2 ** 3) ?",
+        "options": ["8", "6", "9", "Erreur"],
+        "correct": 0,
+        "explanation": "** est l'opérateur d'exponentiation, donc 2 ** 3 = 8."
+    },
+    {
+        "question": "Comment exécuter une fonction après le chargement de la page ?",
+        "options": ["window.onload", "document.addEventListener('DOMContentLoaded', ...)", "Les deux", "Aucune"],
+        "correct": 2,
+        "explanation": "Les deux méthodes fonctionnent, mais DOMContentLoaded attend que le HTML soit chargé."
+    },
+    {
+        "question": "Que retourne console.log([] + []) ?",
+        "options": ["''", "[]", "[object Object]", "Erreur"],
+        "correct": 0,
+        "explanation": "Les tableaux sont convertis en chaînes et concaténés : '' + '' = ''."
+    },
+    {
+        "question": "Comment accéder à la propriété name d'un objet obj ?",
+        "options": ["obj.name", "obj['name']", "Les deux", "Aucune"],
+        "correct": 2,
+        "explanation": "On peut accéder aux propriétés avec un point ou des crochets."
+    },
+    {
+        "question": "Que retourne console.log(!!'') ?",
+        "options": ["true", "false", "''", "undefined"],
+        "correct": 1,
+        "explanation": "La chaîne vide '' est falsy, donc !!'' donne false."
+    },
+    {
+        "question": "Comment déclarer une fonction fléchée (arrow function) ?",
+        "options": ["() => {}", "function() {}", "arrow function() {}", "=> {}"],
+        "correct": 0,
+        "explanation": "On utilise => pour déclarer une fonction fléchée."
+    },
+    {
+        "question": "Que retourne console.log(!!undefined) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 1,
+        "explanation": "undefined est falsy, donc !!undefined donne false."
+    },
+    {
+        "question": "Comment copier un tableau arr ?",
+        "options": ["arr.slice()", "[...arr]", "Array.from(arr)", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes créent une copie superficielle (shallow copy) du tableau."
+    },
+    {
+        "question": "Que retourne typeof NaN ?",
+        "options": ["'number'", "'NaN'", "'undefined'", "'object'"],
+        "correct": 0,
+        "explanation": "NaN est de type number en JavaScript."
+    },
+    {
+        "question": "Quelle fonction convertit une chaîne en nombre décimal ?",
+        "options": ["parseFloat()", "parseInt()", "Number()", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes peuvent convertir une chaîne en nombre, mais parseFloat() est pour les décimaux."
+    },
+    {
+        "question": "Que retourne console.log(1 < 2 < 3) ?",
+        "options": ["true", "false", "Erreur", "undefined"],
+        "correct": 0,
+        "explanation": "1 < 2 donne true, puis true < 3 convertit true en 1, donc 1 < 3 donne true."
+    },
+    {
+        "question": "Comment supprimer un élément d'un tableau par son index ?",
+        "options": ["arr.splice(index, 1);", "arr.remove(index);", "arr.delete(index);", "arr.pop(index);"],
+        "correct": 0,
+        "explanation": ".splice(index, 1) supprime un élément à l'index spécifié."
+    },
+    {
+        "question": "Que retourne console.log('b' + 'a' + + 'a' + 'a') ?",
+        "options": ["'baNaNa'", "'baaa'", "'baNaNa'", "'baNaNa'"],
+        "correct": 2,
+        "explanation": "+'a' essaie de convertir 'a' en nombre, ce qui donne NaN, donc 'b' + 'a' + NaN + 'a' = 'baNaNa'."
+    },
+    {
+        "question": "Que retourne console.log([] === []) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 1,
+        "explanation": "Les tableaux sont des objets référentiels, donc [] et [] sont deux objets différents."
+    },
+    {
+        "question": "Comment accéder au dernier élément d'un tableau arr ?",
+        "options": ["arr[arr.length - 1]", "arr.last()", "arr[-1]", "arr.end()"],
+        "correct": 0,
+        "explanation": "On accède au dernier élément avec l'index arr.length - 1."
+    },
+    {
+        "question": "Que retourne console.log(!!{}) ?",
+        "options": ["true", "false", "{}", "undefined"],
+        "correct": 0,
+        "explanation": "L'objet vide {} est truthy, donc !!{} donne true."
+    },
+    {
+        "question": "Comment créer une fonction auto-exécutante (IIFE) ?",
+        "options": ["(function() {})();", "function() {}();", "def(){}();", "Aucune"],
+        "correct": 0,
+        "explanation": "Une IIFE est créée avec (function() {})();."
+    },
+    {
+        "question": "Que retourne console.log(0 == false) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "0 est converti en false avec ==, donc 0 == false donne true."
+    },
+    {
+        "question": "Quelle méthode recherche un élément dans un tableau et retourne son index ?",
+        "options": [".indexOf()", ".find()", ".search()", ".locate()"],
+        "correct": 0,
+        "explanation": ".indexOf() retourne l'index de l'élément, ou -1 s'il n'est pas trouvé."
+    },
+    {
+        "question": "Que retourne console.log(!!null) ?",
+        "options": ["true", "false", "null", "undefined"],
+        "correct": 1,
+        "explanation": "null est falsy, donc !!null donne false."
+    },
+    {
+        "question": "Comment convertir un tableau en chaîne séparée par des virgules ?",
+        "options": [".join()", ".toString()", ".split()", ".concat()"],
+        "correct": 1,
+        "explanation": ".toString() convertit le tableau en chaîne séparée par des virgules."
+    },
+    {
+        "question": "Que retourne console.log('5' * 2) ?",
+        "options": ["10", "'52'", "Erreur", "undefined"],
+        "correct": 0,
+        "explanation": "Avec *, la chaîne '5' est convertie en nombre 5, donc 5 * 2 = 10."
+    },
+    {
+        "question": "Comment ajouter un élément au début d'un tableau ?",
+        "options": [".unshift()", ".push()", ".shift()", ".prepend()"],
+        "correct": 0,
+        "explanation": ".unshift() ajoute un élément au début du tableau."
+    },
+    {
+        "question": "Que retourne typeof [] ?",
+        "options": ["'object'", "'array'", "'undefined'", "'list'"],
+        "correct": 0,
+        "explanation": "typeof [] retourne 'object' car les tableaux sont un sous-type d'objet."
+    },
+    {
+        "question": "Que retourne console.log(!!' ') ?",
+        "options": ["true", "false", "' '", "undefined"],
+        "correct": 0,
+        "explanation": "La chaîne contenant un espace est truthy, donc !!' ' donne true."
+    },
+    {
+        "question": "Comment générer un nombre aléatoire entre 0 et 1 ?",
+        "options": ["Math.random()", "random()", "Math.rand()", "randomNumber()"],
+        "correct": 0,
+        "explanation": "Math.random() retourne un nombre aléatoire entre 0 (inclus) et 1 (exclu)."
+    },
+    {
+        "question": "Que retourne console.log(2 + true) ?",
+        "options": ["3", "2", "true", "Erreur"],
+        "correct": 0,
+        "explanation": "true est converti en 1 dans les opérations arithmétiques, donc 2 + 1 = 3."
+    },
+    {
+        "question": "Comment arrondir un nombre à l'entier le plus proche ?",
+        "options": ["Math.round()", "Math.floor()", "Math.ceil()", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces fonctions sont utilisées pour arrondir, chacune de manière différente."
+    },
+    {
+        "question": "Que retourne console.log(!!Infinity) ?",
+        "options": ["true", "false", "Infinity", "undefined"],
+        "correct": 0,
+        "explanation": "Infinity est truthy, donc !!Infinity donne true."
+    },
+    {
+        "question": "Que retourne console.log('5' - '2') ?",
+        "options": ["3", "'3'", "Erreur", "undefined"],
+        "correct": 0,
+        "explanation": "Avec -, les chaînes sont converties en nombres, donc 5 - 2 = 3."
+    },
+    {
+        "question": "Comment convertir une chaîne en tableau de caractères ?",
+        "options": ["str.split('')", "str.toArray()", "str.chars()", "Array.from(str)"],
+        "correct": 3,
+        "explanation": "Array.from(str) convertit une chaîne en tableau de caractères."
+    },
+    {
+        "question": "Que retourne console.log(!!new Boolean(false)) ?",
+        "options": ["true", "false", "Boolean", "Erreur"],
+        "correct": 0,
+        "explanation": "new Boolean(false) crée un objet Boolean qui est truthy, donc true."
+    },
+    {
+        "question": "Comment obtenir la longueur d'un tableau arr ?",
+        "options": ["arr.length", "arr.size", "arr.count", "arr.length()"],
+        "correct": 0,
+        "explanation": ".length est une propriété qui retourne le nombre d'éléments du tableau."
+    },
+    {
+        "question": "Que retourne console.log(!!Boolean(false)) ?",
+        "options": ["true", "false", "Boolean", "undefined"],
+        "correct": 1,
+        "explanation": "Boolean(false) retourne false, donc !!false donne false."
+    },
+    {
+        "question": "Que retourne console.log('5' + null) ?",
+        "options": ["'5null'", "5", "null", "Erreur"],
+        "correct": 0,
+        "explanation": "null est converti en chaîne 'null', puis concaténé avec '5' pour donner '5null'."
+    },
+    {
+        "question": "Comment vérifier si une chaîne contient un mot spécifique ?",
+        "options": [".includes()", ".contains()", ".indexOf()", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser .includes() ou .indexOf() pour chercher dans une chaîne."
+    },
+    {
+        "question": "Que retourne console.log(!!'0') ?",
+        "options": ["true", "false", "'0'", "undefined"],
+        "correct": 0,
+        "explanation": "La chaîne '0' non vide est truthy, donc !!'0' donne true."
+    },
+    {
+        "question": "Comment convertir une chaîne en majuscules ?",
+        "options": [".toUpperCase()", ".toUpper()", ".uppercase()", ".capitalize()"],
+        "correct": 0,
+        "explanation": ".toUpperCase() convertit tous les caractères en majuscules."
+    },
+    {
+        "question": "Que retourne console.log(!!0n) ?",
+        "options": ["true", "false", "0n", "undefined"],
+        "correct": 1,
+        "explanation": "0n (BigInt) est falsy, donc !!0n donne false."
+    },
+    {
+        "question": "Que retourne console.log(undefined == null) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "undefined == null est true en raison des règles spéciales de JavaScript."
+    },
+    {
+        "question": "Comment créer une date pour l'instant présent ?",
+        "options": ["new Date()", "Date.now()", "new Date().now()", "Date.current()"],
+        "correct": 0,
+        "explanation": "new Date() retourne un objet Date représentant l'instant actuel."
+    },
+    {
+        "question": "Que retourne console.log(!!Symbol()) ?",
+        "options": ["true", "false", "Symbol", "undefined"],
+        "correct": 0,
+        "explanation": "Une valeur Symbol est truthy, donc !!Symbol() donne true."
+    },
+    {
+        "question": "Comment supprimer les espaces au début et à la fin d'une chaîne ?",
+        "options": [".trim()", ".strip()", ".clean()", ".removeSpaces()"],
+        "correct": 0,
+        "explanation": ".trim() supprime les espaces blancs du début et de la fin de la chaîne."
+    },
+    {
+        "question": "Que retourne console.log(!!document.all) ?",
+        "options": ["true", "false", "document", "undefined"],
+        "correct": 1,
+        "explanation": "document.all est falsy dans les navigateurs modernes, donc false."
+    },
+    {
+        "question": "Que retourne console.log([] == ![]) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "![] retourne false, puis [] == false est true comme vu précédemment."
+    },
+    {
+        "question": "Comment itérer sur les propriétés d'un objet obj ?",
+        "options": ["for (let key in obj)", "for (let key of obj)", "obj.forEach()", "obj.keys()"],
+        "correct": 0,
+        "explanation": "for...in est utilisé pour itérer sur les propriétés énumérables d'un objet."
+    },
+    {
+        "question": "Que retourne console.log(!!-1) ?",
+        "options": ["true", "false", "-1", "undefined"],
+        "correct": 0,
+        "explanation": "Tous les nombres sauf 0 sont truthy, donc !!-1 donne true."
+    },
+    {
+        "question": "Comment fusionner deux tableaux ?",
+        "options": [".concat()", "arr1 + arr2", "[...arr1, ...arr2]", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser .concat() ou l'opérateur spread [...] pour fusionner des tableaux."
+    },
+    {
+        "question": "Que retourne console.log(!!{}.toString) ?",
+        "options": ["true", "false", "[object Object]", "undefined"],
+        "correct": 0,
+        "explanation": "{}.toString est une fonction (truthy), donc true."
+    },
+    {
+        "question": "Que retourne console.log('' == false) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "La chaîne vide '' est convertie en false, donc '' == false est true."
+    },
+    {
+        "question": "Comment convertir un objet en tableau de ses valeurs ?",
+        "options": ["Object.values(obj)", "obj.values()", "Object.keys(obj).map(key => obj[key])", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Object.values() ou map sur Object.keys() peuvent retourner les valeurs de l'objet sous forme de tableau."
+    },
+    {
+        "question": "Que retourne console.log(!!new Date()) ?",
+        "options": ["true", "false", "Date", "undefined"],
+        "correct": 0,
+        "explanation": "Un objet Date est truthy, donc !!new Date() donne true."
+    },
+    {
+        "question": "Comment créer une expression régulière (regex) ?",
+        "options": ["/pattern/", "new RegExp('pattern')", "Les deux", "Aucune"],
+        "correct": 2,
+        "explanation": "On peut créer un regex avec // ou new RegExp()."
+    },
+    {
+        "question": "Que retourne console.log(!!Math.PI) ?",
+        "options": ["true", "false", "3.14", "undefined"],
+        "correct": 0,
+        "explanation": "Math.PI est un nombre (truthy), donc !!Math.PI donne true."
+    },
+    {
+        "question": "Que retourne console.log([] == 0) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "Le tableau vide [] est converti en '' puis en 0, donc [] == 0 est true."
+    },
+    {
+        "question": "Comment annuler un setTimeout ?",
+        "options": ["clearTimeout(timerId)", "stopTimeout(timerId)", "cancelTimeout(timerId)", "timerId.stop()"],
+        "correct": 0,
+        "explanation": "clearTimeout() annule un setTimeout en utilisant son identifiant."
+    },
+    {
+        "question": "Que retourne console.log(!!'false' == false) ?",
+        "options": ["true", "false", "'false'", "Erreur"],
+        "correct": 1,
+        "explanation": "!!'false' est true, puis true == false est false."
+    },
+    {
+        "question": "Comment convertir un tableau en objet ?",
+        "options": ["Object.fromEntries(arr)", "arr.toObject()", "Object.assign({}, arr)", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser Object.fromEntries() ou Object.assign() pour convertir un tableau en objet."
+    },
+    {
+        "question": "Que retourne console.log(!!window) ?",
+        "options": ["true", "false", "window", "undefined"],
+        "correct": 0,
+        "explanation": "window est un objet (truthy) dans le navigateur, donc !!window donne true."
+    },
+    {
+        "question": "Que retourne console.log([1, 2] + [3, 4]) ?",
+        "options": ["'1,23,4'", "[1,2,3,4]", "[1,23,4]", "Erreur"],
+        "correct": 0,
+        "explanation": "Les tableaux sont convertis en chaînes et concaténés : '1,2' + '3,4' = '1,23,4'."
+    },
+    {
+        "question": "Comment convertir une chaîne JSON en objet ?",
+        "options": ["JSON.parse()", "JSON.decode()", "JSON.toObject()", "parseJSON()"],
+        "correct": 0,
+        "explanation": "JSON.parse() convertit une chaîne JSON en objet JavaScript."
+    },
+    {
+        "question": "Que retourne console.log(!!Array.isArray([])) ?",
+        "options": ["true", "false", "Array", "undefined"],
+        "correct": 0,
+        "explanation": "Array.isArray([]) retourne true, donc !!true donne true."
+    },
+    {
+        "question": "Comment supprimer une propriété d'un objet ?",
+        "options": ["delete obj.prop", "obj.remove('prop')", "obj.prop = undefined", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser delete ou assigner undefined, mais delete supprime complètement la propriété."
+    },
+    {
+        "question": "Que retourne console.log(!!typeof undefined) ?",
+        "options": ["true", "false", "'undefined'", "undefined"],
+        "correct": 0,
+        "explanation": "typeof undefined retourne 'undefined' (une chaîne truthy), donc !!'undefined' donne true."
+    },
+    {
+        "question": "Que retourne console.log([] == '') ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "[] est converti en '', donc '' == '' est true."
+    },
+    {
+        "question": "Comment convertir un nombre en chaîne ?",
+        "options": ["num.toString()", "String(num)", "num + ''", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes convertissent un nombre en chaîne."
+    },
+    {
+        "question": "Que retourne console.log(!!Object.keys({}).length) ?",
+        "options": ["true", "false", "0", "undefined"],
+        "correct": 1,
+        "explanation": "Object.keys({}) retourne [] (longueur 0), et !!0 donne false."
+    },
+    {
+        "question": "Comment créer une Promise ?",
+        "options": ["new Promise((resolve, reject) => {})", "Promise.create()", "new Promise()", "Promise.new()"],
+        "correct": 0,
+        "explanation": "On crée une Promise avec new Promise et une fonction contenant resolve et reject."
+    },
+    {
+        "question": "Que retourne console.log(!!Promise.resolve()) ?",
+        "options": ["true", "false", "Promise", "undefined"],
+        "correct": 0,
+        "explanation": "Promise.resolve() retourne une promesse (truthy), donc true."
+    },
+    
+    {
+        "question": "Qu'est-ce que console.log(typeof typeof 42) renvoie ?",
+        "options": ["'number'", "'string'", "'undefined'", "'object'"],
+        "correct": 1,
+        "explanation": "typeof 42 renvoie 'number', puis typeof 'number' renvoie 'string', car typeof renvoie toujours une chaîne."
+    },
+    {
+        "question": "Comment détecter si le navigateur prend en charge une fonctionnalité spécifique en JavaScript ?",
+        "options": ["if (typeof feature !== 'undefined')", "if (window.feature)", "if ('feature' in window)", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent vérifier la prise en charge d'une fonctionnalité dans le navigateur."
+    },
+    {
+        "question": "Que renvoie console.log(3 > 2 > 1) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 1,
+        "explanation": "3 > 2 renvoie true, puis true > 1 convertit true en 1, donc 1 > 1 est false."
+    },
+    {
+        "question": "Comment recharger la page actuelle avec JavaScript ?",
+        "options": ["location.reload()", "window.reload()", "document.reload()", "refresh()"],
+        "correct": 0,
+        "explanation": "location.reload() recharge la page actuelle."
+    },
+    {
+        "question": "Que renvoie console.log(+'Hello') ?",
+        "options": ["NaN", "0", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "Essayer de convertir 'Hello' en nombre renvoie NaN (Not a Number)."
+    },
+    {
+        "question": "Comment empêcher le comportement par défaut d'un événement (comme empêcher l'envoi d'un formulaire) ?",
+        "options": ["event.preventDefault()", "event.stop()", "event.cancel()", "event.block()"],
+        "correct": 0,
+        "explanation": "event.preventDefault() empêche le comportement par défaut de l'événement."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2] == '1,2') ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "Le tableau [1,2] est converti en chaîne '1,2', donc '1,2' == '1,2' est true."
+    },
+    {
+        "question": "Comment arrêter la propagation d'un événement (event bubbling) ?",
+        "options": ["event.stopPropagation()", "event.stop()", "event.cancelBubble()", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser event.stopPropagation() ou event.cancelBubble = true pour arrêter la propagation."
+    },
+    {
+        "question": "Que renvoie console.log(Number.MAX_SAFE_INTEGER) ?",
+        "options": ["9007199254740991", "Infinity", "Number.MAX_VALUE", "Erreur"],
+        "correct": 0,
+        "explanation": "Number.MAX_SAFE_INTEGER est le plus grand entier sûr en JavaScript et vaut 9007199254740991."
+    },
+    {
+        "question": "Comment convertir une HTMLCollection en tableau ?",
+        "options": ["Array.from(htmlCollection)", "[...htmlCollection]", "Array.prototype.slice.call(htmlCollection)", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent convertir une HTMLCollection en tableau."
+    },
+    {
+        "question": "Que renvoie console.log(!!new Boolean(false)) ?",
+        "options": ["true", "false", "new Boolean(false)", "undefined"],
+        "correct": 0,
+        "explanation": "new Boolean(false) crée un objet Boolean qui est truthy, même si sa valeur est false."
+    },
+    {
+        "question": "Comment créer un nouvel élément div et l'ajouter au body ?",
+        "options": ["let div = document.createElement('div'); document.body.appendChild(div);", "document.body.add(new Div())", "new Element('div').appendTo(body)", "document.create('div').appendTo(body)"],
+        "correct": 0,
+        "explanation": "On crée un nouvel élément avec createElement puis on l'ajoute avec appendChild."
+    },
+    {
+        "question": "Que renvoie console.log(0 || 'Hello') ?",
+        "options": ["0", "'Hello'", "false", "undefined"],
+        "correct": 1,
+        "explanation": "L'opérateur || renvoie la première valeur truthy, 0 est falsy, donc il renvoie 'Hello'."
+    },
+    {
+        "question": "Comment supprimer un élément du DOM ?",
+        "options": ["element.remove()", "element.parentNode.removeChild(element)", "document.remove(element)", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser element.remove() ou removeChild pour supprimer un élément du DOM."
+    },
+    {
+        "question": "Que renvoie console.log('Hello' && 42) ?",
+        "options": ["'Hello'", "42", "true", "false"],
+        "correct": 1,
+        "explanation": "L'opérateur && renvoie la dernière valeur si toutes les valeurs sont truthy, donc il renvoie 42."
+    },
+    {
+        "question": "Comment vérifier si une variable est une fonction ?",
+        "options": ["typeof variable === 'function'", "variable instanceof Function", "Object.prototype.toString.call(variable) === '[object Function]'", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes sont valides pour vérifier si une variable est une fonction."
+    },
+    {
+        "question": "Que renvoie console.log([10, 20, 30].map(x => x * 2)) ?",
+        "options": ["[20, 40, 60]", "[10, 20, 30, 10, 20, 30]", "[2, 2, 2]", "Erreur"],
+        "correct": 0,
+        "explanation": "map crée un nouveau tableau avec les résultats de l'appel de la fonction sur chaque élément : 10*2=20, 20*2=40, 30*2=60."
+    },
+    {
+        "question": "Comment rediriger l'utilisateur vers une autre page ?",
+        "options": ["window.location.href = 'url'", "window.location.assign('url')", "window.location.replace('url')", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent rediriger l'utilisateur vers une autre page."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].filter(x => x > 1)) ?",
+        "options": ["[2, 3]", "[1]", "[1, 2, 3]", "[]"],
+        "correct": 0,
+        "explanation": "filter renvoie un nouveau tableau avec les éléments qui passent le test (x > 1), donc 2 et 3."
+    },
+    {
+        "question": "Comment ajouter une classe CSS à un élément ?",
+        "options": ["element.classList.add('className')", "element.className += ' className'", "element.addClass('className')", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser classList.add() ou ajouter à className."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2].concat([3, 4])) ?",
+        "options": ["[1, 2, 3, 4]", "[1, 2]", "[3, 4]", "[[1, 2], [3, 4]]"],
+        "correct": 0,
+        "explanation": "concat renvoie un nouveau tableau contenant les éléments des tableaux originaux."
+    },
+    {
+        "question": "Comment obtenir le texte à l'intérieur d'un élément ?",
+        "options": ["element.textContent", "element.innerText", "element.innerHTML", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces propriétés peuvent obtenir le contenu textuel d'un élément, mais avec des différences subtiles."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].reduce((a, b) => a + b)) ?",
+        "options": ["6", "[1, 2, 3]", "123", "Erreur"],
+        "correct": 0,
+        "explanation": "reduce applique une fonction sur les éléments pour les réduire à une seule valeur : 1+2+3=6."
+    },
+    {
+        "question": "Comment vérifier si un tableau contient un élément spécifique ?",
+        "options": ["array.includes(element)", "array.indexOf(element) !== -1", "array.contains(element)", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser includes() ou vérifier si indexOf() !== -1."
+    },
+    {
+        "question": "Que renvoie console.log(String.raw`Hello\nWorld`) ?",
+        "options": ["'Hello\\nWorld'", "'Hello World'", "'Hello\nWorld'", "Erreur"],
+        "correct": 2,
+        "explanation": "String.raw renvoie la chaîne brute sans interpréter les caractères d'échappement, donc \\n reste tel quel."
+    },
+    {
+        "question": "Comment créer une copie profonde (deep copy) d'un objet ?",
+        "options": ["JSON.parse(JSON.stringify(obj))", "structuredClone(obj)", "_.cloneDeep(obj) (lodash)", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent créer une copie profonde, mais chacune a des limites différentes."
+    },
+    {
+        "question": "Que renvoie console.log(Array.isArray(new Array())) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "new Array() crée un tableau vide, et Array.isArray() renvoie true pour les tableaux."
+    },
+    {
+        "question": "Comment exécuter une fonction après un délai et la répéter ?",
+        "options": ["setInterval(function, delay)", "setTimeout(function, delay)", "repeat(function, delay)", "interval(function, delay)"],
+        "correct": 0,
+        "explanation": "setInterval exécute la fonction de manière répétée à chaque intervalle de temps spécifié."
+    },
+    {
+        "question": "Que renvoie console.log(Number.isInteger(5.0)) ?",
+        "options": ["true", "false", "5", "undefined"],
+        "correct": 0,
+        "explanation": "5.0 est considéré comme un entier en JavaScript, donc Number.isInteger(5.0) renvoie true."
+    },
+    {
+        "question": "Comment faire attendre le code JavaScript avant de continuer ?",
+        "options": ["await new Promise(resolve => setTimeout(resolve, ms))", "sleep(ms)", "wait(ms)", "delay(ms)"],
+        "correct": 0,
+        "explanation": "On peut utiliser async/await avec Promise et setTimeout pour créer un délai."
+    },
+    {
+        "question": "Que renvoie console.log([].constructor === Array) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "Le constructeur du tableau vide est Array, donc la comparaison renvoie true."
+    },
+    {
+        "question": "Comment convertir une date en chaîne lisible ?",
+        "options": ["date.toLocaleString()", "date.toString()", "String(date)", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes convertissent une date en chaîne, mais toLocaleString() donne un format local."
+    },
+    {
+        "question": "Que renvoie console.log(Math.floor(Math.random() * 10)) ?",
+        "options": ["Un entier entre 0 et 9", "Un entier entre 1 et 10", "Un décimal entre 0 et 10", "Erreur"],
+        "correct": 0,
+        "explanation": "Math.random() renvoie un nombre entre 0 et 1, multiplier par 10 donne entre 0 et 10, et floor arrondit vers le bas pour donner 0-9."
+    },
+    {
+        "question": "Comment empêcher l'exécution du code JavaScript en mode strict ?",
+        "options": ["Impossible de l'empêcher", "use no-strict;", "'no-strict-mode';", "Aucune méthode"],
+        "correct": 3,
+        "explanation": "Il n'y a pas de moyen de désactiver le mode strict une fois activé dans une portée."
+    },
+    {
+        "question": "Que renvoie console.log(2 + + '2') ?",
+        "options": ["4", "'22'", "22", "Erreur"],
+        "correct": 0,
+        "explanation": "+'2' convertit '2' en nombre 2, puis 2 + 2 = 4."
+    },
+    {
+        "question": "Comment envoyer une requête HTTP GET avec fetch ?",
+        "options": ["fetch('url').then(response => response.json())", "fetch.get('url')", "HTTP.get('url')", "request('url')"],
+        "correct": 0,
+        "explanation": "fetch() renvoie une Promise, et on peut utiliser .json() pour convertir la réponse en JSON."
+    },
+    {
+        "question": "Que renvoie console.log(parseInt('101', 2)) ?",
+        "options": ["5", "101", "2", "Erreur"],
+        "correct": 0,
+        "explanation": "parseInt avec la base 2 convertit le nombre binaire '101' en décimal : 1*4 + 0*2 + 1*1 = 5."
+    },
+    {
+        "question": "Comment arrêter un setInterval ?",
+        "options": ["clearInterval(intervalId)", "stopInterval(intervalId)", "intervalId.stop()", "cancelInterval(intervalId)"],
+        "correct": 0,
+        "explanation": "clearInterval() arrête l'exécution d'un setInterval en utilisant son identifiant."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].slice(1, 2)) ?",
+        "options": ["[2]", "[1, 2]", "[2, 3]", "[]"],
+        "correct": 0,
+        "explanation": "slice(1, 2) renvoie les éléments de l'index 1 à 2 (2 exclu), donc seulement l'élément à l'index 1 qui est 2."
+    },
+    {
+        "question": "Comment vérifier si une variable est undefined ?",
+        "options": ["typeof variable === 'undefined'", "variable === undefined", "variable == null", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes sont valides pour vérifier undefined, mais typeof est le plus sûr."
+    },
+    {
+        "question": "Que renvoie console.log('Hello'.repeat(3)) ?",
+        "options": ["'HelloHelloHello'", "'Hello Hello Hello'", "'Hello3'", "Erreur"],
+        "correct": 0,
+        "explanation": "repeat() répète la chaîne le nombre de fois spécifié."
+    },
+    {
+        "question": "Comment convertir un objet en liste de paires [clé, valeur] ?",
+        "options": ["Object.entries(obj)", "obj.entries()", "Object.toPairs(obj)", "entries(obj)"],
+        "correct": 0,
+        "explanation": "Object.entries() renvoie un tableau de paires [clé, valeur] de l'objet."
+    },
+    {
+        "question": "Que renvoie console.log(Number('') === 0) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "Number('') renvoie 0, donc 0 === 0 est true."
+    },
+    {
+        "question": "Comment ajouter un événement qui ne s'exécute qu'une seule fois ?",
+        "options": ["element.addEventListener('click', handler, {once: true})", "element.once('click', handler)", "element.addOnceListener('click', handler)", "Aucune méthode"],
+        "correct": 0,
+        "explanation": "addEventListener avec l'option {once: true} fait que l'écouteur ne s'exécute qu'une fois."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].find(x => x > 1)) ?",
+        "options": ["2", "[2, 3]", "true", "undefined"],
+        "correct": 0,
+        "explanation": "find() renvoie le premier élément qui satisfait la condition (x > 1), qui est 2."
+    },
+    {
+        "question": "Comment exécuter une fonction dans un contexte d'objet différent ?",
+        "options": ["function.call(context, args)", "function.apply(context, args)", "function.bind(context)", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "call, apply et bind peuvent tous changer le contexte this d'une fonction."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].every(x => x > 0)) ?",
+        "options": ["true", "false", "[1, 2, 3]", "[]"],
+        "correct": 0,
+        "explanation": "every() renvoie true si tous les éléments satisfont la condition (x > 0), ce qui est vrai."
+    },
+    {
+        "question": "Comment empêcher la modification d'un objet ?",
+        "options": ["Object.freeze(obj)", "Object.seal(obj)", "Object.preventExtensions(obj)", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes empêchent les modifications mais avec différents niveaux de strictitude."
+    },
+    {
+        "question": "Que renvoie console.log('Hello'.charAt(1)) ?",
+        "options": ["'e'", "'H'", "'l'", "Erreur"],
+        "correct": 0,
+        "explanation": "charAt(1) renvoie le caractère à l'index 1 (le comptage commence à 0), donc 'e'."
+    },
+    {
+        "question": "Comment créer un symbole unique ?",
+        "options": ["Symbol()", "Symbol('description')", "new Symbol()", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Symbol() ou Symbol('description') crée un symbole unique."
+    },
+    {
+        "question": "Que renvoie console.log(2 in [1, 2, 3]) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 1,
+        "explanation": "in vérifie si la propriété (l'index) existe dans l'objet, le tableau a les propriétés 0,1,2, donc 2 existe mais 2 n'est pas une valeur."
+    },
+    {
+        "question": "Comment convertir une chaîne en code JavaScript et l'exécuter ?",
+        "options": ["eval('code')", "Function('code')()", "new Function('code')()", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent exécuter du code à partir d'une chaîne, mais eval est le plus dangereux."
+    },
+    {
+        "question": "Que renvoie console.log([].push(1, 2, 3)) ?",
+        "options": ["3", "[1, 2, 3]", "1", "Erreur"],
+        "correct": 0,
+        "explanation": "push() renvoie la nouvelle longueur du tableau, après avoir ajouté 3 éléments à un tableau vide, la longueur devient 3."
+    },
+    {
+        "question": "Comment obtenir le nom du navigateur actuel ?",
+        "options": ["navigator.userAgent", "window.browser", "document.browser", "Aucune méthode directe"],
+        "correct": 3,
+        "explanation": "Il n'y a pas de propriété directe, mais on peut analyser navigator.userAgent."
+    },
+    {
+        "question": "Que renvoie console.log('Hello'.indexOf('l')) ?",
+        "options": ["2", "3", "1", "-1"],
+        "correct": 0,
+        "explanation": "indexOf() renvoie la première occurrence du caractère 'l', qui est à l'index 2 (H=0, e=1, l=2)."
+    },
+    {
+        "question": "Comment faire en sorte qu'une fonction accepte un nombre variable d'arguments ?",
+        "options": ["function f(...args) {}", "function f() { let args = arguments; }", "Utiliser l'objet arguments", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "On peut utiliser les paramètres rest ...args ou l'objet arguments."
+    },
+    {
+        "question": "Que renvoie console.log(Array(3).fill(0)) ?",
+        "options": ["[0, 0, 0]", "[3]", "[[0], [0], [0]]", "Erreur"],
+        "correct": 0,
+        "explanation": "Array(3) crée un tableau de longueur 3, et fill(0) le remplit avec des zéros."
+    },
+    {
+        "question": "Comment supprimer les espaces uniquement au début d'une chaîne ?",
+        "options": ["str.trimStart()", "str.trimLeft()", "str.ltrim()", "Les deux premières réponses sont correctes"],
+        "correct": 3,
+        "explanation": "trimStart() et trimLeft() (synonyme) suppriment les espaces uniquement au début."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].reverse()) ?",
+        "options": ["[3, 2, 1]", "[1, 2, 3]", "[3]", "Erreur"],
+        "correct": 0,
+        "explanation": "reverse() inverse l'ordre des éléments du tableau sur place (in-place)."
+    },
+    {
+        "question": "Comment créer un objet avec un prototype spécifique ?",
+        "options": ["Object.create(proto)", "new Object(proto)", "{ __proto__: proto }", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent créer un objet avec un prototype spécifique."
+    },
+    {
+        "question": "Que renvoie console.log(0 === -0) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "En JavaScript, 0 et -0 sont égaux avec ===."
+    },
+    {
+        "question": "Comment obtenir l'heure actuelle en millisecondes depuis l'epoch ?",
+        "options": ["Date.now()", "new Date().getTime()", "performance.now()", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes renvoient l'heure actuelle en millisecondes, mais performance.now() est plus précis."
+    },
+    {
+        "question": "Que renvoie console.log('Hello'.substring(1, 4)) ?",
+        "options": ["'ell'", "'Hel'", "'ello'", "'lo'"],
+        "correct": 0,
+        "explanation": "substring(1, 4) renvoie les caractères de l'index 1 à 4 (4 exclu), 'ell'."
+    },
+    {
+        "question": "Comment ajouter plusieurs propriétés à un objet en une fois ?",
+        "options": ["Object.assign(obj, {prop1: val1, prop2: val2})", "Object.extend(obj, {prop1: val1})", "obj.{prop1: val1, prop2: val2}", "Aucune méthode"],
+        "correct": 0,
+        "explanation": "Object.assign() peut ajouter ou modifier plusieurs propriétés d'un objet."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].join('-')) ?",
+        "options": ["'1-2-3'", "'123'", "[1-2-3]", "Erreur"],
+        "correct": 0,
+        "explanation": "join('-') joint les éléments du tableau en une chaîne séparée par '-'."
+    },
+    {
+        "question": "Comment convertir un nombre en chaîne avec une base spécifique ?",
+        "options": ["number.toString(base)", "String(number, base)", "number.toBase(base)", "convert(number, base)"],
+        "correct": 0,
+        "explanation": "toString(base) convertit le nombre en chaîne avec la base spécifiée (2, 8, 10, 16)."
+    },
+    {
+        "question": "Que renvoie console.log(Math.max(...[1, 2, 3])) ?",
+        "options": ["3", "1", "NaN", "Erreur"],
+        "correct": 0,
+        "explanation": "Math.max() prend des nombres comme arguments séparés, et l'opérateur spread ... convertit le tableau en arguments séparés."
+    },
+    {
+        "question": "Comment vérifier si un objet est vide (sans propriétés) ?",
+        "options": ["Object.keys(obj).length === 0", "JSON.stringify(obj) === '{}'", "Object.getOwnPropertyNames(obj).length === 0", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent vérifier si un objet est vide de propriétés énumérables."
+    },
+    {
+        "question": "Que renvoie console.log('Hello'.endsWith('lo')) ?",
+        "options": ["true", "false", "'lo'", "undefined"],
+        "correct": 0,
+        "explanation": "endsWith('lo') renvoie true car 'Hello' se termine par 'lo'."
+    },
+    {
+        "question": "Comment créer une fonction génératrice (generator function) ?",
+        "options": ["function* generator() {}", "function generator*() {}", "generator function() {}", "*function generator() {}"],
+        "correct": 0,
+        "explanation": "On crée une fonction génératrice avec function*."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].some(x => x > 2)) ?",
+        "options": ["true", "false", "[3]", "[]"],
+        "correct": 0,
+        "explanation": "some() renvoie true si au moins un élément satisfait la condition (x > 2), et l'élément 3 le satisfait."
+    },
+    {
+        "question": "Comment convertir une NodeList en tableau ?",
+        "options": ["Array.from(nodeList)", "[...nodeList]", "Array.prototype.slice.call(nodeList)", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent convertir une NodeList en tableau."
+    },
+    {
+        "question": "Que renvoie console.log(Number.isNaN('Hello')) ?",
+        "options": ["false", "true", "'Hello'", "Erreur"],
+        "correct": 0,
+        "explanation": "Number.isNaN() renvoie true seulement pour la valeur NaN, et 'Hello' n'est pas NaN."
+    },
+    {
+        "question": "Comment exécuter du code après que le DOM est prêt ?",
+        "options": ["document.addEventListener('DOMContentLoaded', handler)", "window.onload = handler", "$(document).ready(handler) (jQuery)", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes exécutent le code après le chargement du DOM."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].shift()) ?",
+        "options": ["1", "[2, 3]", "[1, 2]", "3"],
+        "correct": 0,
+        "explanation": "shift() supprime le premier élément du tableau et le renvoie, c'est-à-dire 1."
+    },
+    {
+        "question": "Comment créer un espace réservé (placeholder) pour une fonction ?",
+        "options": ["function f() {}", "const f = () => {}", "function f() { /* empty */ }", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes créent une fonction vide qui peut être utilisée comme espace réservé."
+    },
+    {
+        "question": "Que renvoie console.log('Hello'.padStart(10, '*')) ?",
+        "options": ["'*****Hello'", "'Hello*****'", "'*Hello'", "'Hello*'"],
+        "correct": 0,
+        "explanation": "padStart(10, '*') rend la chaîne de longueur 10 en ajoutant '*' au début."
+    },
+    {
+        "question": "Comment supprimer une propriété d'un objet sans modifier l'objet original ?",
+        "options": ["const {prop, ...rest} = obj; return rest;", "delete obj.prop", "obj.prop = undefined", "Aucune méthode"],
+        "correct": 0,
+        "explanation": "On peut utiliser la déstructuration avec l'opérateur rest pour créer un nouvel objet sans la propriété."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].flatMap(x => [x, x*2])) ?",
+        "options": ["[1, 2, 2, 4, 3, 6]", "[1, 2, 3, 2, 4, 6]", "[[1, 2], [2, 4], [3, 6]]", "Erreur"],
+        "correct": 0,
+        "explanation": "flatMap() applique la fonction puis aplatit le résultat d'un niveau, [1,2] puis [2,4] puis [3,6] devient [1,2,2,4,3,6]."
+    },
+    {
+        "question": "Comment rendre une propriété en lecture seule dans un objet ?",
+        "options": ["Object.defineProperty(obj, 'prop', {writable: false})", "obj.prop.readOnly = true", "Object.freeze(obj.prop)", "makeReadOnly(obj, 'prop')"],
+        "correct": 0,
+        "explanation": "Object.defineProperty() avec writable: false rend la propriété en lecture seule."
+    },
+    {
+        "question": "Que renvoie console.log('Hello'.split('')) ?",
+        "options": ["['H', 'e', 'l', 'l', 'o']", "['Hello']", "'H,e,l,l,o'", "Erreur"],
+        "correct": 0,
+        "explanation": "split('') divise la chaîne en un tableau de caractères individuels."
+    },
+    {
+        "question": "Comment obtenir toutes les clés d'un objet, y compris héritées ?",
+        "options": ["for (let key in obj)", "Object.keys(obj)", "Reflect.ownKeys(obj)", "obj.getAllKeys()"],
+        "correct": 0,
+        "explanation": "for...in itère sur toutes les clés énumérables, y compris héritées."
+    },
+    {
+        "question": "Que renvoie console.log([1, 2, 3].map(x => x * 2).filter(x => x > 3)) ?",
+        "options": ["[4, 6]", "[2, 4, 6]", "[6]", "[]"],
+        "correct": 0,
+        "explanation": "map produit [2, 4, 6], puis filter garde les éléments > 3, donc [4, 6]."
+    },
+    {
+        "question": "Comment créer une Promise qui rejette après un délai ?",
+        "options": ["new Promise((_, reject) => setTimeout(() => reject('error'), ms))", "Promise.rejectAfter(ms, 'error')", "setTimeout(() => Promise.reject('error'), ms)", "Aucune méthode"],
+        "correct": 0,
+        "explanation": "On peut utiliser setTimeout à l'intérieur d'une Promise pour rejeter après un délai."
+    },
+    {
+        "question": "Que renvoie console.log(Array.from({length: 3}, (_, i) => i)) ?",
+        "options": ["[0, 1, 2]", "[1, 2, 3]", "[undefined, undefined, undefined]", "Erreur"],
+        "correct": 0,
+        "explanation": "Array.from() avec un objet length: 3 crée un tableau de longueur 3, et la fonction convertit l'index en sa valeur."
+    },
+    {
+        "question": "Comment convertir explicitement une valeur en boolean ?",
+        "options": ["Boolean(value)", "!!value", "value ? true : false", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes convertissent une valeur en boolean explicitement."
+    },
+    {
+        "question": "Que renvoie console.log([...[1, 2], ...[3, 4]]) ?",
+        "options": ["[1, 2, 3, 4]", "[[1, 2], [3, 4]]", "[1, 2, [3, 4]]", "Erreur"],
+        "correct": 0,
+        "explanation": "L'opérateur spread ... étale les éléments des tableaux dans un nouveau tableau."
+    },
+    {
+        "question": "Comment créer une fonction qui se souvient des valeurs précédentes (memoization) ?",
+        "options": ["const memoized = (fn) => { const cache = {}; return (...args) => { const key = JSON.stringify(args); return cache[key] || (cache[key] = fn(...args)); }; };", "function memoize(fn) { /* implémentation */ }", "Utiliser une bibliothèque comme lodash.memoize", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent implémenter la mémoïsation."
+    },
+    {
+        "question": "Que renvoie console.log(Object.is(NaN, NaN)) ?",
+        "options": ["true", "false", "undefined", "Erreur"],
+        "correct": 0,
+        "explanation": "Object.is() renvoie true pour NaN === NaN, contrairement à === normal."
+    },
+    {
+        "question": "Comment créer un objet avec des propriétés avancées définies ?",
+        "options": ["Object.defineProperties(obj, descriptors)", "Object.create(proto, descriptors)", "Les deux", "Aucune"],
+        "correct": 2,
+        "explanation": "Object.defineProperties() et Object.create() peuvent tous deux créer un objet avec des propriétés définies."
+    },
+    {
+        "question": "Que renvoie console.log('Hello'.replace('l', 'x')) ?",
+        "options": ["'Hexlo'", "'Hexxo'", "'Hexlo'", "'He××o'"],
+        "correct": 0,
+        "explanation": "replace('l', 'x') remplace uniquement la première occurrence de 'l' par 'x'."
+    },
+    {
+        "question": "Comment créer un événement personnalisé (custom event) ?",
+        "options": ["new Event('custom')", "new CustomEvent('custom', {detail: data})", "document.createEvent('CustomEvent')", "Toutes les réponses sont correctes"],
+        "correct": 3,
+        "explanation": "Toutes ces méthodes peuvent créer des événements personnalisés, mais CustomEvent est meilleur pour les données supplémentaires."
+    }
+
+ ]
+          
+ 
+        };
+        const uiTexts = {
+            ar: {
+                headerTitle: "اختبار JavaScript - أسئلة حول JavaScript",
+                headerDesc: "اختبر معرفتك في JavaScript مع +100 سؤال حول JavaScript",
+                questionCounter: "السؤال {current} من {total}",
+                prevBtn: "السابق",
+                nextBtn: "التالي",
+                exitBtn: "خروج",
+                resultsTitle: "نتيجة الاختبار",
+                resultsMessage: "لقد أكملت الاختبار!",
+                congratsMessage: "مبروك! لقد اجتزت الاختبار بنجاح!",
+                restartBtn: "إعادة الاختبار",
+                homeBtn: "العودة إلى الرئيسية",
+                scoreMessages: {
+                    excellent: "ممتاز! أنت خبير في JavaScript!",
+                    good: "جيد جداً! لديك معرفة قوية في JavaScript.",
+                    average: "ليس سيئاً! يمكنك تحسين معرفتك بالمزيد من الممارسة.",
+                    poor: "تحتاج إلى دراسة أكثر حول JavaScript."
+                },
+                exitMessage: "هل تريد الخروج من الاختبار؟ سيتم حساب النتيجة بناءً على الأسئلة التي أجبت عليها.",
+                themeText: {
+                    light: "الوضع الليلي",
+                    dark: "الوضع النهاري"
+                }
+            },
+            fr: {
+                headerTitle: "Quiz JavaScript - Questions sur JavaScript",
+                headerDesc: "Testez vos connaissances en JavaScript avec +100 questions sur JavaScript",
+                questionCounter: "Question {current} sur {total}",
+                prevBtn: "Précédent",
+                nextBtn: "Suivant",
+                exitBtn: "Quitter",
+                resultsTitle: "Résultats du Quiz",
+                resultsMessage: "Vous avez terminé le quiz!",
+                congratsMessage: "Félicitations! Vous avez réussi le quiz!",
+                restartBtn: "Recommencer le Quiz",
+                homeBtn: "Retour à l'accueil",
+                scoreMessages: {
+                    excellent: "Excellent! Vous êtes un expert en JavaScript!",
+                    good: "Très bien! Vous avez de solides connaissances en JavaScript.",
+                    average: "Pas mal! Vous pouvez améliorer vos connaissances avec plus de pratique.",
+                    poor: "Vous avez besoin d'étudier davantage le JavaScript."
+                },
+                exitMessage: "Voulez-vous quitter le quiz? Votre score sera calculé en fonction des questions auxquelles vous avez répondu.",
+                themeText: {
+                    light: "Mode Nuit",
+                    dark: "Mode Jour"
+                }
+            }
+        };
+
+        let currentLanguage = 'ar';
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+
+        const headerTitle = document.getElementById('header-title');
+        const headerDesc = document.getElementById('header-desc');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const progressBar = document.getElementById('progress-bar');
+        const questionCounter = document.getElementById('question-counter');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const exitBtn = document.getElementById('exit-btn');
+        const quizContent = document.getElementById('quiz-content');
+        const resultsElement = document.getElementById('results');
+        const scoreElement = document.getElementById('score');
+        const resultsTitle = document.getElementById('results-title');
+        const resultsMessage = document.getElementById('results-message');
+        const congratsMessage = document.getElementById('congrats-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const homeBtn = document.getElementById('home-btn');
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const themeSwitcher = document.getElementById('theme-switcher');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+
+       
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', currentTheme === 'dark' ? 'dark' : 'light');
+            
+          
+            if (currentLanguage === 'ar') {
+                themeText.textContent = currentTheme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+                themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            } else {
+                themeText.textContent = currentTheme === 'dark' ? 'Mode Jour' : 'Mode Nuit';
+                themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            }
+            
+           
+            localStorage.setItem('jsQuizTheme', currentTheme);
+        }
+
+     
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            applyTheme();
+        }
+
+        
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+            circle.classList.add("ripple");
+
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+
+            button.appendChild(circle);
+        }
+
+        function addRippleEffect() {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('click', createRipple);
+            });
+        }
+
+        function saveProgress() {
+            const progress = {
+                currentQuestion: currentQuestion,
+                userAnswers: userAnswers,
+                score: score,
+                language: currentLanguage,
+                theme: currentTheme,
+                timestamp: new Date().getTime()
+            };
+            localStorage.setItem('jsQuizProgress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('jsQuizProgress');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            return null;
+        }
+
+        function clearProgress() {
+            localStorage.removeItem('jsQuizProgress');
+        }
+
+        function initApp() {
+            
+            applyTheme();
+            
+            const savedProgress = loadProgress();
+            if (savedProgress) {
+                currentQuestion = savedProgress.currentQuestion;
+                userAnswers = savedProgress.userAnswers;
+                score = savedProgress.score;
+                currentLanguage = savedProgress.language;
+                
+               
+                if (savedProgress.theme) {
+                    currentTheme = savedProgress.theme;
+                    applyTheme();
+                }
+                
+                showResumeMessage();
+            }
+
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    switchLanguage(lang);
+                });
+            });
+
+            
+            themeSwitcher.addEventListener('click', toggleTheme);
+
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            exitBtn.addEventListener('click', exitQuiz);
+            restartBtn.addEventListener('click', restartQuiz);
+            homeBtn.addEventListener('click', goToHomePage);
+
+            addFeedbackToggle();
+            addRippleEffect();
+
+            loadQuestion();
+        }
+
+        function showResumeMessage() {
+            const message = document.createElement('div');
+            message.className = 'resume-message';
+            message.innerHTML = `
+                <i class="fas fa-sync-alt"></i>
+                <span>${currentLanguage === 'ar' ? 'تم استئمال التقدم من السؤال السابق' : 'Progression reprise de la question précédente'}</span>
+                <button onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            if (!document.querySelector('.resume-message')) {
+                const style = document.createElement('style');
+                style.textContent = `
+                    .resume-message {
+                        background: #e3f2fd;
+                        border: 1px solid #2196f3;
+                        border-radius: 8px;
+                        padding: 12px 15px;
+                        margin-bottom: 20px;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        animation: slideIn 0.5s ease;
+                    }
+                    .resume-message i { color: #2196f3; }
+                    .resume-message button {
+                        background: none;
+                        border: none;
+                        font-size: 18px;
+                        cursor: pointer;
+                        margin-right: auto;
+                        color: #666;
+                    }
+                    @keyframes slideIn {
+                        from { opacity: 0; transform: translateY(-10px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            const quizContainer = document.querySelector('.quiz-container') || document.body;
+            quizContainer.prepend(message);
+            
+            setTimeout(() => {
+                if (message.parentElement) {
+                    message.remove();
+                }
+            }, 5000);
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            langButtons.forEach(button => {
+                if (button.getAttribute('data-lang') === lang) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+
+            headerTitle.textContent = uiTexts[lang].headerTitle;
+            headerDesc.textContent = uiTexts[lang].headerDesc;
+            prevBtn.textContent = uiTexts[lang].prevBtn;
+            nextBtn.textContent = uiTexts[lang].nextBtn;
+            exitBtn.textContent = uiTexts[lang].exitBtn;
+            resultsTitle.textContent = uiTexts[lang].resultsTitle;
+            resultsMessage.textContent = uiTexts[lang].resultsMessage;
+            congratsMessage.textContent = uiTexts[lang].congratsMessage;
+            restartBtn.textContent = uiTexts[lang].restartBtn;
+            homeBtn.textContent = uiTexts[lang].homeBtn;
+            
+            
+            themeText.textContent = uiTexts[lang].themeText[currentTheme === 'dark' ? 'dark' : 'light'];
+
+            saveProgress();
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const questionData = quizData[currentLanguage][currentQuestion];
+            
+            questionElement.textContent = questionData.question;
+            
+            optionsElement.innerHTML = '';
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.setAttribute('data-index', index);
+                optionElement.textContent = option;
+                
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.addEventListener('click', selectOption);
+                optionsElement.appendChild(optionElement);
+            });
+            
+            const explanationElement = document.getElementById('explanation');
+            explanationElement.classList.remove('show');
+            
+            const progress = ((currentQuestion + 1) / quizData[currentLanguage].length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            questionCounter.textContent = uiTexts[currentLanguage].questionCounter
+                .replace('{current}', currentQuestion + 1)
+                .replace('{total}', quizData[currentLanguage].length);
+            
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === quizData[currentLanguage].length - 1) {
+                nextBtn.textContent = currentLanguage === 'ar' ? 'إنهاء' : 'Terminer';
+            } else {
+                nextBtn.textContent = uiTexts[currentLanguage].nextBtn;
+            }
+            
+            document.querySelectorAll('.option').forEach(option => {
+                option.style.pointerEvents = 'auto';
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            if (showImmediateFeedback && userAnswers[currentQuestion] !== undefined) {
+                const questionData = quizData[currentLanguage][currentQuestion];
+                const userAnswer = userAnswers[currentQuestion];
+                
+                document.querySelectorAll('.option').forEach((option, index) => {
+                    if (index === userAnswer) {
+                        option.classList.add('selected');
+                    }
+                    if (index === questionData.correct) {
+                        option.classList.add('correct');
+                    } else if (index === userAnswer && userAnswer !== questionData.correct) {
+                        option.classList.add('incorrect');
+                    }
+                });
+                
+                showExplanation(questionData, userAnswer);
+                
+                document.querySelectorAll('.option').forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+            }
+        }
+
+        function goToHomePage() {
+            saveProgress();
+            window.location.href = "index.html";
+        }
+
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== undefined && showImmediateFeedback) {
+                return;
+            }
+            
+            const selectedOption = e.target;
+            const selectedIndex = parseInt(selectedOption.getAttribute('data-index'));
+            const questionData = quizData[currentLanguage][currentQuestion];
+            
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            selectedOption.classList.add('selected');
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            saveProgress();
+            
+            if (showImmediateFeedback) {
+                document.querySelectorAll('.option').forEach((option, index) => {
+                    if (index === questionData.correct) {
+                        option.classList.add('correct');
+                    } else if (index === selectedIndex && selectedIndex !== questionData.correct) {
+                        option.classList.add('incorrect');
+                    }
+                });
+                
+                showExplanation(questionData, selectedIndex);
+                
+                document.querySelectorAll('.option').forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+                
+                nextBtn.disabled = false;
+            }
+        }
+
+        function showExplanation(questionData, selectedIndex) {
+            const explanationElement = document.getElementById('explanation');
+            const explanationTitle = document.getElementById('explanation-title');
+            const explanationText = document.getElementById('explanation-text');
+            
+            if (currentLanguage === 'ar') {
+                explanationTitle.textContent = 'شرح الإجابة:';
+            } else {
+                explanationTitle.textContent = 'Explication:';
+            }
+            
+            explanationText.textContent = questionData.explanation;
+            explanationElement.classList.add('show');
+            
+            const isCorrect = selectedIndex === questionData.correct;
+            let resultMessage = '';
+            
+            if (currentLanguage === 'ar') {
+                resultMessage = isCorrect ? 
+                    '<span style="color: var(--success-color); font-weight: bold;">✓ إجابة صحيحة!</span>' : 
+                    '<span style="color: var(--danger-color); font-weight: bold;">✗ إجابة خاطئة!</span>';
+            } else {
+                resultMessage = isCorrect ? 
+                    '<span style="color: var(--success-color); font-weight: bold;">✓ Réponse correcte!</span>' : 
+                    '<span style="color: var(--danger-color); font-weight: bold;">✗ Réponse incorrecte!</span>';
+            }
+            
+            explanationText.innerHTML = resultMessage + '<br><br>' + questionData.explanation;
+        }
+
+        function showNextQuestion() {
+            if (userAnswers[currentQuestion] === undefined) {
+                alert(currentLanguage === 'ar' ? 'الرجاء اختيار إجابة!' : 'Veuillez choisir une réponse!');
+                return;
+            }
+            
+            if (currentQuestion === quizData[currentLanguage].length - 1) {
+                showResults();
+                return;
+            }
+            
+            currentQuestion++;
+            
+            saveProgress();
+            
+            loadQuestion();
+        }
+
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                
+                saveProgress();
+                
+                loadQuestion();
+            }
+        }
+
+        function exitQuiz() {
+            if (confirm(uiTexts[currentLanguage].exitMessage)) {
+                calculateScore();
+                showResults();
+            }
+        }
+
+        function calculateScore() {
+            score = 0;
+            quizData[currentLanguage].forEach((question, index) => {
+                if (userAnswers[index] !== undefined && userAnswers[index] === question.correct) {
+                    score++;
+                }
+            });
+        }
+
+        function showResults() {
+            calculateScore();
+            
+            scoreElement.textContent = `${score}/${quizData[currentLanguage].length}`;
+            
+            const percentage = (score / quizData[currentLanguage].length) * 100;
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = uiTexts[currentLanguage].scoreMessages.excellent;
+            } else if (percentage >= 70) {
+                message = uiTexts[currentLanguage].scoreMessages.good;
+            } else if (percentage >= 50) {
+                message = uiTexts[currentLanguage].scoreMessages.average;
+            } else {
+                message = uiTexts[currentLanguage].scoreMessages.poor;
+            }
+            
+            congratsMessage.textContent = message;
+            
+            quizContent.classList.add('hidden');
+            resultsElement.classList.remove('hidden');
+            
+            clearProgress();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            
+            clearProgress();
+            
+            quizContent.classList.remove('hidden');
+            resultsElement.classList.add('hidden');
+            
+            loadQuestion();
+        }
+
+        function addFeedbackToggle() {
+            const toggleContainer = document.createElement('div');
+            toggleContainer.style.cssText = 'margin: 15px 0; text-align: center;';
+            
+            const label = document.createElement('label');
+            label.style.cssText = 'cursor: pointer; display: inline-flex; align-items: center; gap: 8px;';
+            
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = 'feedbackToggle';
+            checkbox.checked = showImmediateFeedback;
+            
+            const toggleText = document.createElement('span');
+            toggleText.id = 'toggleText';
+            toggleText.textContent = currentLanguage === 'ar' 
+                ? (showImmediateFeedback ? 'عرض التصحيح الفوري' : 'إخفاء التصحيح الفوري')
+                : (showImmediateFeedback ? 'Afficher la correction immédiate' : 'Masquer la correction immédiate');
+            
+            label.appendChild(checkbox);
+            label.appendChild(toggleText);
+            toggleContainer.appendChild(label);
+            
+            optionsElement.parentNode.insertBefore(toggleContainer, optionsElement);
+            
+            checkbox.addEventListener('change', function() {
+                showImmediateFeedback = this.checked;
+                toggleText.textContent = currentLanguage === 'ar' 
+                    ? (this.checked ? 'عرض التصحيح الفوري' : 'إخفاء التصحيح الفوري')
+                    : (this.checked ? 'Afficher la correction immédiate' : 'Masquer la correction immédiate');
+                
+                saveProgress();
+                
+                loadQuestion();
+            });
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
